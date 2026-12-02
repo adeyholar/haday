@@ -57,6 +57,10 @@ import { Route as BlogsRssDotxmlRouteImport } from './routes/blogs/rss[.]xml'
 import { Route as FinderIndexRouteImport } from './routes/finder/index'
 import { Route as FinderDeckRouteImport } from './routes/finder/deck'
 import { Route as FinderWordRouteImport } from './routes/finder/word'
+import { Route as FreeIndexRouteImport } from './routes/free/index'
+import { Route as FreeAlefBetRouteImport } from './routes/free/alef-bet'
+import { Route as FreeCardRouteImport } from './routes/free/card'
+import { Route as FreeWordRouteImport } from './routes/free/word'
 import { Route as GameIndexRouteImport } from './routes/game/index'
 import { Route as GameFinalRouteImport } from './routes/game/final'
 import { Route as GameFinalVocabRouteImport } from './routes/game/final-vocab'
@@ -95,6 +99,9 @@ import { Route as StudyIndexRouteImport } from './routes/study/index'
 import { Route as TeachingsIndexRouteImport } from './routes/teachings/index'
 import { Route as TeachingsSlugRouteImport } from './routes/teachings/$slug'
 import { Route as TeachingsRssDotxmlRouteImport } from './routes/teachings/rss[.]xml'
+import { Route as VersesIdRouteImport } from './routes/verses/$id'
+import { Route as WordsIndexRouteImport } from './routes/words/index'
+import { Route as WordsSlugRouteImport } from './routes/words/$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as GameChapterIndexRouteImport } from './routes/game/$chapter/index'
 import { Route as GameChapterStageRouteImport } from './routes/game/$chapter/$stage'
@@ -378,6 +385,26 @@ const FinderWordRoute = FinderWordRouteImport.update({
   path: '/finder/word',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreeIndexRoute = FreeIndexRouteImport.update({
+  id: '/free/',
+  path: '/free/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeAlefBetRoute = FreeAlefBetRouteImport.update({
+  id: '/free/alef-bet',
+  path: '/free/alef-bet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeCardRoute = FreeCardRouteImport.update({
+  id: '/free/card',
+  path: '/free/card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeWordRoute = FreeWordRouteImport.update({
+  id: '/free/word',
+  path: '/free/word',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GameIndexRoute = GameIndexRouteImport.update({
   id: '/game/',
   path: '/game/',
@@ -567,6 +594,21 @@ const TeachingsSlugRoute = TeachingsSlugRouteImport.update({
 const TeachingsRssDotxmlRoute = TeachingsRssDotxmlRouteImport.update({
   id: '/teachings/rss.xml',
   path: '/teachings/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VersesIdRoute = VersesIdRouteImport.update({
+  id: '/verses/$id',
+  path: '/verses/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WordsIndexRoute = WordsIndexRouteImport.update({
+  id: '/words/',
+  path: '/words/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WordsSlugRoute = WordsSlugRouteImport.update({
+  id: '/words/$slug',
+  path: '/words/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -824,6 +866,9 @@ export interface FileRoutesByFullPath {
   '/blogs/rss.xml': typeof BlogsRssDotxmlRoute
   '/finder/deck': typeof FinderDeckRoute
   '/finder/word': typeof FinderWordRoute
+  '/free/alef-bet': typeof FreeAlefBetRoute
+  '/free/card': typeof FreeCardRoute
+  '/free/word': typeof FreeWordRoute
   '/game/final': typeof GameFinalRoute
   '/game/final-vocab': typeof GameFinalVocabRoute
   '/game/qal-imperfect': typeof GameQalImperfectRoute
@@ -855,8 +900,11 @@ export interface FileRoutesByFullPath {
   '/listen/road': typeof ListenRoadRoute
   '/teachings/$slug': typeof TeachingsSlugRoute
   '/teachings/rss.xml': typeof TeachingsRssDotxmlRoute
+  '/verses/$id': typeof VersesIdRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
   '/finder/': typeof FinderIndexRoute
+  '/free/': typeof FreeIndexRoute
   '/game/': typeof GameIndexRoute
   '/iibs/': typeof IibsIndexRoute
   '/learning-hebrabbai/': typeof LearningHebrabbaiIndexRoute
@@ -864,6 +912,7 @@ export interface FileRoutesByFullPath {
   '/listen/': typeof ListenIndexRoute
   '/study/': typeof StudyIndexRoute
   '/teachings/': typeof TeachingsIndexRoute
+  '/words/': typeof WordsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/game/$chapter/$stage': typeof GameChapterStageRoute
   '/game/alefbet/$level': typeof GameAlefbetLevelRoute
@@ -951,6 +1000,9 @@ export interface FileRoutesByTo {
   '/blogs/rss.xml': typeof BlogsRssDotxmlRoute
   '/finder/deck': typeof FinderDeckRoute
   '/finder/word': typeof FinderWordRoute
+  '/free/alef-bet': typeof FreeAlefBetRoute
+  '/free/card': typeof FreeCardRoute
+  '/free/word': typeof FreeWordRoute
   '/game/final': typeof GameFinalRoute
   '/game/final-vocab': typeof GameFinalVocabRoute
   '/game/qal-imperfect': typeof GameQalImperfectRoute
@@ -982,8 +1034,11 @@ export interface FileRoutesByTo {
   '/listen/road': typeof ListenRoadRoute
   '/teachings/$slug': typeof TeachingsSlugRoute
   '/teachings/rss.xml': typeof TeachingsRssDotxmlRoute
+  '/verses/$id': typeof VersesIdRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/blogs': typeof BlogsIndexRoute
   '/finder': typeof FinderIndexRoute
+  '/free': typeof FreeIndexRoute
   '/game': typeof GameIndexRoute
   '/iibs': typeof IibsIndexRoute
   '/learning-hebrabbai': typeof LearningHebrabbaiIndexRoute
@@ -991,6 +1046,7 @@ export interface FileRoutesByTo {
   '/listen': typeof ListenIndexRoute
   '/study': typeof StudyIndexRoute
   '/teachings': typeof TeachingsIndexRoute
+  '/words': typeof WordsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/game/$chapter/$stage': typeof GameChapterStageRoute
   '/game/alefbet/$level': typeof GameAlefbetLevelRoute
@@ -1081,6 +1137,9 @@ export interface FileRoutesById {
   '/blogs/rss.xml': typeof BlogsRssDotxmlRoute
   '/finder/deck': typeof FinderDeckRoute
   '/finder/word': typeof FinderWordRoute
+  '/free/alef-bet': typeof FreeAlefBetRoute
+  '/free/card': typeof FreeCardRoute
+  '/free/word': typeof FreeWordRoute
   '/game/final': typeof GameFinalRoute
   '/game/final-vocab': typeof GameFinalVocabRoute
   '/game/qal-imperfect': typeof GameQalImperfectRoute
@@ -1112,8 +1171,11 @@ export interface FileRoutesById {
   '/listen/road': typeof ListenRoadRoute
   '/teachings/$slug': typeof TeachingsSlugRoute
   '/teachings/rss.xml': typeof TeachingsRssDotxmlRoute
+  '/verses/$id': typeof VersesIdRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
   '/finder/': typeof FinderIndexRoute
+  '/free/': typeof FreeIndexRoute
   '/game/': typeof GameIndexRoute
   '/iibs/': typeof IibsIndexRoute
   '/learning-hebrabbai/': typeof LearningHebrabbaiIndexRoute
@@ -1121,6 +1183,7 @@ export interface FileRoutesById {
   '/listen/': typeof ListenIndexRoute
   '/study/': typeof StudyIndexRoute
   '/teachings/': typeof TeachingsIndexRoute
+  '/words/': typeof WordsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/game/$chapter/$stage': typeof GameChapterStageRoute
   '/game/alefbet/$level': typeof GameAlefbetLevelRoute
@@ -1212,6 +1275,9 @@ export interface FileRouteTypes {
     | '/blogs/rss.xml'
     | '/finder/deck'
     | '/finder/word'
+    | '/free/alef-bet'
+    | '/free/card'
+    | '/free/word'
     | '/game/final'
     | '/game/final-vocab'
     | '/game/qal-imperfect'
@@ -1243,8 +1309,11 @@ export interface FileRouteTypes {
     | '/listen/road'
     | '/teachings/$slug'
     | '/teachings/rss.xml'
+    | '/verses/$id'
+    | '/words/$slug'
     | '/blogs/'
     | '/finder/'
+    | '/free/'
     | '/game/'
     | '/iibs/'
     | '/learning-hebrabbai/'
@@ -1252,6 +1321,7 @@ export interface FileRouteTypes {
     | '/listen/'
     | '/study/'
     | '/teachings/'
+    | '/words/'
     | '/api/auth/$'
     | '/game/$chapter/$stage'
     | '/game/alefbet/$level'
@@ -1339,6 +1409,9 @@ export interface FileRouteTypes {
     | '/blogs/rss.xml'
     | '/finder/deck'
     | '/finder/word'
+    | '/free/alef-bet'
+    | '/free/card'
+    | '/free/word'
     | '/game/final'
     | '/game/final-vocab'
     | '/game/qal-imperfect'
@@ -1370,8 +1443,11 @@ export interface FileRouteTypes {
     | '/listen/road'
     | '/teachings/$slug'
     | '/teachings/rss.xml'
+    | '/verses/$id'
+    | '/words/$slug'
     | '/blogs'
     | '/finder'
+    | '/free'
     | '/game'
     | '/iibs'
     | '/learning-hebrabbai'
@@ -1379,6 +1455,7 @@ export interface FileRouteTypes {
     | '/listen'
     | '/study'
     | '/teachings'
+    | '/words'
     | '/api/auth/$'
     | '/game/$chapter/$stage'
     | '/game/alefbet/$level'
@@ -1468,6 +1545,9 @@ export interface FileRouteTypes {
     | '/blogs/rss.xml'
     | '/finder/deck'
     | '/finder/word'
+    | '/free/alef-bet'
+    | '/free/card'
+    | '/free/word'
     | '/game/final'
     | '/game/final-vocab'
     | '/game/qal-imperfect'
@@ -1499,8 +1579,11 @@ export interface FileRouteTypes {
     | '/listen/road'
     | '/teachings/$slug'
     | '/teachings/rss.xml'
+    | '/verses/$id'
+    | '/words/$slug'
     | '/blogs/'
     | '/finder/'
+    | '/free/'
     | '/game/'
     | '/iibs/'
     | '/learning-hebrabbai/'
@@ -1508,6 +1591,7 @@ export interface FileRouteTypes {
     | '/listen/'
     | '/study/'
     | '/teachings/'
+    | '/words/'
     | '/api/auth/$'
     | '/game/$chapter/$stage'
     | '/game/alefbet/$level'
@@ -1593,6 +1677,9 @@ export interface RootRouteChildren {
   BlogsRssDotxmlRoute: typeof BlogsRssDotxmlRoute
   FinderDeckRoute: typeof FinderDeckRoute
   FinderWordRoute: typeof FinderWordRoute
+  FreeAlefBetRoute: typeof FreeAlefBetRoute
+  FreeCardRoute: typeof FreeCardRoute
+  FreeWordRoute: typeof FreeWordRoute
   GameFinalRoute: typeof GameFinalRoute
   GameFinalVocabRoute: typeof GameFinalVocabRoute
   GameQalImperfectRoute: typeof GameQalImperfectRoute
@@ -1610,13 +1697,17 @@ export interface RootRouteChildren {
   LearningHebrabbaiRssDotxmlRoute: typeof LearningHebrabbaiRssDotxmlRoute
   TeachingsSlugRoute: typeof TeachingsSlugRoute
   TeachingsRssDotxmlRoute: typeof TeachingsRssDotxmlRoute
+  VersesIdRoute: typeof VersesIdRoute
+  WordsSlugRoute: typeof WordsSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   FinderIndexRoute: typeof FinderIndexRoute
+  FreeIndexRoute: typeof FreeIndexRoute
   GameIndexRoute: typeof GameIndexRoute
   LearningHebrabbaiIndexRoute: typeof LearningHebrabbaiIndexRoute
   LessonsIndexRoute: typeof LessonsIndexRoute
   StudyIndexRoute: typeof StudyIndexRoute
   TeachingsIndexRoute: typeof TeachingsIndexRoute
+  WordsIndexRoute: typeof WordsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   GameChapterStageRoute: typeof GameChapterStageRoute
   GameAlefbetLevelRoute: typeof GameAlefbetLevelRoute
@@ -1988,6 +2079,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinderWordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/free/': {
+      id: '/free/'
+      path: '/free'
+      fullPath: '/free/'
+      preLoaderRoute: typeof FreeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free/alef-bet': {
+      id: '/free/alef-bet'
+      path: '/free/alef-bet'
+      fullPath: '/free/alef-bet'
+      preLoaderRoute: typeof FreeAlefBetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free/card': {
+      id: '/free/card'
+      path: '/free/card'
+      fullPath: '/free/card'
+      preLoaderRoute: typeof FreeCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free/word': {
+      id: '/free/word'
+      path: '/free/word'
+      fullPath: '/free/word'
+      preLoaderRoute: typeof FreeWordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/game/': {
       id: '/game/'
       path: '/game'
@@ -2252,6 +2371,27 @@ declare module '@tanstack/react-router' {
       path: '/teachings/rss.xml'
       fullPath: '/teachings/rss.xml'
       preLoaderRoute: typeof TeachingsRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verses/$id': {
+      id: '/verses/$id'
+      path: '/verses/$id'
+      fullPath: '/verses/$id'
+      preLoaderRoute: typeof VersesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/words/': {
+      id: '/words/'
+      path: '/words'
+      fullPath: '/words/'
+      preLoaderRoute: typeof WordsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/words/$slug': {
+      id: '/words/$slug'
+      path: '/words/$slug'
+      fullPath: '/words/$slug'
+      preLoaderRoute: typeof WordsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -2684,6 +2824,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsRssDotxmlRoute: BlogsRssDotxmlRoute,
   FinderDeckRoute: FinderDeckRoute,
   FinderWordRoute: FinderWordRoute,
+  FreeAlefBetRoute: FreeAlefBetRoute,
+  FreeCardRoute: FreeCardRoute,
+  FreeWordRoute: FreeWordRoute,
   GameFinalRoute: GameFinalRoute,
   GameFinalVocabRoute: GameFinalVocabRoute,
   GameQalImperfectRoute: GameQalImperfectRoute,
@@ -2701,13 +2844,17 @@ const rootRouteChildren: RootRouteChildren = {
   LearningHebrabbaiRssDotxmlRoute: LearningHebrabbaiRssDotxmlRoute,
   TeachingsSlugRoute: TeachingsSlugRoute,
   TeachingsRssDotxmlRoute: TeachingsRssDotxmlRoute,
+  VersesIdRoute: VersesIdRoute,
+  WordsSlugRoute: WordsSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   FinderIndexRoute: FinderIndexRoute,
+  FreeIndexRoute: FreeIndexRoute,
   GameIndexRoute: GameIndexRoute,
   LearningHebrabbaiIndexRoute: LearningHebrabbaiIndexRoute,
   LessonsIndexRoute: LessonsIndexRoute,
   StudyIndexRoute: StudyIndexRoute,
   TeachingsIndexRoute: TeachingsIndexRoute,
+  WordsIndexRoute: WordsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   GameChapterStageRoute: GameChapterStageRoute,
   GameAlefbetLevelRoute: GameAlefbetLevelRoute,

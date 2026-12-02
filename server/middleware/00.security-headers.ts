@@ -1,5 +1,7 @@
 import { brotliCompressSync, gzipSync, constants as zlibConstants } from "node:zlib";
-import { canonicalUrl, retiredHostRedirect, robotsNoindex, shouldRedirectAzure } from "../../src/lib/seo";
+import { lessonAuthEnabled, lessonRequestBlocked } from "../../src/lib/lesson-gate";
+import { EMPTY_SITEMAP, previewHtml, robotsBody } from "../../src/lib/search-host";
+import { canonicalUrl, isProductionSearchHost, requestPath, retiredHostRedirect, robotsNoindex, shouldRedirectAzure } from "../../src/lib/seo";
 import { keepsBlogCache } from "../../src/lib/teaching-text";
 
 /**
@@ -16,13 +18,13 @@ import { keepsBlogCache } from "../../src/lib/teaching-text";
  */
 export const CSP_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://grok.com",
+  "script-src 'self' 'unsafe-inline' https://grok.com https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https://images.haday.app https://*.googleusercontent.com https://*.twimg.com",
   "media-src 'self' blob: data: https://mechon-mamre.org",
-  "connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com",
-  "frame-src https://www.youtube-nocookie.com",
+  "connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com https://challenges.cloudflare.com",
+  "frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -284,6 +286,30 @@ function hasSessionCookie(event: HeaderEvent): boolean {
   return cookie.includes("session_token=");
 }
 
+function hasSession(event: HeaderEvent): boolean {
+  if (hasSessionCookie(event)) return true;
+  return headerValue(event.req?.headers, "authorization").toLowerCase().startsWith("bearer ");
+}
+
+function plainResponse(body: string, contentType: string, host: string, path: string, method: string): Response {
+  const headers: Record<string, string> = {
+    ...HEADERS,
+    "content-type": contentType,
+    "cache-control": "no-store",
+  };
+  if (robotsNoindex(host, path)) headers["X-Robots-Tag"] = "noindex, nofollow";
+  return new Response(method === "HEAD" ? null : body, { status: 200, headers });
+}
+
+async function rewritePreviewDocument(result: Response): Promise<Response> {
+  const type = result.headers.get("content-type") || "";
+  if (!type.includes("text/html") || !result.body) return result;
+  const html = new TextDecoder().decode(Buffer.from(await result.arrayBuffer()));
+  const headers = new Headers(result.headers);
+  headers.delete("content-length");
+  return new Response(previewHtml(html), { status: result.status, statusText: result.statusText, headers });
+}
+
 function compressible(type: string): boolean {
   return /text\/|javascript|json|xml|svg|\+json/i.test(type);
 }
@@ -331,8 +357,35 @@ export default async function securityHeaders(
     });
   }
 
-  const result = await next();
-  if (!(result instanceof Response)) return result;
+  const verb = method.toUpperCase();
+  if ((verb === "GET" || verb === "HEAD") && path === "/robots.txt") {
+    return plainResponse(robotsBody(host), "text/plain; charset=utf-8", host, path, verb);
+  }
+  if ((verb === "GET" || verb === "HEAD") && path === "/sitemap.xml" && !isProductionSearchHost(host)) {
+    return plainResponse(EMPTY_SITEMAP, "application/xml; charset=utf-8", host, path, verb);
+  }
+  if (
+    lessonRequestBlocked({
+      path: requestPath(path),
+      method: verb,
+      hasSession: hasSession(event),
+      authEnabled: lessonAuthEnabled(),
+    })
+  ) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        ...HEADERS,
+        Location: "/login",
+        "X-Robots-Tag": "noindex, nofollow",
+        "cache-control": "no-store",
+      },
+    });
+  }
+
+  const initial = await next();
+  if (!(initial instanceof Response)) return initial;
+  const result = isProductionSearchHost(host) ? initial : await rewritePreviewDocument(initial);
   const headers = new Headers(result.headers);
   for (const [key, value] of Object.entries(HEADERS)) {
     if (!headers.has(key)) headers.set(key, value);

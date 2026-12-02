@@ -15,10 +15,10 @@ Source: `server/middleware/00.security-headers.ts`. Every response from the Azur
 ## Full CSP (report-only now)
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline' https://grok.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.haday.app https://*.googleusercontent.com https://*.twimg.com; media-src 'self' blob: data: https://mechon-mamre.org; connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+default-src 'self'; script-src 'self' 'unsafe-inline' https://grok.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.haday.app https://*.googleusercontent.com https://*.twimg.com; media-src 'self' blob: data: https://mechon-mamre.org; connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 ```
 
-The enforcing version is the same value sent as `Content-Security-Policy`, with `report-uri` removed, and with the Report-Only header deleted.
+The enforcing version is the same value sent as `Content-Security-Policy`, with `report-uri` removed, and with the Report-Only header deleted. That switch has not been made. `https://challenges.cloudflare.com` is in the report-only policy for the Turnstile widget. It does not block anything.
 
 Why `'unsafe-inline'` stays for now: TanStack Start streams inline bootstrap scripts, the page has an inline theme script, and blog video buttons carry an inline `onclick`. Moving to nonces needs router and middleware work and is a separate change.
 

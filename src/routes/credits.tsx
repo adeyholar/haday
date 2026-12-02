@@ -71,7 +71,7 @@ function CreditsPage() {
         <h2 className="font-display text-2xl font-bold text-ink">Hebrew text</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           The pointed text is the <strong className="font-semibold text-ink">Westminster Leningrad Codex</strong>,
-          public domain, by the J. Alan Groves Center. We read it through the{" "}
+          public domain, by the J. Alan Groves Center. The public word and verse pages use that same text, with no marks removed. We read it through the{" "}
           <a
             className="font-semibold text-primary underline-offset-4 hover:underline"
             href="https://hb.openscriptures.org"

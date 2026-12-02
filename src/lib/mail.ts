@@ -20,6 +20,12 @@ const env = (key: string): string | undefined => {
   return value ? value : undefined;
 };
 
+/** A test host sets this so no message is handed to a mail provider. */
+export function mailSendingDisabled(): boolean {
+  const flag = env("HADAY_MAIL_DISABLED")?.toLowerCase();
+  return flag === "1" || flag === "true" || flag === "yes";
+}
+
 const AZURE_SHORT = "https://haday.azurewebsites.net";
 const AZURE_LONG = "https://haday-bud9cwczfeakh8ce.westus3-01.azurewebsites.net";
 
@@ -117,6 +123,10 @@ export async function sendPasswordResetMail(opts: {
   url: string;
   token: string;
 }): Promise<{ sent: boolean; via: MailerVia }> {
+  if (mailSendingDisabled()) {
+    console.info("[mail] password reset not sent (mail disabled).");
+    return { sent: false, via: "none" };
+  }
   const pageUrl = passwordResetPageUrl(opts.token);
   const greeting = opts.name.trim() ? opts.name.trim() : "there";
   const subject = "Reset your HaDay password";
@@ -214,7 +224,7 @@ export async function sendVerificationMail(opts: {
 <p>If you did not create a HaDay account, ignore this message.</p>
 <p>— HaDay · BIBL 630</p>`;
   const result = await sendAnyMail({ to: opts.email, subject, text, html });
-  if (!result.sent) {
+  if (!result.sent && !mailSendingDisabled()) {
     console.info(
       `[mail] verification for ${opts.email} not sent (no mailer or send failed).`,
     );
@@ -235,6 +245,10 @@ export function toPublicAppUrl(url: string): string {
 }
 
 async function sendAnyMail(opts: { to: string; subject: string; text: string; html: string }): Promise<{ sent: boolean; via: MailerVia }> {
+  if (mailSendingDisabled()) {
+    console.info("[mail] message not sent (mail disabled).");
+    return { sent: false, via: "none" };
+  }
   try {
     const resendKey = env("RESEND_API_KEY");
     if (resendKey) {

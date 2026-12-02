@@ -8,8 +8,10 @@ import { choosePath, getMyPath, type MyPath } from "@/lib/learner-path";
 import { GRAMMAR_PATH, HEARD_PROMPT, SCRIPTURE_PATH } from "@/lib/path-names";
 import { clearDoor, clearPathIntent, claimPathIntent, homeForAccount, markTermHall, rememberDoor, shouldShowPathChooser, stashPathIntent, type HeardSource, type StudyPath } from "@/lib/path";
 import { loadTeachingsIndex } from "@/lib/teachings";
+import { PublicHome } from "@/components/public-home";
 import { CLASS_SITE } from "@/lib/class-site";
-import { SEO_DESCRIPTION, SEO_TITLE, SITE_JSON_LD, shareMeta } from "@/lib/seo";
+import { SEO_DESCRIPTION, SEO_TITLE, shareMeta } from "@/lib/seo";
+import { loadSearchIndexable } from "@/lib/search-indexable";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,25 +19,25 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: `${CLASS_SITE}/` }],
   }),
   loader: async () => {
+    const indexable = await loadSearchIndexable().catch(() => false);
     try {
       const posts = await loadTeachingsIndex({ data: "teachings" });
-      return {
-        blogs: posts.slice(0, 3).map((post) => ({
-          slug: post.slug,
-          title: post.title,
-          summary: post.summary,
-          published: post.published,
-        })),
-      };
+      const blogs = posts.slice(0, 3).map((post) => ({
+        slug: post.slug,
+        title: post.title,
+        summary: post.summary,
+        published: post.published,
+      }));
+      return { blogs, indexable };
     } catch {
-      return { blogs: [] as { slug: string; title: string; summary: string; published: string }[] };
+      return { blogs: [] as { slug: string; title: string; summary: string; published: string }[], indexable };
     }
   },
   component: DoorsPage,
 });
 
 function DoorsPage() {
-  const { blogs } = Route.useLoaderData();
+  const { blogs, indexable } = Route.useLoaderData();
   const { sessionUser } = useRouteContext({ from: "__root__" });
   const { user } = useCurrentUserState();
   const signedIn = sessionUser != null || user != null;
@@ -47,7 +49,7 @@ function DoorsPage() {
   const [heard, setHeard] = useState<HeardSource | "">("");
 
   useEffect(() => {
-    if (unconfirmed) return;
+    if (unconfirmed || !signedIn) return;
     let cancelled = false;
     (async () => {
       let lastError = "";
@@ -96,6 +98,10 @@ function DoorsPage() {
       cancelled = true;
     };
   }, [signedIn, unconfirmed]);
+
+  if (!signedIn && !unconfirmed) {
+    return <PublicHome blogs={blogs} indexable={indexable} />;
+  }
 
   async function choose(path: StudyPath) {
     if (busy) return;
@@ -146,7 +152,6 @@ function DoorsPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       <Panel className="mb-4 text-center">
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">HaDay · HebRabbAi Mentor</p>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">

@@ -10,8 +10,11 @@ const repo = fileURLToPath(new URL("..", import.meta.url));
 const { isIndexablePath, canonicalUrl, shouldRedirectAzure, retiredHostRedirect, robotsNoindex, SEO_TITLE, SEO_DESCRIPTION, shareMeta } = await jiti.import(
   new URL("../src/lib/seo.ts", import.meta.url).pathname,
 );
-const { STATIC_PAGES, sitemapXml, llmsTxt, LLMS_INTRO } = await jiti.import(
+const { STATIC_PAGES, allPublicPages, sitemapXml, llmsTxt, LLMS_INTRO } = await jiti.import(
   new URL("../src/lib/site-pages.ts", import.meta.url).pathname,
+);
+const { PRODUCTION_ROBOTS, PREVIEW_ROBOTS, robotsBody, previewHtml, EMPTY_SITEMAP } = await jiti.import(
+  new URL("../src/lib/search-host.ts", import.meta.url).pathname,
 );
 const { FOOTER_NAV } = await jiti.import(new URL("../src/lib/public-nav.ts", import.meta.url).pathname);
 
@@ -37,6 +40,12 @@ test("only the doors, privacy, and credits are indexable", () => {
   assert.equal(isIndexablePath("/admin"), false);
   assert.equal(isIndexablePath("/bbh"), false);
   assert.equal(isIndexablePath("/listen/read"), false);
+  assert.equal(isIndexablePath("/words/gen-1-1-1"), true);
+  assert.equal(isIndexablePath("/verses/gen-1-1"), true);
+  assert.equal(isIndexablePath("/free/alef-bet"), true);
+  assert.equal(isIndexablePath("/free/card"), false);
+  assert.equal(isIndexablePath("/bbh"), false);
+  assert.equal(isIndexablePath("/study/lesson/x"), false);
 });
 
 test("the Azure host redirects except the health check", () => {
@@ -60,6 +69,10 @@ test("sign-in pages and the old Vercel host are noindex", () => {
   assert.equal(robotsNoindex("hebrewmentor.haday.app", "/login"), true);
   assert.equal(robotsNoindex("haday.vercel.app", "/"), true);
   assert.equal(robotsNoindex("hebrewmentor.haday.app", "/"), false);
+  assert.equal(robotsNoindex("hebrewmentor.haday.app", "/bbh"), true);
+  assert.equal(robotsNoindex("hebrewmentor.haday.app", "/free/card"), true);
+  assert.equal(robotsNoindex("localhost", "/"), true);
+  assert.equal(robotsNoindex("preview.example", "/words/gen-1-1-1"), true);
 });
 
 test("the doors page states the product in the first render", () => {
@@ -78,18 +91,26 @@ test("the doors page states the product in the first render", () => {
   assert.equal(page.includes("Choose wisely"), false);
   assert.equal(page.toLowerCase().includes("first-year"), false);
   assert.equal(seo.toLowerCase().includes("first-year"), false);
-  assert.equal(SEO_TITLE, "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor");
+  assert.equal(SEO_TITLE, "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor");
   assert.equal(
     SEO_DESCRIPTION,
-    "Learn to read the Hebrew Bible in its original language. Hear each word, build vocabulary and grammar, and read real verses step by step, so you understand the text more deeply and draw closer to God.",
+    "Start with one letter, one word, one verse. When you're ready, choose the Grammar Path or the Scripture Path.",
   );
+  const homePage = readFileSync(new URL("../src/components/public-home.tsx", import.meta.url).pathname, "utf8");
+  assert.match(homePage, /Read the Hebrew Bible in its own words\./);
+  assert.match(homePage, /Try a free challenge/);
+  assert.match(homePage, /Create a free account/);
+  assert.match(homePage, /ALEF_BET_TITLE/);
+  assert.match(homePage, /WORD_WEEK_TITLE/);
+  assert.match(homePage, /From the blog/);
+  assert.equal(homePage.includes("paid lessons"), false);
   const home = shareMeta(SEO_TITLE, SEO_DESCRIPTION, "/");
   const guide = shareMeta("Guide", "How to study", "/how-to-memorize-biblical-hebrew-vocabulary", { type: "article" });
   assert.equal(home.find((tag) => tag.property === "og:image")?.content, "https://hebrewmentor.haday.app/og.jpg");
   assert.equal(guide.find((tag) => tag.property === "og:type")?.content, "article");
   assert.ok(guide.some((tag) => tag.name === "twitter:image"));
   const site = readFileSync(new URL("../src/lib/og/site.json", import.meta.url).pathname, "utf8");
-  assert.match(site, /Learn to Read Biblical Hebrew/);
+  assert.match(site, /Read the Hebrew Bible in its own words/);
   assert.equal(site.toLowerCase().includes("first-year"), false);
   for (const file of [
     "../src/routes/index.tsx",
@@ -138,7 +159,11 @@ test("the sitemap and llms.txt come from the public page list", () => {
   assert.match(xml, /<loc>https:\/\/hebrewmentor\.haday\.app\/legal<\/loc>/);
   assert.match(xml, /<loc>https:\/\/hebrewmentor\.haday\.app\/credits<\/loc>/);
   assert.match(xml, /<loc>https:\/\/hebrewmentor\.haday\.app\/how-to-memorize-biblical-hebrew-vocabulary<\/loc>/);
-  assert.equal(xml.match(/<lastmod>/g)?.length, STATIC_PAGES.length);
+  assert.equal(xml.match(/<lastmod>/g)?.length, allPublicPages().length);
+  assert.match(xml, /\/words\/gen-1-1-1/);
+  assert.match(xml, /\/verses\/gen-1-1/);
+  assert.equal(xml.includes("/bbh"), false);
+  assert.equal(xml.includes("/free/card"), false);
   const lines = llmsTxt().split("\n");
   assert.equal(lines[2], LLMS_INTRO);
   assert.equal(llmsTxt().split("\n").includes("Blogs:"), false);
@@ -150,9 +175,16 @@ test("the sitemap and llms.txt come from the public page list", () => {
       .includes("Teachings:"),
     true,
   );
-  const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8");
-  assert.match(robots, /Allow: \//);
-  assert.match(robots, /Sitemap: https:\/\/hebrewmentor\.haday\.app\/sitemap\.xml/);
+  assert.match(PRODUCTION_ROBOTS, /Allow: \//);
+  assert.match(PRODUCTION_ROBOTS, /Sitemap: https:\/\/hebrewmentor\.haday\.app\/sitemap\.xml/);
+  assert.match(PREVIEW_ROBOTS, /Disallow: \//);
+  assert.equal(PREVIEW_ROBOTS.includes("Sitemap:"), false);
+  assert.equal(robotsBody("hebrewmentor.haday.app"), PRODUCTION_ROBOTS);
+  assert.equal(robotsBody("localhost:8080"), PREVIEW_ROBOTS);
+  assert.equal(EMPTY_SITEMAP.includes("<loc>"), false);
+  const stripped = previewHtml('<html><head></head><body><script type="application/ld+json">{"@context":"https://schema.org"}</script></body></html>');
+  assert.equal(stripped.includes("schema.org"), false);
+  assert.match(stripped, /noindex/);
   assert.equal(readFileSync(new URL("../src/routes/legal.tsx", import.meta.url).pathname, "utf8").includes("adengongo@gmail.com"), false);
   const footer = readFileSync(new URL("../src/components/public-footer.tsx", import.meta.url).pathname, "utf8");
   const footerBlock = footer.slice(footer.indexOf("export function PublicFooter"), footer.indexOf("export function ContactLink"));
@@ -163,7 +195,7 @@ test("the sitemap and llms.txt come from the public page list", () => {
   assert.match(about, /id="contact"/);
   assert.match(about, /Questions or enquiries\? Email us\./);
   assert.match(readFileSync(new URL("../src/lib/class-site.ts", import.meta.url).pathname, "utf8"), /haday\.assistant@mail\.grokbot\.com/);
-  assert.equal(robots.includes("Mediapartners-Google"), false);
+  assert.equal(PRODUCTION_ROBOTS.includes("Mediapartners-Google"), false);
 });
 
 test("the retired Vercel page points at the class site", () => {

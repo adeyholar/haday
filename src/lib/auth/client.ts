@@ -18,11 +18,19 @@ import { GOOGLE_PROVIDER_ID, X_PROVIDER_ID } from "./providers";
  * leaves the bearer token in place, and `onRequest` keeps re-attaching it, so
  * the visitor stays signed in.
  */
+let signupTurnstileToken = "";
+
+/** Set just before email sign-up. Empty when Turnstile is not configured. */
+export function setSignupTurnstileToken(token: string): void {
+  signupTurnstileToken = token;
+}
+
 export const authClient = createAuthClient({
   fetchOptions: {
     onRequest(ctx) {
       const token = getBearerToken();
       if (token) ctx.headers.set("Authorization", `Bearer ${token}`);
+      if (signupTurnstileToken) ctx.headers.set("x-turnstile-token", signupTurnstileToken);
       return ctx;
     },
   },

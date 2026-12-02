@@ -14,12 +14,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { sessionUser } = useRouteContext({ from: "__root__" });
   const { user } = useCurrentUserState();
   const openReading = isPublicReadingPath(pathname);
+  const visitor = !user && sessionUser == null;
   const isPublic =
+    (pathname === "/" && visitor) ||
     pathname === "/login" ||
     pathname === "/reset-password" ||
     pathname === "/confirm-email" ||
-    (openReading && !user && sessionUser == null);
-  const doorsForVisitor = pathname === "/" && !user && sessionUser == null;
+    (openReading && visitor);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -36,16 +37,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <VisitorBeacon />
         <PublicHeader />
         {children}
-      </div>
-    );
-  }
-
-  if (doorsForVisitor) {
-    return (
-      <div className="min-h-dvh text-fg">
-        <VisitorBeacon />
-        <PublicHeader />
-        <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">{children}</main>
       </div>
     );
   }
