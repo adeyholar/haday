@@ -7,6 +7,8 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { choosePath, getMyPath, type MyPath } from "@/lib/learner-path";
 import { GRAMMAR_PATH, HEARD_PROMPT, SCRIPTURE_PATH } from "@/lib/path-names";
 import { clearDoor, clearPathIntent, claimPathIntent, homeForAccount, markTermHall, rememberDoor, shouldShowPathChooser, stashPathIntent, type HeardSource, type StudyPath } from "@/lib/path";
+import { readingsForHome } from "@/lib/home-readings";
+import { ReadingLink } from "@/components/reading-link";
 import { loadTeachingsIndex } from "@/lib/teachings";
 import { PublicHome } from "@/components/public-home";
 import { CLASS_SITE } from "@/lib/class-site";
@@ -21,16 +23,10 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     const indexable = await loadSearchIndexable().catch(() => false);
     try {
-      const posts = await loadTeachingsIndex({ data: "teachings" });
-      const blogs = posts.slice(0, 3).map((post) => ({
-        slug: post.slug,
-        title: post.title,
-        summary: post.summary,
-        published: post.published,
-      }));
-      return { blogs, indexable };
+      const posts = await loadTeachingsIndex({ data: "all" });
+      return { blogs: readingsForHome(posts), indexable };
     } catch {
-      return { blogs: [] as { slug: string; title: string; summary: string; published: string }[], indexable };
+      return { blogs: readingsForHome([]), indexable };
     }
   },
   component: DoorsPage,
@@ -271,13 +267,11 @@ function DoorsPage() {
       </Panel>
       {blogs.length > 0 ? (
         <Panel className="mt-4">
-          <h2 className="font-display text-2xl font-semibold text-ink">Latest teachings</h2>
+          <h2 className="font-display text-2xl font-semibold text-ink">From the blog</h2>
           <ul className="mt-3 space-y-3">
             {blogs.map((post) => (
-              <li key={post.slug}>
-                <Link to="/blogs/$slug" params={{ slug: post.slug }} className="font-semibold text-primary underline-offset-4 hover:underline">
-                  {post.title}
-                </Link>
+              <li key={post.key}>
+                <ReadingLink item={post} className="font-semibold text-primary underline-offset-4 hover:underline" />
                 <p className="text-sm text-muted">{post.summary}</p>
               </li>
             ))}

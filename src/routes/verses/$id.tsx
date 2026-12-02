@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Panel } from "@/components/panel";
-import { NrsvSlot, PublicCredit } from "@/components/public-credit";
+import { PublicCredit } from "@/components/public-credit";
 import { PublicFooter } from "@/components/public-footer";
 import { PUBLIC_WORDS, publicVerse, publicVerseText } from "@/lib/public-catalog";
 import { verseJsonLd, versePath } from "@/lib/public-reading";
@@ -36,7 +36,6 @@ function VersePage() {
         <p className="he-word mt-4 text-3xl leading-relaxed" dir="rtl" lang="he">
           {publicVerseText(verse)}
         </p>
-        <NrsvSlot />
         {linked.length > 0 ? (
           <>
             <h2 className="mt-5 text-sm font-semibold text-ink">Words from this verse</h2>

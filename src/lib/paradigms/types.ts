@@ -74,7 +74,7 @@ export type PlacementFile = {
   items: PlacementItem[];
 };
 
-export type PlacementSource = "unset" | "quiz" | "skip" | "chairman";
+export type PlacementSource = "unset" | "quiz" | "skip" | "manual";
 
 export type SkipRecord = {
   at: string;

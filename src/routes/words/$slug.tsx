@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Panel } from "@/components/panel";
-import { ChairmanSlot, PublicCredit } from "@/components/public-credit";
+import { PublicCredit } from "@/components/public-credit";
 import { PublicFooter } from "@/components/public-footer";
 import { publicWord } from "@/lib/public-catalog";
 import { occurrenceLabel, prefixNote, wordJsonLd, wordPath } from "@/lib/public-reading";
@@ -44,7 +44,6 @@ function WordPage() {
         <h2 className="mt-5 text-sm font-semibold text-ink">Lexicon line</h2>
         <p className="mt-2 text-ink">{word.gloss}</p>
         {prefix ? <p className="mt-2 text-sm text-muted">{prefix}</p> : null}
-        <ChairmanSlot />
         <PublicCredit />
       </Panel>
       <PublicFooter />

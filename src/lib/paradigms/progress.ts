@@ -51,10 +51,11 @@ function fromRow(row: ProgressRow): ParadigmProgress {
     skips = [];
   }
   const updatedAt = row.updated_at instanceof Date ? row.updated_at.toISOString() : String(row.updated_at ?? "");
+  const known = row.source === "quiz" || row.source === "skip" || row.source === "unset" || row.source === "manual";
   return sanitizeProgress({
     level: row.level,
     placed: row.placed,
-    source: row.source,
+    source: known ? row.source : row.placed ? "manual" : "unset",
     boxes,
     skips,
     updatedAt,
@@ -130,7 +131,8 @@ export const saveParadigmProgress = createServerFn({ method: "POST" })
     await requireParadigms(context.userId);
     await ensureParadigmTable();
     const existing = await readRow(context.userId);
-    const next = acceptStudentSave(existing, { ...data, updatedAt: new Date().toISOString() });
+    const source = data.source === "quiz" || data.source === "skip" || data.source === "unset" || data.source === "manual" ? data.source : "manual";
+    const next = acceptStudentSave(existing, { ...data, source, updatedAt: new Date().toISOString() });
     await writeRow(context.userId, next);
     return (await readRow(context.userId)) ?? next;
   });
@@ -172,7 +174,7 @@ export const setParadigmLevel = createServerFn({ method: "POST" })
     const next = sanitizeProgress({
       level: data.level,
       placed: true,
-      source: "chairman",
+      source: "manual",
       boxes: existing?.boxes ?? {},
       skips: existing?.skips ?? [],
       updatedAt: new Date().toISOString(),

@@ -1,6 +1,6 @@
 {
  "version": "0.1-draft",
- "forChairmanReview": true,
+ "reviewDraft": true,
  "noEnglishGlosses": true,
  "items": [
   {
@@ -229,7 +229,7 @@
   "order": "Items are shown in order (easy to hard). Each item also offers 'I don't know' (counts as a miss) to cut down guessing.",
   "placement": "The student is placed at the level of the FIRST item they miss. If they miss nothing, they are placed at L7 (review) with L8 (weak verbs) unlocked when built.",
   "earlyStop": "Stop the quiz as soon as there are 2 misses in total; the level is still the level of the first miss.",
-  "retake": "The placement quiz can be retaken from settings; the Chairman can also set a student's level by hand.",
+  "retake": "The placement quiz can be retaken from settings.",
   "levelsWithoutItemsBelow": "Every strong-verb level L1-L7 has at least one item."
  }
 }

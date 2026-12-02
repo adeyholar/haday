@@ -11,11 +11,11 @@
  "fields": {
   "status": "attested-example | paradigm-standard (no clean attestation in WLC for this slot; the form is the GKC/Davidson form or the regular pattern, see formBasis)",
   "exampleRootClass": "teaching-root (H5975 עמד) | I-Guttural (another root with 1st radical ה ח ע, same vowel pattern) | I-Aleph (root with 1st radical א that behaves as a guttural here)",
-  "formBasis": "book (printed in GKC Paradigm D or Davidson pp. 170-171) | printed (printed by K&J, the BBH stand-in; tutor ruling 2026-11-21) | rule (regular pattern per GKC §63; needs second reader; kept by Chairman's ruling 2026-11-21 4:56 PM ET and shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
+  "formBasis": "book (printed in GKC Paradigm D or Davidson pp. 170-171) | printed (printed by K&J, the BBH stand-in; tutor ruling 2026-11-21) | rule (regular pattern per GKC §63; needs second reader; shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
   "sourceRef": "where the form comes from",
   "teachingRootTokenCount": "how many of attestedTokenCount are from עמד itself",
   "tahot": "STEPBible TAHOT reading of the chosen example token: its morph, and whether morph and Strong's number agree with OSHB",
-  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike (Chairman's ruling 2026-11-21 4:56 PM ET)",
+  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike",
   "parseEligible": "true only for attested-example; paradigm-standard squares are never parse items"
  },
  "notes": {

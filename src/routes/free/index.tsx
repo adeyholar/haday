@@ -21,7 +21,7 @@ function FreeIndex() {
       <Panel>
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">HaDay · HebRabbAi Mentor</p>
         <h1 className="mt-2 font-display text-4xl font-bold text-ink">Try a free challenge</h1>
-        <p className="mt-3 text-sm text-muted">Placeholder. Two short starts. The full lessons stay on the Grammar Path and the Scripture Path.</p>
+        <p className="mt-3 text-sm text-muted">Two short starts. The full lessons stay on the Grammar Path and the Scripture Path.</p>
       </Panel>
       <div className="mt-4 grid gap-3">
         <Link to="/free/alef-bet" className="rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">

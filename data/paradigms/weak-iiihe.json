@@ -11,11 +11,11 @@
  "fields": {
   "status": "attested-example | paradigm-standard (no clean attestation in WLC for this slot; the form is the GKC/Davidson form or the regular pattern, see formBasis)",
   "exampleRootClass": "teaching-root (H1540 גלה) | III-He (another III-He root with no second weakness, same vowel pattern)",
-  "formBasis": "book (printed in GKC Paradigm P/§75 or Davidson pp. 184-185, including GKC's bracketed forms) | printed (printed only in K&J pp. 324-325) | rule (regular pattern; needs second reader; kept by Chairman's ruling 2026-11-21 4:56 PM ET and shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
+  "formBasis": "book (printed in GKC Paradigm P/§75 or Davidson pp. 184-185, including GKC's bracketed forms) | printed (printed only in K&J pp. 324-325) | rule (regular pattern; needs second reader; shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
   "sourceRef": "where the form comes from",
   "teachingRootTokenCount": "how many of attestedTokenCount are from גלה itself",
   "tahot": "STEPBible TAHOT reading of the chosen example token: its morph, and whether morph and Strong's number agree with OSHB",
-  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike (Chairman's ruling 2026-11-21 4:56 PM ET)",
+  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike",
   "parseEligible": "true only for attested-example; paradigm-standard squares are never parse items"
  },
  "notes": {

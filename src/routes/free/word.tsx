@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Panel } from "@/components/panel";
-import { ChairmanSlot, PublicCredit } from "@/components/public-credit";
+import { PublicCredit } from "@/components/public-credit";
 import { PublicFooter } from "@/components/public-footer";
 import { ResultCard } from "@/components/result-card";
 import { WORD_WEEK_TITLE } from "@/lib/free-challenge";
@@ -42,7 +42,6 @@ function WordOfTheWeek() {
         </p>
         <p className="mt-4 text-ink">{word.gloss}</p>
         {prefix ? <p className="mt-2 text-sm text-muted">{prefix}</p> : null}
-        <ChairmanSlot />
         {done ? (
           <div className="mt-5 grid gap-4">
             <ResultCard challengeTitle={WORD_WEEK_TITLE} displayName={name} />

@@ -2,9 +2,9 @@
  "root": "אכל",
  "rootStrongs": "H398",
  "class": "I-Aleph (Pe-Aleph, quiescent: אבד, אבה, אכל, אמר, אפה) — full grid: the 14 Qal squares that differ, plus every other square filled on א-כ-ל",
- "level": "I-Aleph (sub-chip; Chairman ruling 2026-11-21 3:54 PM ET)",
+ "level": "I-Aleph",
  "rootNote": "Teaching root אָכַל (tutor ruling 2026-11-21 4:09 PM ET). It is the root GKC Paradigm I, Davidson §35 and K&J print, it is regular (wayyiqtol וַיֹּאכַל with pataḥ, pausal ṣere יֹאכֵל), and it attests the same 12 of 14 squares as אמר. אָמַר keeps its attested forms where they matter: וַיֹּאמֶר is the wayyiqtol alternate (attested example from אמר) and לֵאמֹר is a note on the infinitive construct square.",
- "source": "GKC §68 and Paradigm I (PDF pp. 480-481); Davidson §35 p. 171; OSHB/WLC; STEPBible TAHOT. Filled squares: weak-iguttural.json (Qal qatal, imperative fs/mp, infinitive absolute, participles; Niphal, Hiphil, Hophal) and strong-verb.json (Piel, Pual, Hitpael), applied to א-כ-ל (Chairman's approval 2026-11-25 11:17 PM ET, relayed by Derek)",
+ "source": "GKC §68 and Paradigm I (PDF pp. 480-481); Davidson §35 p. 171; OSHB/WLC; STEPBible TAHOT. Filled squares: weak-iguttural.json (Qal qatal, imperative fs/mp, infinitive absolute, participles; Niphal, Hiphil, Hophal) and strong-verb.json (Piel, Pual, Hitpael), applied to א-כ-ל",
  "verificationMethod": "Each form was matched (consonants + vowel points, accents ignored, dagesh lene and plene/defective ḥolem, shureq and ḥireq-yod spellings normalized) against OSHB morphhb-wlc tokens with the same OSHB morph slot. R1 is the literal quiescent א; R2/R3 positional; a begadkefat radical's dagesh in dagesh-lene position is optional; Hitpael is matched both with and without sibilant metathesis (הִשְׁתַּ- / הִתְ-). The example's root (with shin/sin dot) was checked against the Strong's headword for its lemma number. Example roots: only אבד (H6), אכל (H398), אמר (H559); אבה and אפה are also III-He and never examples. Ketiv excluded. Infinitives construct may carry a preposition (examplePrefix). Example preference: teaching root, then אמר/אבד; each in order no prefix, ו, preposition. Every matched token was cross-checked against STEPBible TAHOT; tokens where TAHOT disagrees are never used as examples. Filled squares (2026-11-25): matched with the verify_igut.py matcher (R1 = א, R2/R3 positional; R2 not guttural/ר/ו/י; R3 not א/ה/ח/ע/ו/י (נ and ר allowed, exact vowel match only); R2≠R3; Strong's headword must equal the matched radicals). Example roots: any I-Aleph root (אבה and אפה excluded as III-He); preference: אכל, then another I-Aleph root; each in order no prefix, ו, preposition. Same TAHOT rule. No token of the I-Guttural or strong-verb teaching roots is ever an example.",
  "oshbPin": "morphhb-wlc as used in haday-hebrew-data v1.2.0 (OSHB 3d15126)",
  "tahotPin": "STEPBible-Data commit 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c (2026-11-02T17:54Z), CC BY 4.0, fetched Sat Nov 21 15:34:26 EST 2026",
@@ -15,7 +15,7 @@
   "sourceRef": "where the form comes from",
   "teachingRootTokenCount": "how many of attestedTokenCount are from אכל itself",
   "tahot": "STEPBible TAHOT reading of the chosen example token: its morph, and whether morph and Strong's number agree with OSHB",
-  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike (Chairman's ruling 2026-11-21 4:56 PM ET)",
+  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike",
   "parseEligible": "true only for attested-example; paradigm-standard squares are never parse items"
  },
  "notes": {
