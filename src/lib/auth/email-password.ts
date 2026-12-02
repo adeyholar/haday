@@ -13,6 +13,7 @@ import { sendPasswordResetMail, sendVerificationMail } from "../mail";
 import { inspectMailbox } from "../mailbox";
 import { pruneOlderResetTokens, resetClientIp, resetSendBlocked } from "../reset-guard";
 import { claimVerificationSend } from "./confirm-hold";
+import { SIGNUP_CHECK_MESSAGE, SIGNUP_RATE_MESSAGE, signupRateLimited, turnstilePasses, turnstileSecret } from "./signup-guard";
 
 export const emailAndPasswordEnabled = true;
 
@@ -84,6 +85,16 @@ function signupEmailFromBody(body: unknown): string {
   return typeof email === "string" ? email : "";
 }
 
+function requestIp(request: Request | undefined): string {
+  if (!request) return "";
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip")?.trim() || "";
+}
+
+function turnstileTokenFrom(headers: Headers | undefined): string {
+  return headers?.get("x-turnstile-token")?.trim() ?? "";
+}
+
 /**
  * Mailbox check on email/password sign-up only. Google sign-in must not run this.
  */
@@ -93,6 +104,15 @@ export const authHooks = {
     if (path !== "/sign-up/email" && !path.endsWith("/sign-up/email")) return;
     const email = signupEmailFromBody(ctx.body);
     if (!email) return;
+    const request = ctx.request;
+    if (signupRateLimited(email, requestIp(request))) {
+      throw new APIError("TOO_MANY_REQUESTS", { message: SIGNUP_RATE_MESSAGE });
+    }
+    const secret = turnstileSecret();
+    const token = turnstileTokenFrom(request?.headers);
+    if (!(await turnstilePasses(token, secret, requestIp(request)))) {
+      throw new APIError("BAD_REQUEST", { message: SIGNUP_CHECK_MESSAGE });
+    }
     const check = await inspectMailbox(email);
     if (check.ok) return;
     throw new APIError("BAD_REQUEST", { message: check.reason });

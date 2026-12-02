@@ -11,6 +11,9 @@ ENV VITE_AUTH_ENABLED=true
 # Empty unless the image build passes VITE_TRANSLATION_LAB=true.
 ARG VITE_TRANSLATION_LAB
 ENV VITE_TRANSLATION_LAB=${VITE_TRANSLATION_LAB}
+# Public Turnstile site key. Empty leaves the widget off. The secret is a runtime setting, never a build arg.
+ARG VITE_TURNSTILE_SITE_KEY
+ENV VITE_TURNSTILE_SITE_KEY=${VITE_TURNSTILE_SITE_KEY}
 ENV PATH="/app/node_modules/.bin:${PATH}"
 RUN node scripts/with-app-env.mjs vite build
 

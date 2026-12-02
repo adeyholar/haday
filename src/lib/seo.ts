@@ -1,10 +1,10 @@
-import { CLASS_SITE, PREVIOUS_CLASS_HOST, isRetiredVercelHost } from "@/lib/class-site";
+import { CLASS_SITE, CLASS_SITE_HOST, PREVIOUS_CLASS_HOST, isRetiredVercelHost } from "@/lib/class-site";
 import { allPublicPages } from "@/lib/site-pages";
 
-export const SEO_TITLE = "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor";
+export const SEO_TITLE = "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor";
 
 export const SEO_DESCRIPTION =
-  "Learn to read the Hebrew Bible in its original language. Hear each word, build vocabulary and grammar, and read real verses step by step, so you understand the text more deeply and draw closer to God.";
+  "Start with one letter, one word, one verse. When you're ready, choose the Grammar Path or the Scripture Path.";
 
 export const SITE_OG_IMAGE = `${CLASS_SITE}/og.jpg`;
 
@@ -41,6 +41,12 @@ export function isPublicReadingPath(pathname: string): boolean {
     path === "/legal" ||
     path === "/credits" ||
     path === "/how-to-memorize-biblical-hebrew-vocabulary" ||
+    path === "/words" ||
+    path.startsWith("/words/") ||
+    path === "/verses" ||
+    path.startsWith("/verses/") ||
+    path === "/free" ||
+    path.startsWith("/free/") ||
     path === "/blogs" ||
     path.startsWith("/blogs/") ||
     path === "/learning-hebrabbai" ||
@@ -59,6 +65,11 @@ export function hostName(raw: string | null | undefined): string {
   return (raw ?? "").split(",")[0]?.trim().toLowerCase().split(":")[0] ?? "";
 }
 
+/** Search files and schema are for the class host only. Every other host is a preview. */
+export function isProductionSearchHost(host: string): boolean {
+  return hostName(host) === CLASS_SITE_HOST;
+}
+
 export function shouldRedirectAzure(host: string, pathname: string, method: string): boolean {
   const verb = method.toUpperCase();
   if (verb !== "GET" && verb !== "HEAD") return false;
@@ -75,9 +86,11 @@ export function retiredHostRedirect(host: string, pathname: string, method: stri
   return 308;
 }
 
-/** noindex for sign-in pages, the study, admin, and the retired Vercel host. */
+/** noindex off the class host, and on the class host for sign-in, the study, and the result card. */
 export function robotsNoindex(host: string, pathname: string): boolean {
+  if (!isProductionSearchHost(host)) return true;
   if (isRetiredVercelHost(hostName(host))) return true;
+  if (requestPath(pathname) === "/free/card") return true;
   if (isPublicReadingPath(pathname)) return false;
   return !isIndexablePath(pathname);
 }

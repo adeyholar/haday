@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link, Navigate, useRouterState } from "@tanstack/react-router";
-import { authClient, authEnabled, signIn } from "@/lib/auth/client";
+import { authClient, authEnabled, setSignupTurnstileToken, signIn } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { getSocialSignInOffered } from "@/lib/auth/google-status";
 import { GOOGLE_PRIVACY_BEFORE, GOOGLE_PRIVACY_LINK, GOOGLE_PROVIDER_ID, googlePathToRemember, loginSocialOffer, showGooglePrivacyNotice, socialSignInErrorMessage } from "@/lib/auth/google";
@@ -8,6 +8,8 @@ import { X_PRIVACY_BEFORE, X_PRIVACY_LINK, X_PROVIDER_ID, showXPrivacyNotice } f
 import { loginVerificationNote, verificationSendResult } from "@/lib/auth/confirm-hold";
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import { XSignInButton } from "@/components/x-sign-in-button";
+import { TurnstileWidget } from "@/components/turnstile-widget";
+import { turnstileSiteKey } from "@/lib/turnstile-site";
 import { Button } from "@/components/ui/button";
 import { BrandLockup } from "@/components/brand-lockup";
 import { Panel } from "@/components/panel";
@@ -88,6 +90,7 @@ function Login() {
         ? pathChoice
         : null;
   const [busy, setBusy] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [error, setError] = useState<string | null>(linkError ? verifyErrorMessage(linkError) : null);
   const [resetSent, setResetSent] = useState(false);
   const [awaitingVerify, setAwaitingVerify] = useState(false);
@@ -202,7 +205,11 @@ function Login() {
         if (!placed) {
           throw new Error(heard === "other" ? PATH_CHOICE : HEARD_NEED);
         }
+        if (turnstileSiteKey() && !turnstileToken) {
+          throw new Error("Complete the check, then create the account.");
+        }
         stashPathIntent(placed);
+        setSignupTurnstileToken(turnstileToken);
         const { error: signUpError } = await authClient.signUp.email({
           name: name.trim() || email.split("@")[0] || "Student",
           email: email.trim(),
@@ -563,6 +570,7 @@ function Login() {
                   </span>
                 </label>
               )}
+              {mode === "up" ? <TurnstileWidget onToken={setTurnstileToken} /> : null}
               {error && <p className="text-sm text-danger">{error}</p>}
               <Button type="submit" className="mt-1 w-full" disabled={busy || (mode === "up" && (!agreed || !placed))}>
                 {busy ? "Working…" : mode === "up" ? "Create account" : "Sign in"}

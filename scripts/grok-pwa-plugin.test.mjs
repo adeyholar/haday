@@ -122,7 +122,7 @@ test("platform chrome keeps share tags the page already set", () => {
 
 test("a post page keeps one share title, the post's own", () => {
   const site = {
-    title: "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor",
+    title: "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor",
     description: "Hear each word.",
     card: "custom",
     image: "/og.jpg",
@@ -144,18 +144,18 @@ test("a post page keeps one share title, the post's own", () => {
   assert.match(out, /property="og:type" content="article"/);
   assert.match(out, /name="twitter:title" content="Two paths into Biblical Hebrew"/);
   assert.match(out, /name="twitter:description" content="A short summary of the two paths."/);
-  assert.doesNotMatch(out, /property="og:title" content="Learn to Read Biblical Hebrew/);
+  assert.doesNotMatch(out, /property="og:title" content="Read the Hebrew Bible in its own words/);
 });
 
 test("a page with no share tags still gets the site defaults", () => {
   const out = inject("<html><head><title>Home</title></head></html>", {
     cwd: isolatedOg,
     site: {
-      title: "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor",
+      title: "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor",
       description: "Hear each word.",
     },
   });
-  assert.match(out, /property="og:title" content="Learn to Read Biblical Hebrew \| HaDay HebRabbAi Mentor"/);
+  assert.match(out, /property="og:title" content="Read the Hebrew Bible in its own words \| HaDay HebRabbAi Mentor"/);
   assert.match(out, /property="og:description" content="Hear each word."/);
   assert.match(out, /name="twitter:card" content="summary_large_image"/);
 });
@@ -237,7 +237,7 @@ test("published grok.me slug is not the share title", () => {
   const out = inject("<html><head></head></html>", {
     host: "wild-race.grok.me",
   });
-  assert.match(out, /property="og:title" content="Learn to Read Biblical Hebrew \| HaDay HebRabbAi Mentor"/);
+  assert.match(out, /property="og:title" content="Read the Hebrew Bible in its own words \| HaDay HebRabbAi Mentor"/);
   assert.doesNotMatch(out, /property="og:title" content="Wild Race"/);
 });
 
@@ -276,7 +276,7 @@ test("a missing share image is the site card, not a generated placeholder", () =
 
 test("a document title is not the share title, and a site title is escaped once", () => {
   const fromDoc = inject("<html><head><title>Cats &amp; Dogs</title></head></html>");
-  assert.match(fromDoc, /property="og:title" content="Learn to Read Biblical Hebrew \| HaDay HebRabbAi Mentor"/);
+  assert.match(fromDoc, /property="og:title" content="Read the Hebrew Bible in its own words \| HaDay HebRabbAi Mentor"/);
   assert.doesNotMatch(fromDoc, /property="og:title" content="Cats/);
   const fromSite = inject("<html><head></head></html>", { site: { title: "Cats & Dogs" } });
   assert.match(fromSite, /property="og:title" content="Cats &amp; Dogs"/);
@@ -294,7 +294,7 @@ test("site.json title wins over the host slug", () => {
 test("injects into documents with no head element", () => {
   const out = inject("<html><body>hi</body></html>", { appName: "Solo" });
   assert.match(out, /<head>/);
-  assert.match(out, /property="og:title" content="Learn to Read Biblical Hebrew \| HaDay HebRabbAi Mentor"/);
+  assert.match(out, /property="og:title" content="Read the Hebrew Bible in its own words \| HaDay HebRabbAi Mentor"/);
   assert.match(out, /<\/head>/);
 });
 
@@ -305,7 +305,7 @@ test("streaming injector matches </HEAD> case-insensitively", () => {
     ...injector.push("AD><body>hello</body></html>"),
   ];
   const out = Buffer.concat(chunks).toString("utf8");
-  assert.match(out, /property="og:title" content="Learn to Read Biblical Hebrew \| HaDay HebRabbAi Mentor"/);
+  assert.match(out, /property="og:title" content="Read the Hebrew Bible in its own words \| HaDay HebRabbAi Mentor"/);
   assert.match(out, /<body>hello<\/body>/);
 });
 
@@ -378,14 +378,14 @@ test("strips install params from the app link", () => {
 });
 
 test("names the install page from host slug", () => {
-  assert.equal(appNameFromHost("localhost:8080"), "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor");
-  assert.equal(appNameFromHost("172.17.154.217:8080"), "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor");
+  assert.equal(appNameFromHost("localhost:8080"), "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor");
+  assert.equal(appNameFromHost("172.17.154.217:8080"), "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor");
   assert.equal(appNameFromHost("wild-race.grok.me"), "Wild Race");
 });
 
 test("rejects hosts that are not plain slugs", () => {
-  assert.equal(appNameFromHost("<script>alert(1)</script>"), "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor");
-  assert.equal(appNameFromHost('"><img src=x onerror=1>.grok.me'), "Learn to Read Biblical Hebrew | HaDay HebRabbAi Mentor");
+  assert.equal(appNameFromHost("<script>alert(1)</script>"), "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor");
+  assert.equal(appNameFromHost('"><img src=x onerror=1>.grok.me'), "Read the Hebrew Bible in its own words | HaDay HebRabbAi Mentor");
 });
 
 test("renders install page markup", () => {

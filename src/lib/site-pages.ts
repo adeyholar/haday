@@ -1,4 +1,5 @@
 import { CLASS_SITE } from "@/lib/class-site";
+import { PUBLIC_CATALOG_DATE, PUBLIC_VERSES, PUBLIC_WORDS } from "@/lib/public-catalog";
 
 export type SitePage = {
   path: string;
@@ -54,9 +55,52 @@ export const STATIC_PAGES: SitePage[] = [
   },
 ];
 
-/** Public pages a person can open. Later pages are added here. */
+const FREE_PAGES: SitePage[] = [
+  {
+    path: "/free",
+    title: "Free challenges",
+    summary: "Alef-Bet in 7 Days and Word of the Week. No sign-up needed to start.",
+    lastmod: PUBLIC_CATALOG_DATE,
+  },
+  {
+    path: "/free/alef-bet",
+    title: "Alef-Bet in 7 Days",
+    summary: "Learn the Hebrew letters a few at a time. No sign-up needed to start.",
+    lastmod: PUBLIC_CATALOG_DATE,
+  },
+  {
+    path: "/free/word",
+    title: "Word of the Week",
+    summary: "One Hebrew word from the text, what it means, and where it appears.",
+    lastmod: PUBLIC_CATALOG_DATE,
+  },
+  {
+    path: "/words",
+    title: "Hebrew words",
+    summary: "A first set of Hebrew words from the text, with every vowel and accent mark.",
+    lastmod: PUBLIC_CATALOG_DATE,
+  },
+];
+
+function catalogPages(): SitePage[] {
+  const words = PUBLIC_WORDS.map((word) => ({
+    path: `/words/${word.slug}`,
+    title: `${word.surface} — ${word.book} ${word.chapter}:${word.verse}`,
+    summary: word.gloss,
+    lastmod: PUBLIC_CATALOG_DATE,
+  }));
+  const verses = PUBLIC_VERSES.map((verse) => ({
+    path: `/verses/${verse.id}`,
+    title: verse.label,
+    summary: "A verse from the Westminster Leningrad Codex, with every mark.",
+    lastmod: PUBLIC_CATALOG_DATE,
+  }));
+  return [...FREE_PAGES, ...words, ...verses];
+}
+
+/** Public pages a person can open. The word and verse lists are fixed. Lessons stay out. */
 export function allPublicPages(): SitePage[] {
-  return STATIC_PAGES;
+  return [...STATIC_PAGES, ...catalogPages()];
 }
 
 function pageUrl(path: string): string {
