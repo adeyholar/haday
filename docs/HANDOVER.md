@@ -4,7 +4,7 @@ This branch is not merged. Do not merge it. Do not deploy it. The Chairman revie
 
 Branch: `cursor/public-search-pages-6e27`
 
-Code commit: filled in after the commit is created.
+Code commit: `1bc5ff4` (`1bc5ff4de017e81f1d4a89c2927cddaa1d5720c4`).
 
 No secrets are in this note.
 
