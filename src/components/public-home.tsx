@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Panel } from "@/components/panel";
 import { PublicFooter } from "@/components/public-footer";
+import { ReadingLink } from "@/components/reading-link";
 import { ALEF_BET_BLURB, ALEF_BET_TITLE, WORD_WEEK_BLURB, WORD_WEEK_TITLE } from "@/lib/free-challenge";
+import type { HomeReading } from "@/lib/home-readings";
 import { SITE_JSON_LD } from "@/lib/seo";
 
-type BlogCard = { slug: string; title: string; summary: string };
-
-export function PublicHome({ blogs, indexable }: { blogs: BlogCard[]; indexable: boolean }) {
+export function PublicHome({ blogs, indexable }: { blogs: HomeReading[]; indexable: boolean }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">
       {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} /> : null}
@@ -45,23 +45,19 @@ export function PublicHome({ blogs, indexable }: { blogs: BlogCard[]; indexable:
         </Link>
       </div>
 
-      <Panel className="mt-4">
-        <h2 className="font-display text-2xl font-semibold text-ink">From the blog</h2>
-        {blogs.length > 0 ? (
+      {blogs.length > 0 ? (
+        <Panel className="mt-4">
+          <h2 className="font-display text-2xl font-semibold text-ink">From the blog</h2>
           <ul className="mt-3 space-y-3">
             {blogs.map((post) => (
-              <li key={post.slug}>
-                <Link to="/blogs/$slug" params={{ slug: post.slug }} className="font-semibold text-primary underline-offset-4 hover:underline">
-                  {post.title}
-                </Link>
+              <li key={post.key}>
+                <ReadingLink item={post} className="font-semibold text-primary underline-offset-4 hover:underline" />
                 <p className="text-sm text-muted">{post.summary}</p>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-3 text-sm text-muted">Placeholder. Posts from the blog will be listed here.</p>
-        )}
-      </Panel>
+        </Panel>
+      ) : null}
 
       <p className="mt-4 text-center text-sm">
         <Link to="/words" className="font-semibold text-primary underline-offset-4 hover:underline">

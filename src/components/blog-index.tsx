@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Panel } from "@/components/panel";
 import { PublicFooter } from "@/components/public-footer";
+import { ReadingLink } from "@/components/reading-link";
 import { blogIndexJsonLd } from "@/lib/blog-jsonld";
+import { VOCABULARY_ARTICLE, type HomeReading } from "@/lib/home-readings";
 import {
   BLOG_HOME,
   BLOG_TABS,
@@ -10,6 +12,28 @@ import {
   type BlogFilter,
   type Teaching,
 } from "@/lib/teaching-text";
+
+function readingFromPost(post: Teaching): HomeReading {
+  return {
+    key: `${post.section}:${post.slug}`,
+    title: post.title,
+    summary: post.summary,
+    published: post.published,
+    kind: post.section,
+    slug: post.slug,
+  };
+}
+
+type BlogListItem = { kind: "post"; post: Teaching } | { kind: "article"; reading: HomeReading };
+
+function listItems(filter: BlogFilter, posts: Teaching[]): BlogListItem[] {
+  const rows: BlogListItem[] = posts.map((post) => ({ kind: "post", post }));
+  if (filter !== "all") return rows;
+  const article: BlogListItem = { kind: "article", reading: VOCABULARY_ARTICLE };
+  const newer = rows.filter((item) => item.kind === "post" && item.post.published >= VOCABULARY_ARTICLE.published);
+  const older = rows.filter((item) => item.kind === "post" && item.post.published < VOCABULARY_ARTICLE.published);
+  return [...newer, article, ...older];
+}
 
 export function BlogIndex({ filter, posts }: { filter: BlogFilter; posts: Teaching[] }) {
   const heading = filter === "all" ? BLOG_HOME.label : TEACHING_SECTIONS[filter].label;
@@ -83,36 +107,37 @@ export function BlogIndex({ filter, posts }: { filter: BlogFilter; posts: Teachi
           </p>
         ) : null}
       </Panel>
-      {posts.length === 0 ? (
-        <Panel className="mt-4">
-          <p className="text-muted">No posts yet.</p>
-        </Panel>
-      ) : (
-        posts.map((post) => (
-          <Panel key={post.slug} className="mt-4">
-            {post.image ? (
+      {listItems(filter, posts).map((item) =>
+        item.kind === "post" ? (
+          <Panel key={item.post.slug} className="mt-4">
+            {item.post.image ? (
               <div className="mb-3 aspect-[16/9] overflow-hidden rounded-[var(--radius-md)]">
-                <img src={post.image} alt={post.imageAlt} width={1200} height={675} loading="lazy" className="h-full w-full object-cover" />
+                <img src={item.post.image} alt={item.post.imageAlt} width={1200} height={675} loading="lazy" className="h-full w-full object-cover" />
               </div>
             ) : null}
             <h2 className="font-display text-2xl font-semibold text-ink">
-              {post.section === "teachings" ? (
-                <Link to="/blogs/$slug" params={{ slug: post.slug }} className="underline-offset-4 hover:underline">
-                  {post.title}
-                </Link>
-              ) : (
-                <Link to="/learning-hebrabbai/$slug" params={{ slug: post.slug }} className="underline-offset-4 hover:underline">
-                  {post.title}
-                </Link>
-              )}
+              <ReadingLink
+                item={readingFromPost(item.post)}
+                className="underline-offset-4 hover:underline"
+              />
             </h2>
-            <p className="mt-2 max-w-prose text-muted">{post.summary}</p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-primary">{TEACHING_SECTIONS[post.section].label}</p>
+            <p className="mt-2 max-w-prose text-muted">{item.post.summary}</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-primary">{TEACHING_SECTIONS[item.post.section].label}</p>
             <p className="mt-1 text-sm text-muted">
-              <time dateTime={post.published}>{blogDate(post.published)}</time>
+              <time dateTime={item.post.published}>{blogDate(item.post.published)}</time>
             </p>
           </Panel>
-        ))
+        ) : (
+          <Panel key={item.reading.key} className="mt-4">
+            <h2 className="font-display text-2xl font-semibold text-ink">
+              <ReadingLink item={item.reading} className="underline-offset-4 hover:underline" />
+            </h2>
+            <p className="mt-2 max-w-prose text-muted">{item.reading.summary}</p>
+            <p className="mt-1 text-sm text-muted">
+              <time dateTime={item.reading.published}>{blogDate(item.reading.published)}</time>
+            </p>
+          </Panel>
+        ),
       )}
       <PublicFooter />
     </main>

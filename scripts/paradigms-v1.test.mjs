@@ -289,7 +289,7 @@ test("a hand-set level stays until the student retakes placement", () => {
   const chairman = shape.sanitizeProgress({
     level: "L6",
     placed: true,
-    source: "chairman",
+    source: "manual",
     boxes: { [cellId]: 2 },
     skips: [],
     updatedAt: "2026-11-18T00:00:00.000Z",
@@ -299,7 +299,7 @@ test("a hand-set level stays until the student retakes placement", () => {
     shape.sanitizeProgress({ ...chairman, level: "L1", source: "unset", boxes: { [cellId]: 3 } }),
   );
   assert.equal(practiced.level, "L6");
-  assert.equal(practiced.source, "chairman");
+  assert.equal(practiced.source, "manual");
   assert.equal(practiced.boxes[cellId], 3);
   const retake = shape.mergeStudentSave(
     chairman,
@@ -331,7 +331,7 @@ test("unauthorized paradigm access is denied and returns no table data", () => {
 
 test("a student cannot assign source chairman", () => {
   const cellId = "Qal.qatal.3ms";
-  const spoof = { level: "L7", placed: true, source: "chairman", boxes: { [cellId]: 4 }, skips: [], updatedAt: "2026-11-18T01:00:00.000Z" };
+  const spoof = { level: "L7", placed: true, source: "manual", boxes: { [cellId]: 4 }, skips: [], updatedAt: "2026-11-18T01:00:00.000Z" };
   const fresh = acceptStudentSave(null, spoof);
   assert.equal(fresh.source, "unset");
   assert.equal(fresh.level, "L1");
@@ -341,10 +341,10 @@ test("a student cannot assign source chairman", () => {
   const kept = acceptStudentSave(placed, spoof);
   assert.equal(kept.level, "L3");
   assert.equal(kept.source, "quiz");
-  const chairman = shape.sanitizeProgress({ level: "L6", placed: true, source: "chairman", boxes: {}, skips: [], updatedAt: "2026-11-18T00:00:00.000Z" });
+  const chairman = shape.sanitizeProgress({ level: "L6", placed: true, source: "manual", boxes: {}, skips: [], updatedAt: "2026-11-18T00:00:00.000Z" });
   const still = acceptStudentSave(chairman, { ...spoof, level: "L1" });
   assert.equal(still.level, "L6");
-  assert.equal(still.source, "chairman");
+  assert.equal(still.source, "manual");
 });
 
 test("local progress is stored per account", () => {

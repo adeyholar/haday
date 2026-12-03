@@ -13,14 +13,6 @@ import {
 
 export { PUBLIC_CATALOG_DATE };
 
-export const CHAIRMAN_SLOT_LABEL = "In the Chairman's words (placeholder until he writes it)";
-
-export const CHAIRMAN_SLOT_BODY = "Placeholder. This note is empty until the Chairman writes it.";
-
-export const NRSV_SLOT_LABEL = "NRSV";
-
-export const NRSV_SLOT_BODY = "Placeholder. The owner adds the licensed NRSV English for this verse.";
-
 export const SIGNUP_AFTER_CHALLENGE =
   "Keep going. Sign up free to unlock the full lessons on the Grammar Path and the Scripture Path.";
 

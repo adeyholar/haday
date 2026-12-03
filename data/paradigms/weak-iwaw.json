@@ -13,11 +13,11 @@
   "key": "unique cell key: subtype/id",
   "status": "attested-example | paradigm-standard (no clean attestation in WLC for this slot)",
   "exampleRootClass": "teaching-root | I-Waw/I-Yod (subtype) (another root of the same subtype, same vowel pattern)",
-  "formBasis": "book (GKC Paradigm K/L / §§69-71 or Davidson §39) | printed (printed only in K&J pp. 339-340) | rule (regular pattern; kept by Chairman's ruling 2026-11-21 4:56 PM ET and shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
+  "formBasis": "book (GKC Paradigm K/L / §§69-71 or Davidson §39) | printed (printed only in K&J pp. 339-340) | rule (regular pattern; shown with displayMark; select with status == paradigm-standard && formBasis == rule)",
   "sourceRef": "where the form comes from",
   "teachingRootTokenCount": "how many of attestedTokenCount are from the subtype's teaching root",
   "tahot": "STEPBible TAHOT reading of the chosen example token",
-  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike (Chairman's ruling 2026-11-21 4:56 PM ET)",
+  "displayMark": "'standard form, not in the Bible' on every square (and alternate) whose status is paradigm-standard, rule-built and printed-but-unattested alike",
   "parseEligible": "true only for attested-example; paradigm-standard squares are never parse items"
  },
  "notes": {

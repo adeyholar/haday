@@ -62,18 +62,33 @@ test("an unknown word or verse is not in the public set", () => {
   assert.equal(catalog.publicWord("../admin"), null);
 });
 
-test("the lexicon line is the Strong's definition, and the chairman note is empty", () => {
+test("the lexicon line is the Strong's definition", () => {
   const word = catalog.publicWord("gen-1-1-1");
   assert.equal(word.strong, "H7225");
   assert.equal(word.surface, "בְּרֵאשִׁ֖ית");
   const lex = JSON.parse(readFileSync(new URL("../public/lexicon/strongs-hebrew/H7001-H7500.json", import.meta.url), "utf8"));
   assert.equal(word.gloss, lex.H7225.d.replace(/\s+/g, " ").trim());
-  assert.equal(reading.CHAIRMAN_SLOT_BODY.includes("Placeholder"), true);
-  assert.equal(reading.NRSV_SLOT_BODY.includes("NRSV"), true);
-  assert.equal(reading.NRSV_SLOT_BODY.toLowerCase().includes("in the beginning"), false);
   assert.match(reading.PUBLIC_TEXT_CREDIT, /public domain/);
   assert.match(reading.PUBLIC_TEXT_CREDIT, /CC BY 4\.0/);
   assert.match(reading.PUBLIC_TEXT_CREDIT, /CC BY-SA 4\.0/);
+  const wordPage = readFileSync(new URL("../src/routes/words/$slug.tsx", import.meta.url), "utf8");
+  const weekPage = readFileSync(new URL("../src/routes/free/word.tsx", import.meta.url), "utf8");
+  assert.equal(wordPage.includes("Chairman"), false);
+  assert.equal(weekPage.includes("Chairman"), false);
+});
+
+test("home readings include every section and the vocabulary article", async () => {
+  const { readingsForHome, VOCABULARY_ARTICLE } = await jiti.import(new URL("../src/lib/home-readings.ts", import.meta.url).pathname);
+  const rows = readingsForHome([
+    { slug: "a-teaching", title: "A teaching", summary: "From the text.", published: "2026-11-01", section: "teachings" },
+    { slug: "two-paths-into-biblical-hebrew", title: "Two paths into Biblical Hebrew", summary: "A guide.", published: "2026-10-24", section: "learning-hebrabbai" },
+  ]);
+  assert.deepEqual(rows.map((row) => row.title), [
+    "A teaching",
+    "Two paths into Biblical Hebrew",
+    VOCABULARY_ARTICLE.title,
+  ]);
+  assert.equal(rows.some((row) => row.kind === "method"), true);
 });
 
 test("the result card is only the result line and a display name", () => {

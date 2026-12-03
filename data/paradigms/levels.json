@@ -1,6 +1,6 @@
 {
  "version": "0.2-draft",
- "forChairmanReview": true,
+ "reviewDraft": true,
  "scope": "Scope follows the attached chart's coverage (strong verb across 7 binyanim, then Peh-Nun, Peh-Guttural, Lamed-Guttural, Lamed-Alef, Lamed-Yod, Peh-Yod, Ayin-Vav/Yod, Ayin-Ayin). Teaching roots for L8+ are proposals only.",
  "checkMix": {
   "currentLevel": 0.7,
@@ -2485,7 +2485,7 @@
   },
   "ours": {
    "dataFile": "strong-verb.json",
-   "note": "Our own strong-verb table from task 1, kept for the parse items and comparison; not shown as a third view unless the Chairman asks."
+   "note": "Our own strong-verb table from task 1, kept for the parse items and comparison; not shown as a third view."
   }
  }
 }

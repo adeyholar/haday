@@ -28,7 +28,7 @@ function WordIndex() {
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">HaDay · HebRabbAi Mentor</p>
         <h1 className="mt-2 font-display text-4xl font-bold text-ink">Hebrew words</h1>
         <p className="mt-3 max-w-prose text-sm text-muted">
-          Placeholder. These {PUBLIC_WORDS.length} words are the first public set, taken from Genesis 1. Each page keeps the marks from the text.
+          These {PUBLIC_WORDS.length} words are the first public set, taken from Genesis 1. Each page keeps the marks from the text.
         </p>
         <ul className="mt-4 divide-y divide-border">
           {PUBLIC_WORDS.map((word) => (

@@ -7,7 +7,7 @@ import {
   type SkipRecord,
 } from "@/lib/paradigms/types";
 
-const SOURCES: readonly PlacementSource[] = ["unset", "quiz", "skip", "chairman"];
+const SOURCES: readonly PlacementSource[] = ["unset", "quiz", "skip", "manual"];
 const MAX_SKIPS = 200;
 const CELL_ID = /^[A-Za-z][A-Za-z-]*\.[A-Za-z0-9.-]+$/;
 
@@ -42,7 +42,7 @@ export function sanitizeProgress(input: unknown): ParadigmProgress {
   }
   return {
     level,
-    placed: row.placed === true || source === "quiz" || source === "skip" || source === "chairman",
+    placed: row.placed === true || source === "quiz" || source === "skip" || source === "manual",
     source: row.placed === true || source !== "unset" ? source : "unset",
     boxes,
     skips: skips.slice(-MAX_SKIPS),
@@ -51,14 +51,14 @@ export function sanitizeProgress(input: unknown): ParadigmProgress {
 }
 
 /**
- * A student save may set quiz or skip. `source: "chairman"` is ignored:
- * only the server manual level-set path may assign it.
+ * A student save may set quiz or skip. `source: "manual"` is ignored:
+ * only the server hand-set level path may assign it.
  */
 export function acceptStudentSave(existing: ParadigmProgress | null, incoming: unknown): ParadigmProgress {
   const parsed = sanitizeProgress(incoming);
-  if (parsed.source !== "chairman") return mergeStudentSave(existing, parsed);
+  if (parsed.source !== "manual") return mergeStudentSave(existing, parsed);
   const kept = existing ?? { ...EMPTY_PROGRESS, boxes: {}, skips: [] };
-  const source = kept.source === "chairman" || kept.source === "quiz" || kept.source === "skip" ? kept.source : "unset";
+  const source = kept.source === "manual" || kept.source === "quiz" || kept.source === "skip" ? kept.source : "unset";
   return sanitizeProgress({
     level: kept.level,
     placed: kept.placed,
@@ -73,12 +73,12 @@ export function acceptStudentSave(existing: ParadigmProgress | null, incoming: u
 export function mergeStudentSave(existing: ParadigmProgress | null, incoming: ParadigmProgress): ParadigmProgress {
   const next = sanitizeProgress(incoming);
   const placement = next.source === "quiz" || next.source === "skip";
-  if (existing?.source === "chairman" && !placement) {
+  if (existing?.source === "manual" && !placement) {
     return sanitizeProgress({
       ...next,
       level: existing.level,
       placed: true,
-      source: "chairman",
+      source: "manual",
       updatedAt: next.updatedAt || new Date().toISOString(),
     });
   }
