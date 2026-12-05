@@ -26,33 +26,61 @@ function sameParticles(marked: readonly string[], expected: readonly LabParticle
   return have.every((item, index) => item === need[index]);
 }
 
-/** Last OSHB stem letter. Prefixes such as the conjunction stay in front of it. */
-export function stemLetter(morph: string): string {
+/** Parts of the last OSHB block, after the language mark. Prefixes stay in front. */
+function morphParts(morph: string): string[] {
   const blocks = morph
     .split("+")
     .map((part) => part.trim())
     .filter(Boolean);
   const block = blocks[blocks.length - 1] ?? "";
   const body = block.startsWith("H") || block.startsWith("A") ? block.slice(1) : block;
-  const parts = body
+  return body
     .split("/")
     .map((part) => part.trim())
     .filter(Boolean);
-  const stem = parts[parts.length - 1] ?? "";
-  return stem[0] ?? "";
 }
 
-/** A noun role cannot sit on a verb stem, and a verb role cannot sit on a noun stem. */
+function hasPronominalSuffix(morph: string): boolean {
+  const parts = morphParts(morph);
+  const last = parts[parts.length - 1] ?? "";
+  return last.startsWith("Sp");
+}
+
+/** Head stem. A pronominal suffix (Sp…) is not the stem: the part before it is. */
+function headPart(morph: string): string {
+  const parts = morphParts(morph);
+  const last = parts[parts.length - 1] ?? "";
+  if (last.startsWith("Sp") && parts.length >= 2) return parts[parts.length - 2] ?? "";
+  return last;
+}
+
+/** Last OSHB stem letter, ignoring a pronominal suffix. Prefixes stay in front of the head. */
+export function stemLetter(morph: string): string {
+  return headPart(morph)[0] ?? "";
+}
+
+/**
+ * A noun role cannot sit on a verb stem, and a verb role cannot sit on a noun stem.
+ * `other` does not fight a morph. The key must still match exactly.
+ */
 export function roleFitsMorph(role: LabRole, morph: string): boolean {
-  const stem = stemLetter(morph);
+  const head = headPart(morph);
+  const stem = head[0] ?? "";
   switch (role) {
     case "verb":
       return stem === "V";
     case "subject":
+      if (stem === "N") return true;
+      if (head.startsWith("Pp")) return true;
+      return head.startsWith("Ac") && hasPronominalSuffix(morph);
     case "object":
-      return stem === "N";
+      return stem === "N" || head.startsWith("To");
     case "particle":
-      return stem !== "" && stem !== "V" && stem !== "N";
+      if (stem === "" || stem === "V" || stem === "N") return false;
+      if (stem === "R" && hasPronominalSuffix(morph)) return false;
+      return true;
+    case "other":
+      return true;
     default: {
       const exhaustive: never = role;
       return exhaustive;
@@ -83,7 +111,7 @@ export function gradeChunks(marks: readonly ChunkMark[], verse: LabVerse = GEN_1
   return { ok: missed.length === 0, missed };
 }
 
-/** The chunk literal, plus any extra literal forms. Smooth waits for a later lab. */
+/** Say tiles: the chunk literal, plus `also`. Smooth is not accepted here unless it is already in `also`. */
 export function acceptedGlosses(chunk: LabChunk): readonly string[] {
   return [chunk.literal, ...chunk.also];
 }
@@ -129,6 +157,39 @@ export function sayChoices(chunk: LabChunk): [string, string, string] {
 export function gradeAssemble(order: readonly string[], verse: LabVerse = GEN_1_3): boolean {
   const accepted = verse.chunks.map((chunk) => chunk.literal);
   return accepted.length === order.length && accepted.every((tile, index) => tile === order[index]);
+}
+
+/** Smooth slot: the chunk `smooth`, or a `smoothAlso` alternate. Say tiles stay out. */
+export function smoothAccepted(chunk: LabChunk, choice: string): boolean {
+  const text = choice.trim();
+  if (chunk.smooth === text) return true;
+  return (chunk.smoothAlso ?? []).some((item) => item === text);
+}
+
+/** True only when every slot is that chunk’s smooth wording, in Hebrew order. */
+export function gradeSmooth(order: readonly string[], verse: LabVerse = GEN_1_3): boolean {
+  return verse.chunks.length === order.length && verse.chunks.every((chunk, index) => smoothAccepted(chunk, order[index] ?? ""));
+}
+
+export function smoothTiles(verse: LabVerse = GEN_1_3): { id: string; label: string }[] {
+  return [...verse.chunks].reverse().map((chunk) => ({ id: chunk.id, label: chunk.smooth }));
+}
+
+const LORD_GOD = "the LORD God";
+const ADONAI_GOD = "Adonai God";
+
+/** The flowing sentence, plus “the LORD God” where that verse allows it. */
+export function flowingSentences(verse: LabVerse, which: "literal" | "smooth"): string[] {
+  const model = which === "literal" ? verse.sentenceLiteral : verse.sentenceSmooth;
+  if (!model) return [];
+  if (verse.sentenceAlsoDivineName && model.includes(ADONAI_GOD)) {
+    return [model, model.replaceAll(ADONAI_GOD, LORD_GOD)];
+  }
+  return [model];
+}
+
+export function gradeFlowingSentence(text: string, verse: LabVerse, which: "literal" | "smooth"): boolean {
+  return flowingSentences(verse, which).includes(text.trim());
 }
 
 export function assembleTiles(verse: LabVerse = GEN_1_3): { id: string; label: string }[] {
@@ -190,6 +251,20 @@ export function assembleEnglishVisible(path: LabPath, revealed: boolean): boolea
   }
 }
 
+/** /iibs/lab hides the smooth tiles until a tap. /listen/lab shows them. */
+export function smoothEnglishVisible(path: LabPath, revealed: boolean): boolean {
+  switch (path) {
+    case "iibs":
+      return revealed;
+    case "bbh":
+      return true;
+    default: {
+      const exhaustive: never = path;
+      return exhaustive;
+    }
+  }
+}
+
 /** /iibs/lab hides Look until a tap. /listen/lab shows it once the step is Look. */
 export function lookEnglishVisible(path: LabPath, step: LabStep, revealed: boolean): boolean {
   if (!publishedEnglishVisible(step)) return false;
@@ -212,8 +287,14 @@ export function isPublishedReading(choice: string, verse: LabVerse = GEN_1_3): b
   return published.some((line) => line === text);
 }
 
+/** A chunk may hold more than one maqqef group. A group is never split across chunks. */
 export function chunksFollowMaqaf(verse: LabVerse = GEN_1_3): boolean {
-  const groups = maqafGroups(verse).map((group) => group.map((word) => word.n).join(","));
-  const chunks = verse.chunks.map((chunk) => chunk.words.join(","));
-  return groups.length === chunks.length && groups.every((group, index) => group === chunks[index]);
+  const groups = maqafGroups(verse).filter((group) => group.length > 1);
+  return groups.every((group) => {
+    const numbers = group.map((word) => word.n);
+    const owner = verse.chunks.find((chunk) => numbers.every((n) => chunk.words.includes(n)));
+    if (!owner) return false;
+    const start = owner.words.indexOf(numbers[0] ?? -1);
+    return numbers.every((n, index) => owner.words[start + index] === n);
+  });
 }

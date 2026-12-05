@@ -1,39 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/panel";
 import { LAB_CREDITS } from "@/lib/translation-lab/credits";
-import jpsGen13File from "../../data/translation-lab/jps1917/GEN.1.3.txt?raw";
 import {
   assembleEnglishVisible,
   assembleTiles,
+  flowingSentences,
   glossVisible,
   gradeAssemble,
   gradeChunks,
   gradeSay,
+  gradeSmooth,
   lookEnglishVisible,
   lookReadings,
   sayChoices,
   sayChoicesVisible,
+  smoothEnglishVisible,
+  smoothTiles,
   type ChunkMark,
 } from "@/lib/translation-lab/grade";
 import { explainMorph } from "@/lib/morph-parse";
 import {
-  chunkHebrew,
+  chunkShown,
   chunkWords,
-  GEN_1_3,
   LAB_PARTICLES,
+  LAB_VERSES,
+  labVerseByRef,
+  lookOrderLines,
+  shownWord,
   verseHebrew,
-  wordFace,
   type LabChunk,
   type LabPath,
   type LabRole,
   type LabStep,
+  type LabVerse,
 } from "@/lib/translation-lab/verse";
 
-const JPS_GEN_1_3 = jpsGen13File.endsWith("\n") ? jpsGen13File.slice(0, -1) : jpsGen13File;
-const ROLES: LabRole[] = ["subject", "verb", "object", "particle"];
-const STEPS: LabStep[] = ["read", "chunk", "say", "assemble", "look"];
+const ROLES: LabRole[] = ["subject", "verb", "object", "particle", "other"];
+const STEPS: LabStep[] = ["read", "chunk", "say", "assemble", "smooth", "look"];
 const NAME = "יהוה";
 
 type DraftMark = { id: string; roles: (LabRole | undefined)[]; particles: string[] };
@@ -58,9 +63,111 @@ function AdonaiNote({ note }: { note: string }) {
   );
 }
 
+function ReadNotes({ verse }: { verse: LabVerse }) {
+  if (!verse.readNotes?.length) return null;
+  return (
+    <div className="mt-4 space-y-2">
+      {verse.readNotes.map((note) => (
+        <p key={note.text} className="text-sm text-primary">
+          {note.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function FlowingSentence({ verse }: { verse: LabVerse }) {
+  const sentences = flowingSentences(verse, "smooth");
+  const model = sentences[0];
+  const alias = sentences[1];
+  if (!model) return null;
+  return (
+    <div>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">The sentence</h2>
+      <p className="mt-1 text-base text-ink">{model}</p>
+      {alias ? <p className="mt-2 text-sm text-muted">Also accepted: {alias}</p> : null}
+      {verse.chunks.some((chunk) => chunk.learnerNote) ? (
+        <div className="mt-3 space-y-2">
+          {verse.chunks.map((chunk) =>
+            chunk.learnerNote ? (
+              <p key={chunk.id} className="text-sm text-primary">
+                {chunk.learnerNote}
+              </p>
+            ) : null,
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function OpenLab({ path }: { path: LabPath }) {
-  const verse = GEN_1_3;
+  const [ref, setRef] = useState(LAB_VERSES[0]?.ref ?? "");
   const [step, setStep] = useState<LabStep>("read");
+  const verse = labVerseByRef(ref);
+  if (!verse) {
+    return (
+      <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+        <p className="text-sm text-muted">This verse is not in the lab.</p>
+      </main>
+    );
+  }
+  return (
+    <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+      <Panel>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Translation lab</p>
+        <h1 className="mt-1 font-display text-3xl font-bold text-ink">
+          Genesis {verse.chapter}:{verse.verse}
+        </h1>
+        <p className="mt-2 text-sm text-muted">
+          {path === "bbh" ? "Grammar Path. The gloss stays hidden until you tap." : "English stays hidden until you tap."}{" "}
+          {path === "bbh" ? (
+            <Link to="/listen" className="font-semibold text-primary">
+              Back
+            </Link>
+          ) : (
+            <Link to="/iibs" className="font-semibold text-primary">
+              Back
+            </Link>
+          )}
+        </p>
+        <nav className="mt-4 flex flex-wrap gap-2" aria-label="Verses">
+          {LAB_VERSES.map((item) => {
+            const pressed = item.ref === verse.ref;
+            return (
+              <button
+                key={item.ref}
+                type="button"
+                aria-pressed={pressed}
+                className={`min-h-11 rounded-[var(--radius-md)] px-3 text-sm font-semibold ${pressed ? "bg-primary text-primary-foreground" : "bg-surface text-ink shadow-[var(--shadow-border)]"}`}
+                onClick={() => {
+                  setRef(item.ref);
+                  setStep("read");
+                }}
+              >
+                {item.chapter}:{item.verse}
+              </button>
+            );
+          })}
+        </nav>
+        <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+          {STEPS.map((name) => (
+            <li key={name} className={name === step ? "text-primary" : undefined} aria-current={name === step ? "step" : undefined}>
+              {name}
+            </li>
+          ))}
+        </ol>
+      </Panel>
+      <LabSession key={verse.ref} path={path} verse={verse} onStep={setStep} />
+    </main>
+  );
+}
+
+function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; onStep: (step: LabStep) => void }) {
+  const [step, setStep] = useState<LabStep>("read");
+  useEffect(() => {
+    onStep(step);
+  }, [onStep, step]);
   const [picked, setPicked] = useState<string | null>(null);
   const [englishTap, setEnglishTap] = useState<string | null>(null);
   const [marks, setMarks] = useState<Record<string, DraftMark>>({});
@@ -70,12 +177,17 @@ export function OpenLab({ path }: { path: LabPath }) {
   const [sayNote, setSayNote] = useState("");
   const [placed, setPlaced] = useState<string[]>([]);
   const [assembleNote, setAssembleNote] = useState("");
-  const [lookOpen, setLookOpen] = useState(false);
   const [assembleOpen, setAssembleOpen] = useState(false);
+  const [smoothPlaced, setSmoothPlaced] = useState<string[]>([]);
+  const [smoothNote, setSmoothNote] = useState("");
+  const [smoothOpen, setSmoothOpen] = useState(false);
+  const [smoothDone, setSmoothDone] = useState(false);
+  const [lookOpen, setLookOpen] = useState(false);
   const shownChunks = chunkMiss ? verse.chunks.filter((chunk) => chunkMiss.includes(chunk.id)) : verse.chunks;
   const sayChunk = verse.chunks[sayAt];
   const look = lookReadings(verse);
   const bank = assembleTiles(verse).filter((tile) => !placed.includes(tile.id));
+  const smoothBank = smoothTiles(verse).filter((tile) => !smoothPlaced.includes(tile.id));
 
   function setWordRole(chunk: LabChunk, index: number, role: LabRole) {
     setMarks((prev) => {
@@ -125,6 +237,10 @@ export function OpenLab({ path }: { path: LabPath }) {
       setPlaced([]);
       setAssembleNote("");
       setAssembleOpen(false);
+      setSmoothPlaced([]);
+      setSmoothNote("");
+      setSmoothOpen(false);
+      setSmoothDone(false);
       setLookOpen(false);
       setStep("assemble");
       return;
@@ -139,38 +255,27 @@ export function OpenLab({ path }: { path: LabPath }) {
       setPlaced([]);
       return;
     }
+    setSmoothPlaced([]);
+    setSmoothNote("");
+    setSmoothOpen(false);
+    setSmoothDone(false);
     setLookOpen(false);
-    setStep("look");
+    setStep("smooth");
+  }
+
+  function checkSmooth() {
+    const order = smoothPlaced.map((id) => verse.chunks.find((chunk) => chunk.id === id)?.smooth ?? "");
+    if (!gradeSmooth(order, verse)) {
+      setSmoothNote("That is not the Hebrew order.");
+      setSmoothPlaced([]);
+      return;
+    }
+    setSmoothDone(true);
+    setSmoothNote("");
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
-      <Panel>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Translation lab</p>
-      <h1 className="mt-1 font-display text-3xl font-bold text-ink">Genesis 1:3</h1>
-      <p className="mt-2 text-sm text-muted">
-        {path === "bbh"
-          ? "Grammar Path. The gloss stays hidden until you tap."
-          : "English stays hidden until you tap."}{" "}
-        {path === "bbh" ? (
-          <Link to="/listen" className="font-semibold text-primary">
-            Back
-          </Link>
-        ) : (
-          <Link to="/iibs" className="font-semibold text-primary">
-            Back
-          </Link>
-        )}
-      </p>
-      <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
-        {STEPS.map((name) => (
-          <li key={name} className={name === step ? "text-primary" : undefined} aria-current={name === step ? "step" : undefined}>
-            {name}
-          </li>
-        ))}
-      </ol>
-      </Panel>
-
+    <>
       {step === "read" ? (
         <Panel className="mt-4">
           <p className="he-verse text-3xl leading-relaxed text-ink" dir="rtl" lang="he">
@@ -185,11 +290,20 @@ export function OpenLab({ path }: { path: LabPath }) {
                 lang="he"
                 onClick={() => setPicked(chunk.id)}
               >
-                <He>{chunkHebrew(chunk)}</He>
+                <He>{chunkShown(chunk, verse)}</He>
               </button>
             ))}
           </div>
-          {picked ? <ParseBlock path={path} chunkId={picked} englishTap={englishTap} onEnglish={() => setEnglishTap(picked)} /> : null}
+          {picked ? (
+            <ParseBlock
+              path={path}
+              verse={verse}
+              chunkId={picked}
+              englishTap={englishTap}
+              onEnglish={() => setEnglishTap(picked)}
+            />
+          ) : null}
+          <ReadNotes verse={verse} />
           <Button type="button" className="mt-4" onClick={() => setStep("chunk")}>
             Mark the chunks
           </Button>
@@ -199,7 +313,7 @@ export function OpenLab({ path }: { path: LabPath }) {
       {step === "chunk" ? (
         <Panel className="mt-4">
           <p className="text-sm text-muted">
-            Mark each word. A maqqef group is one chunk. Mark{" "}
+            Mark each word. A maqqef group stays together. Mark{" "}
             {LAB_PARTICLES.map((particle, index) => (
               <span key={particle}>
                 {index === 0 ? "" : index === LAB_PARTICLES.length - 1 ? ", or " : ", "}
@@ -211,16 +325,16 @@ export function OpenLab({ path }: { path: LabPath }) {
           <ul className="mt-4 space-y-4">
             {shownChunks.map((chunk) => {
               const mark = marks[chunk.id];
-              const words = chunkWords(chunk);
+              const words = chunkWords(chunk, verse);
               return (
                 <li key={chunk.id}>
                   <p className="he-verse text-2xl text-ink" dir="rtl" lang="he">
-                    <He>{chunkHebrew(chunk)}</He>
+                    <He>{chunkShown(chunk, verse)}</He>
                   </p>
                   {words.map((word, index) => (
                     <div key={word.id} className="mt-3">
                       <p className="text-sm text-ink">
-                        <He>{wordFace(word)}</He>
+                        <He>{shownWord(word, verse)}</He>
                         <span className="text-xs text-muted"> OSHB {word.n}</span>
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -272,7 +386,7 @@ export function OpenLab({ path }: { path: LabPath }) {
       {step === "say" && sayChunk ? (
         <Panel className="mt-4">
           <p className="he-verse text-3xl text-ink" dir="rtl" lang="he">
-            <He>{chunkHebrew(sayChunk)}</He>
+            <He>{chunkShown(sayChunk, verse)}</He>
           </p>
           <p className="mt-2 text-sm text-muted">Pick a meaning.</p>
           {path === "iibs" ? (
@@ -320,7 +434,9 @@ export function OpenLab({ path }: { path: LabPath }) {
           ) : null}
           {assembleEnglishVisible(path, assembleOpen) ? (
             <div id="lab-assemble">
-              <p className="mt-3 min-h-12 text-base text-ink">{placed.map((id) => verse.chunks.find((chunk) => chunk.id === id)?.literal).join(" · ") || "Tap a tile."}</p>
+              <p className="mt-3 min-h-12 text-base text-ink">
+                {placed.map((id) => verse.chunks.find((chunk) => chunk.id === id)?.literal).join(" · ") || "Tap a tile."}
+              </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {bank.map((tile) => (
                   <button
@@ -347,6 +463,62 @@ export function OpenLab({ path }: { path: LabPath }) {
         </Panel>
       ) : null}
 
+      {step === "smooth" ? (
+        <Panel className="mt-4">
+          <p className="text-sm text-muted">Put the smooth wordings in Hebrew order.</p>
+          {path === "iibs" ? (
+            <button
+              type="button"
+              className="mt-3 min-h-11 font-semibold text-primary"
+              aria-expanded={smoothOpen}
+              aria-controls="lab-smooth"
+              onClick={() => setSmoothOpen(true)}
+            >
+              English
+            </button>
+          ) : null}
+          {smoothEnglishVisible(path, smoothOpen) ? (
+            <div id="lab-smooth">
+              {smoothDone ? (
+                <div className="mt-3">
+                  <FlowingSentence verse={verse} />
+                  <Button type="button" className="mt-4" onClick={() => setStep("look")}>
+                    Look at the translations
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <p className="mt-3 min-h-12 text-base text-ink">
+                    {smoothPlaced.map((id) => verse.chunks.find((chunk) => chunk.id === id)?.smooth).join(" · ") || "Tap a tile."}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {smoothBank.map((tile) => (
+                      <button
+                        key={tile.id}
+                        type="button"
+                        className="min-h-12 rounded-[var(--radius-md)] bg-surface px-3 text-sm font-semibold text-ink shadow-[var(--shadow-border)]"
+                        onClick={() => setSmoothPlaced((prev) => [...prev, tile.id])}
+                      >
+                        {tile.label}
+                      </button>
+                    ))}
+                  </div>
+                  {smoothNote ? <p className="mt-3 text-sm text-primary">{smoothNote}</p> : null}
+                  <div className="mt-4 flex gap-2">
+                    <Button type="button" variant="outline" onClick={() => setSmoothPlaced((prev) => prev.slice(0, -1))}>
+                      Undo
+                    </Button>
+                    <Button type="button" onClick={checkSmooth}>
+                      Check the smooth order
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : null}
+        </Panel>
+      ) : null}
+
       {step === "look" ? (
         <Panel className="mt-4">
           {path === "iibs" ? (
@@ -362,45 +534,51 @@ export function OpenLab({ path }: { path: LabPath }) {
           ) : null}
           {lookEnglishVisible(path, step, lookOpen) ? (
             <div id="lab-look">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Young's Literal Translation</h2>
+              <FlowingSentence verse={verse} />
+              <h2 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">In Hebrew order</h2>
+              <p className="mt-1 text-base text-ink">{lookOrderLines(verse).join(" · ")}</p>
+              <h2 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">Young's Literal Translation</h2>
               <p className="mt-1 text-base text-ink">{look.ylt}</p>
               <h2 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">World English Bible</h2>
               <p className="mt-1 text-base text-ink">{look.web}</p>
               <h2 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">JPS 1917</h2>
-              <p className="mt-1 text-base text-ink">{JPS_GEN_1_3}</p>
+              <p className="mt-1 text-base text-ink">{look.jps}</p>
               {look.note ? (
                 <p className="mt-4 text-sm text-primary">
                   <AdonaiNote note={look.note} />
                 </p>
               ) : null}
+              <ReadNotes verse={verse} />
               <p className="mt-4 text-xs text-muted">{LAB_CREDITS}</p>
             </div>
           ) : null}
         </Panel>
       ) : null}
-    </main>
+    </>
   );
 }
 
 function ParseBlock({
   path,
+  verse,
   chunkId,
   englishTap,
   onEnglish,
 }: {
   path: LabPath;
+  verse: LabVerse;
   chunkId: string;
   englishTap: string | null;
   onEnglish: () => void;
 }) {
-  const chunk = GEN_1_3.chunks.find((item) => item.id === chunkId);
+  const chunk = verse.chunks.find((item) => item.id === chunkId);
   if (!chunk) return null;
   const showGloss = glossVisible(path, englishTap === chunkId);
   return (
     <div className="mt-4 text-sm text-ink">
-      {chunkWords(chunk).map((word) => (
+      {chunkWords(chunk, verse).map((word) => (
         <p key={word.id}>
-          <He>{wordFace(word)}</He>
+          <He>{shownWord(word, verse)}</He>
           {" · "}
           {explainMorph(word.morph)}
         </p>

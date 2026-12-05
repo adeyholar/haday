@@ -1,11 +1,11 @@
 import { lettersOnly } from "@/lib/hebrew";
 import raw from "../../../data/translation-lab/gen-1-3.json";
 
-export const LAB_PARTICLES = ["ו", "אֵת", "כִּי", "לֹא", "מִן", "בְּ"] as const;
+export const LAB_PARTICLES = ["ו", "אֵת", "כִּי", "לֹא", "מִן", "בְּ", "הַ", "לְ", "כְּ", "אֲשֶׁר", "הֲ"] as const;
 export type LabParticle = (typeof LAB_PARTICLES)[number];
-export type LabRole = "subject" | "verb" | "object" | "particle";
+export type LabRole = "subject" | "verb" | "object" | "particle" | "other";
 export type LabPath = "bbh" | "iibs";
-export type LabStep = "read" | "chunk" | "say" | "assemble" | "look";
+export type LabStep = "read" | "chunk" | "say" | "assemble" | "smooth" | "look";
 
 export type LabWord = {
   n: number;
@@ -20,18 +20,33 @@ export type LabWord = {
 export type LabChunk = {
   id: string;
   words: number[];
-  /** One role per word, in word order. A maqqef group stays one chunk. */
+  /** One role per word, in word order. A maqqef group is never split. */
   roles: LabRole[];
   particles: LabParticle[];
   literal: string;
-  /** Extra literal forms accepted beside `literal`. */
+  /** Extra literal forms accepted beside `literal`. Not smooth-only alternates. */
   also: string[];
   smooth: string;
+  /** Accepted in the smooth check only. Never a Say tile. */
+  smoothAlso?: string[];
+  /** Shown after the smooth wording for this chunk is accepted. */
+  learnerNote?: string;
   wrong: [string, string];
   wrongSource: [string, string];
 };
 
 export type LabReadings = { ylt: string; web: string; jps: string };
+
+export type LabReadNote = {
+  text: string;
+  /** Word number this note is about, when it names one word. */
+  word?: number;
+  /** Show this qere before the stored ketiv surface. The stored word stays the ketiv. */
+  qere?: { word: number; form: string };
+};
+
+/** After submit, these chunks are one line. Tiles and grading stay separate. */
+export type LabTogether = { ids: string[]; text: string };
 
 export type LabVerse = {
   ref: string;
@@ -44,15 +59,36 @@ export type LabVerse = {
   words: LabWord[];
   chunks: LabChunk[];
   readings: LabReadings;
+  /** Flowing English in a literal word order. Not a join of the chunk tiles. */
+  sentenceLiteral?: string;
+  /** Flowing English after a correct smooth check. Not a join of the chunk tiles. */
+  sentenceSmooth?: string;
+  /** A sentence that says “Adonai God” also accepts “the LORD God”. */
+  sentenceAlsoDivineName?: boolean;
+  /** After-submit and Read notes. No review commentary. */
+  readNotes?: LabReadNote[];
+  displayTogether?: LabTogether[];
 };
 
 const MAQAF = "־";
 
-function asVerse(input: typeof raw): LabVerse {
-  return input as LabVerse;
+function asCatalog(input: typeof raw): LabVerse[] {
+  return input as LabVerse[];
 }
 
-export const GEN_1_3: LabVerse = asVerse(raw);
+export const LAB_VERSES: readonly LabVerse[] = asCatalog(raw);
+
+function requireVerse(ref: string): LabVerse {
+  const verse = LAB_VERSES.find((item) => item.ref === ref);
+  if (!verse) throw new Error(`Missing lab verse ${ref}`);
+  return verse;
+}
+
+export const GEN_1_3: LabVerse = requireVerse("Gen.1.3");
+
+export function labVerseByRef(ref: string): LabVerse | undefined {
+  return LAB_VERSES.find((item) => item.ref === ref);
+}
 
 export function nfcHebrew(text: string): string {
   return text.normalize("NFC");
@@ -62,18 +98,31 @@ export function wordFace(word: LabWord): string {
   return nfcHebrew(word.surface);
 }
 
-/** OSHB groups. A maqqef trailer binds this word to the next. Never split one. */
+/** Qere first, stored ketiv beside it. Other words stay the stored surface. */
+export function shownWord(word: LabWord, verse: LabVerse): string {
+  const qere = verse.readNotes?.find((note) => note.qere?.word === word.n)?.qere?.form;
+  const face = wordFace(word);
+  if (!qere) return face;
+  return `${qere} ${face}`;
+}
+
+/** OSHB groups. A maqqef trailer binds this word to the next, including a longer chain. Never split one. */
 export function maqafGroups(verse: LabVerse = GEN_1_3): LabWord[][] {
   const groups: LabWord[][] = [];
-  for (let i = 0; i < verse.words.length; i += 1) {
-    const word = verse.words[i];
-    const next = verse.words[i + 1];
-    if (word && next && word.trailer.includes(MAQAF)) {
-      groups.push([word, next]);
-      i += 1;
-    } else if (word) {
-      groups.push([word]);
+  let index = 0;
+  while (index < verse.words.length) {
+    const group: LabWord[] = [];
+    const word = verse.words[index];
+    if (!word) break;
+    group.push(word);
+    while (index < verse.words.length - 1 && verse.words[index]?.trailer.includes(MAQAF)) {
+      index += 1;
+      const next = verse.words[index];
+      if (!next) break;
+      group.push(next);
     }
+    groups.push(group);
+    index += 1;
   }
   return groups;
 }
@@ -98,10 +147,35 @@ export function chunkHebrew(chunk: LabChunk, verse: LabVerse = GEN_1_3): string 
     .join("");
 }
 
+/** Same as chunkHebrew, with a qere shown before its ketiv. */
+export function chunkShown(chunk: LabChunk, verse: LabVerse = GEN_1_3): string {
+  const words = chunkWords(chunk, verse);
+  return words
+    .map((word, index) => shownWord(word, verse) + (index < words.length - 1 ? word.trailer : ""))
+    .join("");
+}
+
 export function verseHebrew(verse: LabVerse = GEN_1_3): string {
   return nfcHebrew(verse.text);
 }
 
 export function hasDivineName(hebrew: string): boolean {
   return lettersOnly(hebrew).includes("יהוה");
+}
+
+/** Hebrew-order lines for Look. A displayTogether group is one line. */
+export function lookOrderLines(verse: LabVerse): string[] {
+  const lines: string[] = [];
+  const skip = new Set<string>();
+  for (const chunk of verse.chunks) {
+    if (skip.has(chunk.id)) continue;
+    const group = verse.displayTogether?.find((item) => item.ids[0] === chunk.id);
+    if (group) {
+      lines.push(group.text);
+      for (const id of group.ids) skip.add(id);
+      continue;
+    }
+    lines.push(chunk.smooth);
+  }
+  return lines;
 }
