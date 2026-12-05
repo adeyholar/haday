@@ -500,6 +500,8 @@ test("a gloss-bearing read note stays hidden until the gloss tap", () => {
   assert.equal(readNoteVisible("הִיא", "read", false), true);
   assert.equal(noteCarriesEnglishGloss("הִיא"), false);
   assert.equal(readNoteVisible("Read הִיא, “she”.", "look", false), true);
+  const tutor320 = "Word 7 is printed הִוא. Read it הִיא, “she.” In the Torah the word “she” is usually written with the letters הוא, and the vowels show it is read הִיא.";
+  assert.equal(LAB_VERSES.find((item) => item.ref === "Gen.3.20").readNotes[0].text, tutor320);
   for (const ref of ["Gen.2.17", "Gen.3.1", "Gen.3.20"]) {
     const verse = LAB_VERSES.find((item) => item.ref === ref);
     assert.ok(verse.readNotes?.length, ref);

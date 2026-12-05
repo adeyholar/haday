@@ -35,25 +35,25 @@ The engine accepts the Tutor’s keys: role `other`, the longer particle list, a
 
 ## Student note wording for the Tutor
 
-The Biblical Hebrew Tutor must confirm these sentences before merge. Hebrew runs inside each note are the same characters as before. Only the English around them changed.
+Tutor-confirmed 2026-12-05. Genesis 2:17 PASS and Genesis 3:1 PASS, kept exactly. Genesis 3:20 was replaced with the Tutor’s text the same day. Hebrew runs in each note use the same code points as the catalog.
 
-Genesis 2:17 `readNotes[0].text`
+Genesis 2:17 `readNotes[0].text` — Tutor-confirmed 2026-12-05 PASS. Kept exactly.
 
 Old: Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The stored tag stays HR/Sp1cp. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”.
 
 New: Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”.
 
-Genesis 3:20 `readNotes[0].text`
-
-Old: QERE/KETIV: word 7 is printed הִוא: ketiv consonants הוא (the masc. spelling), read as qere הִיא, “she” (a standing qere in the Torah). Show the qere first with the ketiv beside it.
-
-New: Word 7 is printed הִוא. Read הִיא, “she”. The written spelling הוא sits beside that reading.
-
-Genesis 3:1 `readNotes[0].text` (found in the same scan: the tag code `2mp`)
+Genesis 3:1 `readNotes[0].text` — Tutor-confirmed 2026-12-05 PASS. Kept exactly.
 
 Old: תֹאכְלוּ is plural (2mp): the serpent says “you” to both, Eve answers for both.
 
 New: תֹאכְלוּ is plural: the serpent says “you” to both, and Eve answers for both.
+
+Genesis 3:20 `readNotes[0].text` — Tutor-confirmed 2026-12-05. Replaced with the Tutor’s text.
+
+Old: Word 7 is printed הִוא. Read הִיא, “she”. The written spelling הוא sits beside that reading.
+
+New: Word 7 is printed הִוא. Read it הִיא, “she.” In the Torah the word “she” is usually written with the letters הוא, and the vowels show it is read הִיא.
 
 Scan of all 20 items for tag codes (`HR/…`), and for the words stored, show, render, and ketiv/qere display instructions:
 
@@ -64,7 +64,13 @@ On Read, a note that contains English stays hidden until the student taps “Sho
 
 ## Tests actually run
 
-On 5 Dec 2026, in `/agent/repos/haday`, after the review fixes (hidden Read notes, rewritten student notes, smooth miss line, production flag off):
+On 5 Dec 2026, in `/agent/repos/haday`, after the Tutor’s Genesis 3:20 sentence replaced the review rewrite (2:17 and 3:1 left unchanged):
+
+- `npx tsc --noEmit` — exit 0
+- `npx eslint src/lib/translation-lab/verse.ts src/lib/translation-lab/grade.ts src/components/translation-lab-open.tsx scripts/translation-lab.test.mjs --max-warnings 0` — exit 0
+- `node --test scripts/*.test.mjs` — 794 tests, 789 pass, 0 fail, 5 skipped
+
+Earlier the same day, after the review fixes (hidden Read notes, rewritten student notes, smooth miss line, production flag off):
 
 - `npx tsc --noEmit` — exit 0
 - `npx eslint src/lib/translation-lab/verse.ts src/lib/translation-lab/grade.ts src/components/translation-lab-open.tsx scripts/translation-lab.test.mjs --max-warnings 0` — exit 0
@@ -99,4 +105,4 @@ Open http://localhost:8080/listen/lab and choose the Grammar door if the app ask
 
 ## Next step
 
-The Biblical Hebrew Tutor confirms the three rewritten notes above. The Chairman then decides whether to merge. Do not merge. Do not deploy. Production stays closed because `main_haday.yml` now builds with `VITE_TRANSLATION_LAB=false`. Notion Change Log and the Developer Handbook wait until after a yes to merge.
+The Biblical Hebrew Tutor confirmed Genesis 2:17 and Genesis 3:1 on 2026-12-05, and supplied the Genesis 3:20 sentence now in the catalog. The Chairman then decides whether to merge. Do not merge. Do not deploy. Production stays closed because `main_haday.yml` now builds with `VITE_TRANSLATION_LAB=false`. Notion Change Log and the Developer Handbook wait until after a yes to merge.
