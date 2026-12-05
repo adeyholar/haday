@@ -3585,7 +3585,7 @@
     "sentenceSmooth": "But you must not eat from the tree of the knowledge of good and evil, for when you eat of it you will surely die.",
     "readNotes": [
       {
-        "text": "Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The stored tag stays HR/Sp1cp. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”."
+        "text": "Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”."
       }
     ]
   },
@@ -4785,7 +4785,7 @@
     "sentenceAlsoDivineName": true,
     "readNotes": [
       {
-        "text": "תֹאכְלוּ is plural (2mp): the serpent says “you” to both, Eve answers for both.",
+        "text": "תֹאכְלוּ is plural: the serpent says “you” to both, and Eve answers for both.",
         "word": 19
       }
     ]
@@ -6493,7 +6493,7 @@
     "sentenceSmooth": "The man named his wife Eve, because she was the mother of all the living.",
     "readNotes": [
       {
-        "text": "QERE/KETIV: word 7 is printed הִוא: ketiv consonants הוא (the masc. spelling), read as qere הִיא, “she” (a standing qere in the Torah). Show the qere first with the ketiv beside it.",
+        "text": "Word 7 is printed הִוא. Read הִיא, “she”. The written spelling הוא sits beside that reading.",
         "qere": {
           "word": 7,
           "form": "הִיא"

@@ -21,10 +21,10 @@ The engine accepts the Tutor’s keys: role `other`, the longer particle list, a
 - `data/translation-lab/gen-1-3.json` is the catalog: an array of 20 LabVerse objects, sorted 1:1, 1:3, 1:4, … 3:23. `verse.ts` exports `LAB_VERSES` and still exports `GEN_1_3` as the Genesis 1:3 entry. A second, older Genesis 1:3 object was not kept. Item 1’s `also` on c3 includes “let it be”.
 - The review `draft` block and the top-level review keys (`_readme`, `changeLog`, `openQuestionsForTutor`, `heldAndOpenItems`, verdicts) are not in the app data. Hebrew fields were copied, not retyped, and checked byte for byte against `data/wlc/Gen/{1,2,3}.json.gz`. Nothing was NFC-normalized in the stored text. The OSHB pin stays `3d15126fb1ef74867fc1434be1942e837932691f` and the dataset stays `1.2.0`.
 - Optional fields actually shipped: `sentenceLiteral`, `sentenceSmooth`, `sentenceAlsoDivineName` (only where the draft set it), `readNotes`, `displayTogether` (Genesis 1:31 c5+c6, text “and behold, it was very good”), chunk `learnerNote` (Genesis 1:1 c1, the short “no the” note), and chunk `smoothAlso` (Genesis 1:10 c4, “Land” only). “Land” is not in `also`.
-- Student notes, and nothing else from the draft: the Genesis 3:20 qere note (qere הִיא shown first, stored ketiv הִ֥וא unchanged), the Genesis 2:17 words 7 and 11 reading as 3ms “from it” with the stored tag HR/Sp1cp left in place, and the Genesis 3:1 plural-“you” note on תֹאכְלוּ. The same 3ms reading is recorded for 3:3, 3:11, and 3:17 when those verses are added later. Genesis 3:22 stays 1cp “from us”. The divine-name sentence “The Hebrew has יהוה; this lab reads it as Adonai.” is the existing Look note (`ADONAI_NOTE`) whenever the verse text contains יהוה. It is not copied a second time into `readNotes`. Where `sentenceAlsoDivineName` is set, the flowing sentence also accepts “the LORD God” in place of “Adonai God”.
+- Student notes, and nothing else from the draft: the Genesis 3:20 reading note (the screen still shows qere הִיא first, stored ketiv הִ֥וא unchanged), the Genesis 2:17 words 7 and 11 reading as “from it”, and the Genesis 3:1 plural-“you” note on תֹאכְלוּ. The same reading is recorded for 3:3, 3:11, and 3:17 when those verses are added later. Genesis 3:22 stays “from us”. The wording the student sees was rewritten after review; the old and new sentences are listed below for the Biblical Hebrew Tutor. The divine-name sentence “The Hebrew has יהוה; this lab reads it as Adonai.” is the existing Look note (`ADONAI_NOTE`) whenever the verse text contains יהוה. It is not copied a second time into `readNotes`. Where `sentenceAlsoDivineName` is set, `gradeFlowingSentence` also accepts “the LORD God” in place of “Adonai God”. `gradeFlowingSentence` and `sentenceLiteral` are shipped in the engine and the catalog. No screen calls them yet. The screen shows `sentenceSmooth` after a correct smooth check.
 - The four keys flipped from `other` to `subject` in this same change: Genesis 3:10 c7, 3:19 c12, 3:20 c6, and 2:25 c2.
 - JPS 1917 pin files for the 19 verses that were missing are one line each under `data/translation-lab/jps1917/`, copied from BibleNLP/ebible `corpus/eng-engjps.txt` at commit `7c76696c0ab2a5b69258342522fdb2c5db055200`. Each `readings.jps` equals its pin line. YLT and WEB on every item still match `data/paradigms/ylt.json` and `public/tanakh/books/Gen.json`. `SOURCES.md` and `SHA256SUMS` name the catalog and all 20 pin files.
-- `VITE_TRANSLATION_LAB` is unchanged. The lab stays closed unless the image build passes `true`. `Dockerfile` declares `ARG VITE_TRANSLATION_LAB` and leaves it empty when the build does not pass it. `.github/workflows/main_haday.yml` already passes `VITE_TRANSLATION_LAB=true` when `main` is built and deployed. This branch does not change that workflow and does not deploy. A later image enables the lab by building with that arg set to `true`. A build that omits it keeps the lab closed.
+- Production must not open the lab on merge. In `.github/workflows/main_haday.yml` the Docker build arg changed from `VITE_TRANSLATION_LAB=true` to `VITE_TRANSLATION_LAB=false`. That file is the Azure production workflow, and it runs only on a push to `main`. No other workflow, Dockerfile default, or preview config in this repo sets the flag. `Dockerfile` still declares `ARG VITE_TRANSLATION_LAB` and leaves it empty when a build does not pass it, so an unset arg stays closed. A local or preview build can still pass `VITE_TRANSLATION_LAB=true` and show the lab. This branch does not deploy.
 - The Listen card line stays “Translate Genesis 1:3 word by word.” The existing test locks that sentence. The lab screen itself no longer hard-codes one verse.
 - `docs/ASBUILT.md` does not describe the Translation Lab, so it was not edited. `CHANGELOG.md` was not edited. Notion was not edited.
 
@@ -33,19 +33,50 @@ The engine accepts the Tutor’s keys: role `other`, the longer particle list, a
 - Do not merge until the Chairman says yes. Claude Code reviews the open pull request after that, when the Chairman says the build is done. This branch was not sent to Claude.
 - The Scripture Path lab (`/iibs/lab`) uses the same screen with English hidden until a tap. That hide-until-tap behaviour is covered by the script tests. A browser pass of `/iibs/lab` did not finish: with accounts off, the dev user can hold only one door, and the Grammar door was already chosen. `/listen/lab` on the existing port 8080 server redirected to `/login` because that server has accounts on, so the closed-lab sentence was not seen in the browser. The script test still locks “This lab is closed” when the flag is off.
 
+## Student note wording for the Tutor
+
+The Biblical Hebrew Tutor must confirm these sentences before merge. Hebrew runs inside each note are the same characters as before. Only the English around them changed.
+
+Genesis 2:17 `readNotes[0].text`
+
+Old: Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The stored tag stays HR/Sp1cp. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”.
+
+New: Words 7 and 11 (מִמֶּ֑נּוּ; מִמֶּ֖נּוּ) are read as 3rd masc. sing. “from it”. The same reading applies at Genesis 3:3, 3:11, and 3:17. Genesis 3:22 stays “from us”.
+
+Genesis 3:20 `readNotes[0].text`
+
+Old: QERE/KETIV: word 7 is printed הִוא: ketiv consonants הוא (the masc. spelling), read as qere הִיא, “she” (a standing qere in the Torah). Show the qere first with the ketiv beside it.
+
+New: Word 7 is printed הִוא. Read הִיא, “she”. The written spelling הוא sits beside that reading.
+
+Genesis 3:1 `readNotes[0].text` (found in the same scan: the tag code `2mp`)
+
+Old: תֹאכְלוּ is plural (2mp): the serpent says “you” to both, Eve answers for both.
+
+New: תֹאכְלוּ is plural: the serpent says “you” to both, and Eve answers for both.
+
+Scan of all 20 items for tag codes (`HR/…`), and for the words stored, show, render, and ketiv/qere display instructions:
+
+- The three notes above are the only student-facing hits. `learnerNote` on Genesis 1:1 c1 has none of those.
+- `wrongSource` strings still contain OSHB morph codes such as `HR/Ncbsa`. Those lines are the audit for a wrong tile. The screen does not show them. They were not rewritten. One of them is also a ketiv/qere comment, still not shown: Genesis 3:20 c6 `wrongSource[0]` is `General scholarship: reads the written (ketiv) consonants as masculine; the qere is “she”`. Left unchanged.
+
+On Read, a note that contains English stays hidden until the student taps “Show the English for this word”. The Smooth miss line is exactly `Not quite. That is not the Hebrew order.`
+
 ## Tests actually run
 
-On 5 Dec 2026, in `/agent/repos/haday`, after the catalog and the engine were in place, and again for the lab script after the step names were moved onto the header card:
+On 5 Dec 2026, in `/agent/repos/haday`, after the review fixes (hidden Read notes, rewritten student notes, smooth miss line, production flag off):
 
 - `npx tsc --noEmit` — exit 0
 - `npx eslint src/lib/translation-lab/verse.ts src/lib/translation-lab/grade.ts src/components/translation-lab-open.tsx scripts/translation-lab.test.mjs --max-warnings 0` — exit 0
-- `node --test scripts/*.test.mjs` — 793 tests, 788 pass, 0 fail, 5 skipped
-- `node --test scripts/translation-lab.test.mjs` — 7 pass, 0 fail (this run is included in the full script run above, and was repeated after the header change)
+- `node --test scripts/translation-lab.test.mjs` — 8 pass, 0 fail
+- `node --test scripts/*.test.mjs` — 794 tests, 789 pass, 0 fail, 5 skipped
+
+Earlier the same day, before those fixes: `node --test scripts/*.test.mjs` was 793 tests, 788 pass, 0 fail, 5 skipped.
 
 Browser, on `http://127.0.0.1:8091/listen/lab`, with `VITE_TRANSLATION_LAB=true` and `VITE_AUTH_ENABLED=false`, after the dev user chose the Grammar door:
 
 - The verse buttons run 1:1, 1:3, 1:4, 1:5, 1:8, 1:10, 1:27, 1:31, 2:7, 2:15, 2:17, 2:18, 2:25, 3:1, 3:9, 3:10, 3:13, 3:19, 3:20, 3:23. The steps are read, chunk, say, assemble, smooth, look, on the header card.
-- Genesis 3:20 shows the qere note, and the chunk shows הִיא before the stored ketiv.
+- After the review fix, on Read for Genesis 3:20 the English note that says “she” is absent until “Show the English for this word” is tapped, and then that note appears. Genesis 2:17 does not show “from it” before that tap. The chunk button still shows הִיא before the stored ketiv.
 - Genesis 1:1 offers subject, verb, object, particle, and other, and the particle row includes הַ, לְ, כְּ, אֲשֶׁר, and הֲ.
 - Genesis 1:3 was marked, said, assembled, and smoothed. The smooth step showed “God said, “Let there be light,” and there was light.” Look showed that sentence, Young’s Literal Translation, the World English Bible, and JPS 1917 “And God said: 'Let there be light.' And there was light.”
 
@@ -68,4 +99,4 @@ Open http://localhost:8080/listen/lab and choose the Grammar door if the app ask
 
 ## Next step
 
-The Chairman reviews the pull request and decides whether to merge. Do not merge. Do not deploy. After the Chairman says the build is done, Claude Code reviews the open pull request. Notion Change Log and the Developer Handbook wait until after a yes to merge.
+The Biblical Hebrew Tutor confirms the three rewritten notes above. The Chairman then decides whether to merge. Do not merge. Do not deploy. Production stays closed because `main_haday.yml` now builds with `VITE_TRANSLATION_LAB=false`. Notion Change Log and the Developer Handbook wait until after a yes to merge.

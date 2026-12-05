@@ -35,8 +35,9 @@ jobs:
           push: true
           tags: hadayjemacr-g0e6f4axe0fgdxfj.azurecr.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_E97B94A5850F4327B110DF13D00FEDBC }}/haday:${{ github.sha }}
           file: ./Dockerfile
+          # Production stays closed. A later build sets this to true when the Chairman says the lab is live.
           build-args: |
-            VITE_TRANSLATION_LAB=true
+            VITE_TRANSLATION_LAB=false
 
   deploy:
     runs-on: ubuntu-latest

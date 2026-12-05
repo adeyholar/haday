@@ -210,6 +210,21 @@ export function publishedEnglishVisible(step: LabStep): boolean {
   return step === "look";
 }
 
+/** A note with Latin letters carries an English gloss. Hebrew-only notes do not. */
+export function noteCarriesEnglishGloss(text: string): boolean {
+  return /[A-Za-z]/.test(text);
+}
+
+/**
+ * On Read, a gloss-bearing note stays hidden until the gloss tap.
+ * Hebrew-only notes, and every note after Read, stay visible.
+ */
+export function readNoteVisible(text: string, step: LabStep, englishTapped: boolean): boolean {
+  if (step !== "read") return true;
+  if (!noteCarriesEnglishGloss(text)) return true;
+  return englishTapped;
+}
+
 /** Both paths keep the class gloss behind a tap. */
 export function glossVisible(path: LabPath, englishTapped: boolean): boolean {
   switch (path) {

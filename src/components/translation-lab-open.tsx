@@ -14,6 +14,7 @@ import {
   gradeSmooth,
   lookEnglishVisible,
   lookReadings,
+  readNoteVisible,
   sayChoices,
   sayChoicesVisible,
   smoothEnglishVisible,
@@ -63,11 +64,12 @@ function AdonaiNote({ note }: { note: string }) {
   );
 }
 
-function ReadNotes({ verse }: { verse: LabVerse }) {
-  if (!verse.readNotes?.length) return null;
+function ReadNotes({ verse, step, englishTapped }: { verse: LabVerse; step: LabStep; englishTapped: boolean }) {
+  const notes = (verse.readNotes ?? []).filter((note) => readNoteVisible(note.text, step, englishTapped));
+  if (notes.length === 0) return null;
   return (
     <div className="mt-4 space-y-2">
-      {verse.readNotes.map((note) => (
+      {notes.map((note) => (
         <p key={note.text} className="text-sm text-primary">
           {note.text}
         </p>
@@ -266,7 +268,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
   function checkSmooth() {
     const order = smoothPlaced.map((id) => verse.chunks.find((chunk) => chunk.id === id)?.smooth ?? "");
     if (!gradeSmooth(order, verse)) {
-      setSmoothNote("That is not the Hebrew order.");
+      setSmoothNote("Not quite. That is not the Hebrew order.");
       setSmoothPlaced([]);
       return;
     }
@@ -303,7 +305,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
               onEnglish={() => setEnglishTap(picked)}
             />
           ) : null}
-          <ReadNotes verse={verse} />
+          <ReadNotes verse={verse} step="read" englishTapped={englishTap !== null} />
           <Button type="button" className="mt-4" onClick={() => setStep("chunk")}>
             Mark the chunks
           </Button>
@@ -548,7 +550,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
                   <AdonaiNote note={look.note} />
                 </p>
               ) : null}
-              <ReadNotes verse={verse} />
+              <ReadNotes verse={verse} step="look" englishTapped />
               <p className="mt-4 text-xs text-muted">{LAB_CREDITS}</p>
             </div>
           ) : null}

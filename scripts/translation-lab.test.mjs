@@ -27,6 +27,8 @@ const {
   sayChoicesVisible,
   lookEnglishVisible,
   assembleEnglishVisible,
+  noteCarriesEnglishGloss,
+  readNoteVisible,
   smoothEnglishVisible,
   isPublishedReading,
   chunksFollowMaqaf,
@@ -48,6 +50,9 @@ test("the lab flag is off unless the build turns it on", () => {
   assert.equal(translationLabFlagOn("true"), true);
   const flag = readFileSync(join(labDir, "flag.ts"), "utf8");
   assert.match(flag, /VITE_TRANSLATION_LAB === "true"/);
+  const workflow = readFileSync(join(root, ".github/workflows/main_haday.yml"), "utf8");
+  assert.match(workflow, /VITE_TRANSLATION_LAB=false/);
+  assert.doesNotMatch(workflow, /VITE_TRANSLATION_LAB=true/);
   const page = readFileSync(join(root, "src/components/translation-lab.tsx"), "utf8");
   assert.match(page, /translationLabEnabled\(\)/);
   assert.match(page, /import\.meta\.env\.VITE_TRANSLATION_LAB !== "true"/);
@@ -485,4 +490,28 @@ test("the twenty Genesis 1–3 items match OSHB and grade under the lab rules", 
   assert.equal(gradeFlowingSentence(called.sentenceSmooth.replaceAll("Adonai God", "the LORD God"), called, "smooth"), true);
   assert.equal(gradeFlowingSentence(begin.sentenceSmooth.replaceAll("God", "the LORD God"), begin, "smooth"), false);
   assert.equal(lookReadings(called).note, ADONAI_NOTE);
+});
+
+test("a gloss-bearing read note stays hidden until the gloss tap", () => {
+  assert.equal(readNoteVisible("Words 7 and 11 are read as “from it”.", "read", false), false);
+  assert.equal(readNoteVisible("Read הִיא, “she”.", "read", false), false);
+  assert.equal(readNoteVisible("the serpent says “you” to both", "read", false), false);
+  assert.equal(readNoteVisible("Words 7 and 11 are read as “from it”.", "read", true), true);
+  assert.equal(readNoteVisible("הִיא", "read", false), true);
+  assert.equal(noteCarriesEnglishGloss("הִיא"), false);
+  assert.equal(readNoteVisible("Read הִיא, “she”.", "look", false), true);
+  for (const ref of ["Gen.2.17", "Gen.3.1", "Gen.3.20"]) {
+    const verse = LAB_VERSES.find((item) => item.ref === ref);
+    assert.ok(verse.readNotes?.length, ref);
+    for (const note of verse.readNotes) {
+      assert.equal(noteCarriesEnglishGloss(note.text), true, ref);
+      assert.equal(readNoteVisible(note.text, "read", false), false, `${ref} before tap`);
+      assert.equal(readNoteVisible(note.text, "read", true), true, `${ref} after tap`);
+    }
+  }
+  const page = readFileSync(join(root, "src/components/translation-lab-open.tsx"), "utf8");
+  assert.match(page, /readNoteVisible\(note\.text, step, englishTapped\)/);
+  assert.match(page, /step="read" englishTapped=\{englishTap !== null\}/);
+  assert.match(page, /Not quite\. That is not the Hebrew order\./);
+  assert.doesNotMatch(page, /setSmoothNote\("That is not the Hebrew order\."\)/);
 });
