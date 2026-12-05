@@ -12,13 +12,14 @@ const jiti = createJiti(import.meta.url, { alias: { "@": join(root, "src") } });
 const { translationLabFlagOn } = await jiti.import(join(root, "src/lib/translation-lab/flag.ts"));
 const { showTranslationLabListenCard } = await jiti.import(join(root, "src/lib/translation-lab/listen-card.ts"));
 const { LAB_CREDITS, ADONAI_NOTE } = await jiti.import(join(root, "src/lib/translation-lab/credits.ts"));
-const { GEN_1_3, chunkHebrew, verseHebrew, maqafGroups, hasDivineName } = await jiti.import(
-  join(root, "src/lib/translation-lab/verse.ts"),
-);
+const { GEN_1_3, LAB_VERSES, LAB_PARTICLES, chunkHebrew, verseHebrew, maqafGroups, hasDivineName, shownWord, lookOrderLines } =
+  await jiti.import(join(root, "src/lib/translation-lab/verse.ts"));
 const {
   gradeChunks,
   gradeSay,
   gradeAssemble,
+  gradeSmooth,
+  gradeFlowingSentence,
   sayChoices,
   lookReadings,
   publishedEnglishVisible,
@@ -26,6 +27,9 @@ const {
   sayChoicesVisible,
   lookEnglishVisible,
   assembleEnglishVisible,
+  noteCarriesEnglishGloss,
+  readNoteVisible,
+  smoothEnglishVisible,
   isPublishedReading,
   chunksFollowMaqaf,
   assembleTiles,
@@ -46,6 +50,9 @@ test("the lab flag is off unless the build turns it on", () => {
   assert.equal(translationLabFlagOn("true"), true);
   const flag = readFileSync(join(labDir, "flag.ts"), "utf8");
   assert.match(flag, /VITE_TRANSLATION_LAB === "true"/);
+  const workflow = readFileSync(join(root, ".github/workflows/main_haday.yml"), "utf8");
+  assert.match(workflow, /VITE_TRANSLATION_LAB=false/);
+  assert.doesNotMatch(workflow, /VITE_TRANSLATION_LAB=true/);
   const page = readFileSync(join(root, "src/components/translation-lab.tsx"), "utf8");
   assert.match(page, /translationLabEnabled\(\)/);
   assert.match(page, /import\.meta\.env\.VITE_TRANSLATION_LAB !== "true"/);
@@ -86,7 +93,8 @@ test("the lab pins its snapshot and does not call Sefaria", () => {
     const file = readFileSync(join(root, "data/translation-lab", name));
     assert.equal(createHash("sha256").update(file).digest("hex"), hex, name);
   }
-  assert.deepEqual(names, ["gen-1-3.json", "jps1917/GEN.1.3.txt"]);
+  const pins = ["gen-1-3.json", ...LAB_VERSES.map((verse) => `jps1917/GEN.${verse.chapter}.${verse.verse}.txt`)];
+  assert.deepEqual(names, pins);
   assert.equal(GEN_1_3.oshb, "3d15126fb1ef74867fc1434be1942e837932691f");
   assert.equal(GEN_1_3.dataset, "1.2.0");
   const joined = labFiles.join("\n");
@@ -136,7 +144,11 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   for (const chunk of GEN_1_3.chunks) {
     assert.equal(chunk.roles.length, chunk.words.length);
     assert.equal(gradeSay(chunk.id, chunk.literal), true);
-    if (chunk.smooth !== chunk.literal) assert.equal(gradeSay(chunk.id, chunk.smooth), false);
+    for (const extra of chunk.also) assert.equal(gradeSay(chunk.id, extra), true, extra);
+    if (chunk.smooth !== chunk.literal && !chunk.also.includes(chunk.smooth)) {
+      assert.equal(gradeSay(chunk.id, chunk.smooth), false);
+    }
+    if (chunk.also.includes(chunk.smooth)) assert.equal(gradeSay(chunk.id, chunk.smooth), true);
     assert.equal(gradeSay(chunk.id, chunk.wrong[0]), false);
     assert.equal(gradeSay(chunk.id, chunk.wrong[1]), false);
     const choices = sayChoices(chunk);
@@ -168,12 +180,14 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   const c3 = GEN_1_3.chunks.find((chunk) => chunk.id === "c3");
   assert.equal(c3.wrongSource[0], "misparse: HVqj3ms read as HC/Vqw3ms (word 5)");
   assert.equal(c3.wrongSource[0].match(/read as (\S+)/)[1], "HC/Vqw3ms");
-  const accepted = new Set(GEN_1_3.chunks.flatMap((chunk) => [chunk.literal, ...chunk.also]));
   for (const chunk of GEN_1_3.chunks) {
+    const accepted = new Set([chunk.literal, ...chunk.also]);
     for (const tile of chunk.wrong) assert.equal(accepted.has(tile), false, tile);
   }
   assert.equal(gradeSay("c1", "and said"), true);
   assert.equal(gradeSay("c3", "let be"), true);
+  assert.equal(gradeSay("c3", "let it be"), true);
+  assert.ok(GEN_1_3.chunks.find((chunk) => chunk.id === "c3").also.includes("let it be"));
   assert.equal(gradeSay("c5", "and light was"), true);
   assert.equal(new Set(literalSlots).size > 1, true);
   assert.equal(literalSlots.every((slot) => slot === 1), false);
@@ -184,6 +198,8 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   const smooth = GEN_1_3.chunks.map((chunk) => chunk.smooth);
   assert.equal(gradeAssemble(literal), true);
   assert.equal(gradeAssemble(smooth), false);
+  assert.equal(gradeSmooth(smooth), true);
+  assert.equal(gradeSmooth(literal), false);
   assert.equal(gradeAssemble(assembleTiles().map((tile) => tile.label)), false);
   const marks = GEN_1_3.chunks.map((chunk) => ({ id: chunk.id, roles: chunk.roles, particles: chunk.particles }));
   assert.equal(gradeChunks(marks).ok, true);
@@ -206,7 +222,11 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   assert.equal(publishedEnglishVisible("chunk"), false);
   assert.equal(publishedEnglishVisible("say"), false);
   assert.equal(publishedEnglishVisible("assemble"), false);
+  assert.equal(publishedEnglishVisible("smooth"), false);
   assert.equal(publishedEnglishVisible("look"), true);
+  assert.equal(smoothEnglishVisible("bbh", false), true);
+  assert.equal(smoothEnglishVisible("iibs", false), false);
+  assert.equal(smoothEnglishVisible("iibs", true), true);
   assert.equal(glossVisible("bbh", false), false);
   assert.equal(glossVisible("bbh", true), true);
   assert.equal(glossVisible("iibs", false), false);
@@ -232,7 +252,10 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   assert.match(page, /aria-expanded/);
   assert.match(page, /aria-controls/);
   assert.match(page, /aria-controls="lab-assemble"/);
-  assert.match(page, /jps1917\/GEN\.1\.3\.txt\?raw/);
+  assert.match(page, /look\.jps/);
+  assert.doesNotMatch(page, /jps1917\/GEN\.1\.3\.txt/);
+  assert.match(page, /LAB_VERSES/);
+  assert.doesNotMatch(page, /GEN_1_3/);
   const ylt = JSON.parse(readFileSync(join(root, "data/paradigms/ylt.json"), "utf8"));
   const book = JSON.parse(readFileSync(join(root, "public/tanakh/books/Gen.json"), "utf8"));
   const row = book.chapters["1"].find((item) => item.v === 3);
@@ -246,4 +269,251 @@ test("say, assemble, and look follow the lab rules for Genesis 1:3", () => {
   assert.match(sources, /jps1917\/GEN\.1\.3\.txt/);
   assert.match(sources, /Public Domain/);
   assert.doesNotMatch(sources, /sefaria/i);
+  assert.doesNotMatch(sources, /Genesis 1:3 only/);
+});
+
+const ACCEPT_BOTH = [
+  ["Gen.1.5", "c10", "the first day"],
+  ["Gen.1.4", "c5", "and separated"],
+  ["Gen.3.10", "c2", "your voice"],
+  ["Gen.3.10", "c6", "because naked"],
+  ["Gen.3.20", "c5", "because"],
+  ["Gen.2.18", "c9", "suitable for him"],
+  ["Gen.1.27", "c3", "mankind"],
+  ["Gen.2.7", "c11", "a living being"],
+  ["Gen.2.17", "c8", "when you eat"],
+  ["Gen.2.17", "c10", "you will surely die"],
+  ["Gen.3.19", "c2", "your face"],
+];
+
+test("the twenty Genesis 1–3 items match OSHB and grade under the lab rules", () => {
+  assert.equal(LAB_VERSES.length, 20);
+  assert.deepEqual(
+    LAB_VERSES.map((verse) => `${verse.chapter}:${verse.verse}`),
+    ["1:1", "1:3", "1:4", "1:5", "1:8", "1:10", "1:27", "1:31", "2:7", "2:15", "2:17", "2:18", "2:25", "3:1", "3:9", "3:10", "3:13", "3:19", "3:20", "3:23"],
+  );
+  const catalog = readFileSync(join(root, "data/translation-lab/gen-1-3.json"), "utf8");
+  assert.equal(catalog.includes('"draft"'), false);
+  assert.equal(catalog.includes("tutorVerdict"), false);
+  assert.equal(catalog.includes("_readme"), false);
+  const ylt = JSON.parse(readFileSync(join(root, "data/paradigms/ylt.json"), "utf8"));
+  const book = JSON.parse(readFileSync(join(root, "public/tanakh/books/Gen.json"), "utf8"));
+  const chapters = new Map();
+  const roles = new Set(["subject", "verb", "object", "particle", "other"]);
+  const particles = new Set(LAB_PARTICLES);
+  for (const verse of LAB_VERSES) {
+    if (!chapters.has(verse.chapter)) {
+      const chapter = JSON.parse(gunzipSync(readFileSync(join(root, `data/wlc/Gen/${verse.chapter}.json.gz`))).toString("utf8"));
+      chapters.set(verse.chapter, chapter);
+    }
+    const source = chapters.get(verse.chapter).verses.find((item) => item.ref === verse.ref);
+    assert.equal(verse.oshb, "3d15126fb1ef74867fc1434be1942e837932691f");
+    assert.equal(verse.dataset, "1.2.0");
+    assert.equal(verse.text, source.text);
+    assert.equal(verse.words.length, source.words.length);
+    verse.words.forEach((word, index) => {
+      const oshb = source.words[index];
+      assert.equal(word.n, oshb.pos);
+      assert.equal(word.id, oshb.id);
+      assert.equal(word.surface, oshb.surface);
+      assert.equal(word.trailer, oshb.trailer);
+      assert.equal(word.lemma, oshb.lemma);
+      assert.equal(word.morph, oshb.morph);
+      assert.equal(word.consonants, oshb.consonants);
+    });
+    const seen = new Map();
+    for (const chunk of verse.chunks) {
+      for (const n of chunk.words) seen.set(n, (seen.get(n) ?? 0) + 1);
+    }
+    for (let n = 1; n <= verse.words.length; n += 1) assert.equal(seen.get(n), 1, `${verse.ref}#${n}`);
+    assert.equal(verse.readings.ylt.length > 0, true);
+    assert.equal(verse.readings.web.length > 0, true);
+    assert.equal(verse.readings.jps.length > 0, true);
+    assert.equal(verse.readings.ylt, ylt.verses[verse.ref]);
+    const row = book.chapters[String(verse.chapter)].find((item) => item.v === verse.verse);
+    assert.equal(verse.readings.web, row.en.lines[0].text);
+    const jpsPath = join(root, `data/translation-lab/jps1917/GEN.${verse.chapter}.${verse.verse}.txt`);
+    assert.equal(verse.readings.jps, readFileSync(jpsPath, "utf8").replace(/\n$/, ""));
+    assert.equal(chunksFollowMaqaf(verse), true, verse.ref);
+    const literals = verse.chunks.map((chunk) => chunk.literal);
+    const smooths = verse.chunks.map((chunk) => chunk.smooth);
+    const smoothsMatchLiterals = verse.chunks.every((chunk) => chunk.smooth === chunk.literal);
+    assert.equal(gradeAssemble(literals, verse), true);
+    assert.equal(gradeAssemble(smooths, verse), false);
+    assert.equal(gradeSmooth(smooths, verse), true);
+    assert.equal(gradeSmooth(literals, verse), smoothsMatchLiterals);
+    const marks = verse.chunks.map((chunk) => ({ id: chunk.id, roles: chunk.roles, particles: chunk.particles }));
+    assert.equal(gradeChunks(marks, verse).ok, true, verse.ref);
+    for (const chunk of verse.chunks) {
+      assert.equal(chunk.roles.length, chunk.words.length);
+      assert.equal(chunk.wrong.length, 2);
+      assert.equal(chunk.wrongSource.length, 2);
+      for (const role of chunk.roles) assert.equal(roles.has(role), true, role);
+      for (const particle of chunk.particles) assert.equal(particles.has(particle), true, particle);
+      assert.equal(gradeSay(chunk.id, chunk.literal, verse), true);
+      for (const extra of chunk.also) assert.equal(gradeSay(chunk.id, extra, verse), true, `${verse.ref} ${chunk.id} ${extra}`);
+      assert.equal(gradeSay(chunk.id, chunk.wrong[0], verse), false);
+      assert.equal(gradeSay(chunk.id, chunk.wrong[1], verse), false);
+      if (chunk.smooth !== chunk.literal && !chunk.also.includes(chunk.smooth)) {
+        assert.equal(gradeSay(chunk.id, chunk.smooth, verse), false, `${verse.ref} ${chunk.id}`);
+      }
+      const choices = sayChoices(chunk);
+      assert.equal(choices.length, 3);
+      assert.ok(choices.includes(chunk.literal));
+      assert.equal(isPublishedReading(chunk.wrong[0], verse), false);
+      assert.equal(isPublishedReading(chunk.wrong[1], verse), false);
+      const accepted = new Set([chunk.literal, ...chunk.also]);
+      for (const tile of chunk.wrong) {
+        assert.equal(accepted.has(tile), false, `${verse.ref} ${chunk.id} ${tile}`);
+        assert.notEqual(tile, verse.readings.ylt);
+        assert.notEqual(tile, verse.readings.web);
+        assert.notEqual(tile, verse.readings.jps);
+      }
+      const words = chunk.words.map((n) => verse.words.find((word) => word.n === n));
+      const tags = new Set(words.map((word) => word.morph));
+      for (const sourceLine of chunk.wrongSource) {
+        if (!sourceLine.startsWith("misparse")) continue;
+        assert.match(sourceLine, /^misparse: \S+ read as \S+/);
+        const codes = sourceLine.match(/[HA][A-Z][A-Za-z0-9]*(?:\/[A-Za-z0-9]+)*/g) ?? [];
+        assert.ok(codes.some((code) => tags.has(code)), sourceLine);
+        const misread = sourceLine.match(/read as (\S+)/)?.[1];
+        assert.equal(typeof misread, "string", sourceLine);
+        assert.ok(codes.includes(misread), sourceLine);
+        assert.equal(tags.has(misread), false, sourceLine);
+      }
+    }
+  }
+
+  const begin = LAB_VERSES.find((verse) => verse.ref === "Gen.1.1");
+  const beginChunk = begin.chunks.find((chunk) => chunk.id === "c1");
+  assert.equal(gradeSay("c1", "in beginning", begin), true);
+  assert.equal(gradeSay("c1", "In the beginning", begin), false);
+  assert.equal(begin.chunks.map((chunk) => chunk.smooth)[0], "In the beginning");
+  assert.equal(gradeSmooth(begin.chunks.map((chunk) => chunk.smooth), begin), true);
+  assert.equal(beginChunk.learnerNote?.includes("no “the”"), true);
+  assert.equal(beginChunk.also.includes("In the beginning"), false);
+
+  const earth = LAB_VERSES.find((verse) => verse.ref === "Gen.1.10").chunks.find((chunk) => chunk.id === "c4");
+  const earthVerse = LAB_VERSES.find((verse) => verse.ref === "Gen.1.10");
+  assert.equal(gradeSay("c4", "Land", earthVerse), false);
+  assert.equal(gradeSay("c4", "Earth", earthVerse), true);
+  const earthSmooth = earthVerse.chunks.map((chunk) => (chunk.id === "c4" ? "Land" : chunk.smooth));
+  assert.equal(gradeSmooth(earthSmooth, earthVerse), true);
+  assert.deepEqual(earth.smoothAlso, ["Land"]);
+  assert.equal(earth.literal, "Earth");
+  assert.equal(earth.smooth, "Earth");
+
+  const made = LAB_VERSES.find((verse) => verse.ref === "Gen.1.27");
+  for (const id of ["c7", "c11"]) {
+    const chunk = made.chunks.find((item) => item.id === id);
+    assert.deepEqual(chunk.roles, ["object"]);
+    const morph = made.words.find((word) => word.n === chunk.words[0]).morph;
+    assert.equal(roleFitsMorph("object", morph), true);
+  }
+
+  for (const [ref, id] of [
+    ["Gen.3.10", "c7"],
+    ["Gen.3.19", "c12"],
+    ["Gen.3.20", "c6"],
+    ["Gen.2.25", "c2"],
+  ]) {
+    const verse = LAB_VERSES.find((item) => item.ref === ref);
+    const chunk = verse.chunks.find((item) => item.id === id);
+    assert.deepEqual(chunk.roles, ["subject"], `${ref} ${id}`);
+    const morph = verse.words.find((word) => word.n === chunk.words[0]).morph;
+    assert.equal(roleFitsMorph("subject", morph), true, morph);
+  }
+
+  const day = LAB_VERSES.find((verse) => verse.ref === "Gen.1.31");
+  assert.ok(maqafGroups(day).some((group) => group.map((word) => word.n).join(",") === "3,4,5"));
+  assert.deepEqual(day.displayTogether, [{ ids: ["c5", "c6"], text: "and behold, it was very good" }]);
+  assert.ok(lookOrderLines(day).includes("and behold, it was very good"));
+  assert.equal(lookOrderLines(day).includes("and behold, it was good"), false);
+  assert.equal(lookOrderLines(day).includes("very"), false);
+  const dayMarks = day.chunks.map((chunk) => ({ id: chunk.id, roles: chunk.roles, particles: chunk.particles }));
+  assert.equal(gradeChunks(dayMarks, day).ok, true);
+  assert.equal(gradeSay("c5", day.chunks.find((chunk) => chunk.id === "c5").literal, day), true);
+  assert.equal(gradeSay("c6", day.chunks.find((chunk) => chunk.id === "c6").literal, day), true);
+
+  const qereVerse = LAB_VERSES.find((verse) => verse.ref === "Gen.3.20");
+  const qereWord = qereVerse.words.find((word) => word.n === 7);
+  assert.equal(qereWord.surface, "הִ֥וא");
+  assert.equal(shownWord(qereWord, qereVerse).startsWith("הִיא "), true);
+  assert.ok(shownWord(qereWord, qereVerse).includes(qereWord.surface));
+
+  assert.equal(roleFitsMorph("particle", "HR"), true);
+  assert.equal(roleFitsMorph("particle", "HR/Sp3ms"), false);
+  assert.equal(roleFitsMorph("other", "HR/Sp3ms"), true);
+  assert.equal(roleFitsMorph("verb", "HNcmsa"), false);
+  assert.equal(roleFitsMorph("subject", "HC/Vqw3ms"), false);
+  assert.equal(roleFitsMorph("other", "HC/Vqw3ms"), true);
+  assert.equal(roleFitsMorph("verb", "HC/Vqw3ms/Sp3ms"), true);
+  const verbKey = GEN_1_3.chunks.map((chunk) => ({ id: chunk.id, roles: chunk.roles, particles: chunk.particles }));
+  const markedOther = verbKey.map((mark) => (mark.id === "c1" ? { ...mark, roles: ["other"] } : mark));
+  assert.deepEqual(gradeChunks(markedOther).missed, ["c1"]);
+  const verbMarkedOther = {
+    ...GEN_1_3,
+    chunks: GEN_1_3.chunks.map((chunk) => (chunk.id === "c1" ? { ...chunk, roles: ["other"] } : chunk)),
+  };
+  const otherMarks = verbMarkedOther.chunks.map((chunk) => ({ id: chunk.id, roles: chunk.roles, particles: chunk.particles }));
+  assert.equal(gradeChunks(otherMarks, verbMarkedOther).ok, true);
+
+  const split = {
+    ...GEN_1_3,
+    chunks: GEN_1_3.chunks.flatMap((chunk) =>
+      chunk.id === "c5"
+        ? [
+            { ...chunk, id: "c5a", words: [5], roles: ["verb"] },
+            { ...chunk, id: "c5b", words: [6], roles: ["subject"] },
+          ]
+        : [chunk],
+    ),
+  };
+  assert.equal(chunksFollowMaqaf(split), false);
+  const together = LAB_VERSES.find((verse) => verse.ref === "Gen.3.9");
+  assert.equal(together.chunks.find((chunk) => chunk.id === "c2").words.length > 1, true);
+  assert.equal(chunksFollowMaqaf(together), true);
+
+  for (const [ref, id, gloss] of ACCEPT_BOTH) {
+    const verse = LAB_VERSES.find((item) => item.ref === ref);
+    const chunk = verse.chunks.find((item) => item.id === id);
+    assert.notEqual(chunk.smooth, chunk.literal, `${ref} ${id}`);
+    assert.equal(chunk.also.includes(gloss), true, `${ref} ${id}`);
+    assert.equal(gradeSay(id, gloss, verse), true);
+    assert.equal(chunk.smooth === gloss || chunk.also.includes(chunk.smooth), true);
+  }
+  assert.equal(ACCEPT_BOTH.length, 11);
+
+  const called = LAB_VERSES.find((verse) => verse.ref === "Gen.3.9");
+  assert.equal(called.sentenceAlsoDivineName, true);
+  assert.equal(gradeFlowingSentence(called.sentenceSmooth, called, "smooth"), true);
+  assert.equal(gradeFlowingSentence(called.sentenceSmooth.replaceAll("Adonai God", "the LORD God"), called, "smooth"), true);
+  assert.equal(gradeFlowingSentence(begin.sentenceSmooth.replaceAll("God", "the LORD God"), begin, "smooth"), false);
+  assert.equal(lookReadings(called).note, ADONAI_NOTE);
+});
+
+test("a gloss-bearing read note stays hidden until the gloss tap", () => {
+  assert.equal(readNoteVisible("Words 7 and 11 are read as “from it”.", "read", false), false);
+  assert.equal(readNoteVisible("Read הִיא, “she”.", "read", false), false);
+  assert.equal(readNoteVisible("the serpent says “you” to both", "read", false), false);
+  assert.equal(readNoteVisible("Words 7 and 11 are read as “from it”.", "read", true), true);
+  assert.equal(readNoteVisible("הִיא", "read", false), true);
+  assert.equal(noteCarriesEnglishGloss("הִיא"), false);
+  assert.equal(readNoteVisible("Read הִיא, “she”.", "look", false), true);
+  const tutor320 = "Word 7 is printed הִוא. Read it הִיא, “she.” In the Torah the word “she” is usually written with the letters הוא, and the vowels show it is read הִיא.";
+  assert.equal(LAB_VERSES.find((item) => item.ref === "Gen.3.20").readNotes[0].text, tutor320);
+  for (const ref of ["Gen.2.17", "Gen.3.1", "Gen.3.20"]) {
+    const verse = LAB_VERSES.find((item) => item.ref === ref);
+    assert.ok(verse.readNotes?.length, ref);
+    for (const note of verse.readNotes) {
+      assert.equal(noteCarriesEnglishGloss(note.text), true, ref);
+      assert.equal(readNoteVisible(note.text, "read", false), false, `${ref} before tap`);
+      assert.equal(readNoteVisible(note.text, "read", true), true, `${ref} after tap`);
+    }
+  }
+  const page = readFileSync(join(root, "src/components/translation-lab-open.tsx"), "utf8");
+  assert.match(page, /readNoteVisible\(note\.text, step, englishTapped\)/);
+  assert.match(page, /step="read" englishTapped=\{englishTap !== null\}/);
+  assert.match(page, /Not quite\. That is not the Hebrew order\./);
+  assert.doesNotMatch(page, /setSmoothNote\("That is not the Hebrew order\."\)/);
 });
