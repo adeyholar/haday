@@ -1,5 +1,7 @@
 # Handover
 
+The Translation Lab is live. The Chairman (Adeola) said “Make it live” on 2026-12-05 12:26 PM ET and approved turning it on for students in production. `.github/workflows/main_haday.yml` builds with `VITE_TRANSLATION_LAB=true` again, the same setting as before #275 switched it off.
+
 This branch is not merged. Do not merge it. Do not deploy it. Merge waits for the Chairman’s yes.
 
 Branch: `cursor/translation-lab-genesis-1-3-f49a`
@@ -24,13 +26,13 @@ The engine accepts the Tutor’s keys: role `other`, the longer particle list, a
 - Student notes, and nothing else from the draft: the Genesis 3:20 reading note (the screen still shows qere הִיא first, stored ketiv הִ֥וא unchanged), the Genesis 2:17 words 7 and 11 reading as “from it”, and the Genesis 3:1 plural-“you” note on תֹאכְלוּ. The same reading is recorded for 3:3, 3:11, and 3:17 when those verses are added later. Genesis 3:22 stays “from us”. The wording the student sees was rewritten after review; the old and new sentences are listed below for the Biblical Hebrew Tutor. The divine-name sentence “The Hebrew has יהוה; this lab reads it as Adonai.” is the existing Look note (`ADONAI_NOTE`) whenever the verse text contains יהוה. It is not copied a second time into `readNotes`. Where `sentenceAlsoDivineName` is set, `gradeFlowingSentence` also accepts “the LORD God” in place of “Adonai God”. `gradeFlowingSentence` and `sentenceLiteral` are shipped in the engine and the catalog. No screen calls them yet. The screen shows `sentenceSmooth` after a correct smooth check.
 - The four keys flipped from `other` to `subject` in this same change: Genesis 3:10 c7, 3:19 c12, 3:20 c6, and 2:25 c2.
 - JPS 1917 pin files for the 19 verses that were missing are one line each under `data/translation-lab/jps1917/`, copied from BibleNLP/ebible `corpus/eng-engjps.txt` at commit `7c76696c0ab2a5b69258342522fdb2c5db055200`. Each `readings.jps` equals its pin line. YLT and WEB on every item still match `data/paradigms/ylt.json` and `public/tanakh/books/Gen.json`. `SOURCES.md` and `SHA256SUMS` name the catalog and all 20 pin files.
-- Production must not open the lab on merge. In `.github/workflows/main_haday.yml` the Docker build arg changed from `VITE_TRANSLATION_LAB=true` to `VITE_TRANSLATION_LAB=false`. That file is the Azure production workflow, and it runs only on a push to `main`. No other workflow, Dockerfile default, or preview config in this repo sets the flag. `Dockerfile` still declares `ARG VITE_TRANSLATION_LAB` and leaves it empty when a build does not pass it, so an unset arg stays closed. A local or preview build can still pass `VITE_TRANSLATION_LAB=true` and show the lab. This branch does not deploy.
+- #275 set the production build arg to `VITE_TRANSLATION_LAB=false` so that merge would not open the lab. The Chairman then said make it live, and the arg is `true` again. `Dockerfile` still leaves the arg empty when a build does not pass it. An unset arg stays closed.
 - The Listen card line stays “Translate Genesis 1:3 word by word.” The existing test locks that sentence. The lab screen itself no longer hard-codes one verse.
 - `docs/ASBUILT.md` does not describe the Translation Lab, so it was not edited. `CHANGELOG.md` was not edited. Notion was not edited.
 
 ## Blockers
 
-- The Chairman approved the merge on 2026-12-05 and waived Claude Code’s re-review. Do not deploy. Production stays closed because `main_haday.yml` builds with `VITE_TRANSLATION_LAB=false`.
+- The Chairman said “Make it live” on 2026-12-05. Production builds with `VITE_TRANSLATION_LAB=true`.
 - The Scripture Path lab (`/iibs/lab`) uses the same screen with English hidden until a tap. That hide-until-tap behaviour is covered by the script tests. A browser pass of `/iibs/lab` did not finish: with accounts off, the dev user can hold only one door, and the Grammar door was already chosen. `/listen/lab` on the existing port 8080 server redirected to `/login` because that server has accounts on, so the closed-lab sentence was not seen in the browser. The script test still locks “This lab is closed” when the flag is off.
 
 ## Student note wording
@@ -106,6 +108,17 @@ npm run dev
 
 Open http://localhost:8080/listen/lab and choose the Grammar door if the app asks. The lab is closed if `VITE_TRANSLATION_LAB` is not `true`.
 
+## Go-live checks
+
+On 5 Dec 2026, in `/agent/repos/haday`, after setting the production build arg back to `VITE_TRANSLATION_LAB=true`:
+
+- `npx tsc --noEmit` — exit 0
+- `npx eslint src/lib/translation-lab/verse.ts src/lib/translation-lab/grade.ts src/components/translation-lab-open.tsx scripts/translation-lab.test.mjs --max-warnings 0` — exit 0
+- `node --test scripts/translation-lab.test.mjs` — 8 pass, 0 fail, 0 skipped
+- `node --test scripts/*.test.mjs` — 794 tests, 789 pass, 0 fail, 5 skipped
+
+The script test that locked the production arg at `false` now expects `true`. The deploy of `9e93a83` (lab still off) completed successfully before this change.
+
 ## Next step
 
-Tutor confirmation is done. The Chairman approved the merge on 2026-12-05 without waiting for Claude Code’s re-review. Do not deploy. Production stays closed because `main_haday.yml` builds with `VITE_TRANSLATION_LAB=false`. Notion Change Log and the Developer Handbook wait until after the merge.
+The lab is live as of the Chairman’s approval on 2026-12-05 12:26 PM ET. Production builds with `VITE_TRANSLATION_LAB=true`. Notion Change Log and the Developer Handbook can be updated after this merge.

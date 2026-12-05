@@ -51,8 +51,8 @@ test("the lab flag is off unless the build turns it on", () => {
   const flag = readFileSync(join(labDir, "flag.ts"), "utf8");
   assert.match(flag, /VITE_TRANSLATION_LAB === "true"/);
   const workflow = readFileSync(join(root, ".github/workflows/main_haday.yml"), "utf8");
-  assert.match(workflow, /VITE_TRANSLATION_LAB=false/);
-  assert.doesNotMatch(workflow, /VITE_TRANSLATION_LAB=true/);
+  assert.match(workflow, /VITE_TRANSLATION_LAB=true/);
+  assert.doesNotMatch(workflow, /VITE_TRANSLATION_LAB=false/);
   const page = readFileSync(join(root, "src/components/translation-lab.tsx"), "utf8");
   assert.match(page, /translationLabEnabled\(\)/);
   assert.match(page, /import\.meta\.env\.VITE_TRANSLATION_LAB !== "true"/);
