@@ -6,6 +6,7 @@ import gen1013 from "../../../data/translation-lab/gen-10-13.json";
 import gen1417 from "../../../data/translation-lab/gen-14-17.json";
 import gen1821 from "../../../data/translation-lab/gen-18-21.json";
 import gen2225 from "../../../data/translation-lab/gen-22-25.json";
+import gen2629 from "../../../data/translation-lab/gen-26-29.json";
 
 export const LAB_PARTICLES = ["ו", "אֵת", "כִּי", "לֹא", "מִן", "בְּ", "הַ", "לְ", "כְּ", "אֲשֶׁר", "הֲ"] as const;
 export type LabParticle = (typeof LAB_PARTICLES)[number];
@@ -82,7 +83,7 @@ function asCatalog(input: readonly object[]): LabVerse[] {
   return input as LabVerse[];
 }
 
-/** Genesis order: 1–3, then 4–6, then 7–9, then 10–13, then 14–17, then 18–21, then 22–25. */
+/** Genesis order: 1–3, then 4–6, then 7–9, then 10–13, then 14–17, then 18–21, then 22–25, then 26–29. */
 export const LAB_VERSES: readonly LabVerse[] = [
   ...asCatalog(gen13),
   ...asCatalog(gen46),
@@ -91,6 +92,7 @@ export const LAB_VERSES: readonly LabVerse[] = [
   ...asCatalog(gen1417),
   ...asCatalog(gen1821),
   ...asCatalog(gen2225),
+  ...asCatalog(gen2629),
 ];
 
 function requireVerse(ref: string): LabVerse {
