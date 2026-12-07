@@ -98,6 +98,8 @@ test("the lab pins its snapshot and does not call Sefaria", () => {
     "gen-1-3.json",
     "gen-4-6.json",
     "gen-7-9.json",
+    "gen-10-13.json",
+    "gen-14-17.json",
     ...LAB_VERSES.map((verse) => `jps1917/GEN.${verse.chapter}.${verse.verse}.txt`),
   ];
   assert.deepEqual(names, pins);
@@ -292,16 +294,19 @@ const ACCEPT_BOTH = [
   ["Gen.3.19", "c2", "your face"],
 ];
 
-test("the fifty-seven Genesis 1–9 items match OSHB and grade under the lab rules", () => {
+test("the one hundred Genesis 1–17 items match OSHB and grade under the lab rules", () => {
   const gen13 = ["1:1", "1:3", "1:4", "1:5", "1:8", "1:10", "1:27", "1:31", "2:7", "2:15", "2:17", "2:18", "2:25", "3:1", "3:9", "3:10", "3:13", "3:19", "3:20", "3:23"];
   const gen46 = ["4:1", "4:2", "4:6", "4:8", "4:9", "4:10", "4:16", "5:1", "5:2", "5:5", "5:24", "5:29", "6:5", "6:6", "6:8", "6:9", "6:11", "6:22"];
   const gen79 = ["7:1", "7:4", "7:11", "7:16", "7:21", "7:24", "8:1", "8:4", "8:7", "8:11", "8:20", "8:22", "9:1", "9:6", "9:9", "9:11", "9:13", "9:20", "9:26"];
-  assert.equal(LAB_VERSES.length, 57);
+  const gen1013 = ["10:1", "10:8", "10:9", "10:25", "11:1", "11:4", "11:5", "11:8", "11:9", "12:1", "12:2", "12:3", "12:4", "12:7", "12:13", "13:2", "13:8", "13:12", "13:16", "13:17"];
+  const gen1417 = ["14:12", "14:13", "14:18", "14:19", "14:20", "15:1", "15:5", "15:6", "15:7", "15:13", "15:18", "16:1", "16:2", "16:4", "16:7", "16:11", "17:1", "17:3", "17:5", "17:10", "17:15", "17:19", "17:22"];
+  assert.equal(LAB_VERSES.length, 100);
+  assert.equal(gen1417.includes("14:22"), false);
   assert.deepEqual(
     LAB_VERSES.map((verse) => `${verse.chapter}:${verse.verse}`),
-    [...gen13, ...gen46, ...gen79],
+    [...gen13, ...gen46, ...gen79, ...gen1013, ...gen1417],
   );
-  for (const name of ["gen-1-3.json", "gen-4-6.json", "gen-7-9.json"]) {
+  for (const name of ["gen-1-3.json", "gen-4-6.json", "gen-7-9.json", "gen-10-13.json", "gen-14-17.json"]) {
     const catalog = readFileSync(join(root, "data/translation-lab", name), "utf8");
     assert.equal(catalog.includes('"draft"'), false, name);
     assert.equal(catalog.includes("tutorVerdict"), false, name);
@@ -403,7 +408,10 @@ test("the fifty-seven Genesis 1–9 items match OSHB and grade under the lab rul
     if (verse.sentenceAlsoDivineName) {
       assert.equal(gradeFlowingSentence(verse.sentenceSmooth.replaceAll("Adonai", "the LORD"), verse, "smooth"), true, verse.ref);
       assert.equal(gradeFlowingSentence(verse.sentenceLiteral.replaceAll("Adonai", "the LORD"), verse, "literal"), true, verse.ref);
-      assert.equal(gradeFlowingSentence(verse.sentenceSmooth.replaceAll("Adonai", "God"), verse, "smooth"), false, verse.ref);
+      // Some approved smooth lines already say "the LORD". Replacing "Adonai" there changes nothing.
+      if (verse.sentenceSmooth.includes("Adonai")) {
+        assert.equal(gradeFlowingSentence(verse.sentenceSmooth.replaceAll("Adonai", "God"), verse, "smooth"), false, verse.ref);
+      }
     } else if (verse.sentenceSmooth?.includes("Adonai")) {
       assert.equal(gradeFlowingSentence(verse.sentenceSmooth.replaceAll("Adonai", "the LORD"), verse, "smooth"), false, verse.ref);
     }
@@ -604,4 +612,33 @@ test("a sample of Genesis 4–9 Hebrew bytes matches the Tutor-approved input", 
   assert.equal(nonNfc >= 4, true);
   assert.ok(files.has("gen-4-6.json"));
   assert.ok(files.has("gen-7-9.json"));
+});
+
+test("a sample of Genesis 10–17 Hebrew bytes matches the Tutor-approved input", () => {
+  const { samples } = JSON.parse(readFileSync(join(root, "scripts/translation-lab-gen-10-17-hebrew-bytes.json"), "utf8"));
+  assert.equal(samples.length >= 8, true);
+  const files = new Map();
+  let nonNfc = 0;
+  for (const sample of samples) {
+    if (!files.has(sample.file)) files.set(sample.file, readFileSync(join(root, "data/translation-lab", sample.file)));
+    const file = files.get(sample.file);
+    const catalog = JSON.parse(file.toString("utf8"));
+    const verse = catalog.find((item) => item.ref === sample.ref);
+    const value = hebrewAt(verse, sample.path);
+    const expected = Buffer.from(sample.utf8);
+    assert.ok(Buffer.from(value, "utf8").equals(expected), `${sample.ref} ${sample.path}`);
+    assert.ok(file.includes(expected), `${sample.file} ${sample.ref} ${sample.path}`);
+    if (sample.notNfc) {
+      nonNfc += 1;
+      assert.notEqual(value, value.normalize("NFC"), `${sample.ref} ${sample.path}`);
+    }
+  }
+  assert.equal(nonNfc >= 4, true);
+  assert.ok(files.has("gen-10-13.json"));
+  assert.ok(files.has("gen-14-17.json"));
+  const tsere = samples.find((sample) => sample.ref === "Gen.16.2" && sample.path === "word:16:surface");
+  assert.ok(tsere);
+  const bytes = Buffer.from(tsere.utf8);
+  assert.ok(bytes.includes(Buffer.from([0xd6, 0xb5])), "Gen 16:2 word 16 keeps tsere");
+  assert.equal(bytes.includes(Buffer.from([0xd6, 0xb6])), false);
 });

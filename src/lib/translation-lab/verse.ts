@@ -2,6 +2,8 @@ import { lettersOnly } from "@/lib/hebrew";
 import gen13 from "../../../data/translation-lab/gen-1-3.json";
 import gen46 from "../../../data/translation-lab/gen-4-6.json";
 import gen79 from "../../../data/translation-lab/gen-7-9.json";
+import gen1013 from "../../../data/translation-lab/gen-10-13.json";
+import gen1417 from "../../../data/translation-lab/gen-14-17.json";
 
 export const LAB_PARTICLES = ["ו", "אֵת", "כִּי", "לֹא", "מִן", "בְּ", "הַ", "לְ", "כְּ", "אֲשֶׁר", "הֲ"] as const;
 export type LabParticle = (typeof LAB_PARTICLES)[number];
@@ -78,8 +80,14 @@ function asCatalog(input: readonly object[]): LabVerse[] {
   return input as LabVerse[];
 }
 
-/** Genesis order: 1–3, then 4–6, then 7–9. */
-export const LAB_VERSES: readonly LabVerse[] = [...asCatalog(gen13), ...asCatalog(gen46), ...asCatalog(gen79)];
+/** Genesis order: 1–3, then 4–6, then 7–9, then 10–13, then 14–17. */
+export const LAB_VERSES: readonly LabVerse[] = [
+  ...asCatalog(gen13),
+  ...asCatalog(gen46),
+  ...asCatalog(gen79),
+  ...asCatalog(gen1013),
+  ...asCatalog(gen1417),
+];
 
 function requireVerse(ref: string): LabVerse {
   const verse = LAB_VERSES.find((item) => item.ref === ref);
