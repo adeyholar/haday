@@ -175,15 +175,15 @@ export function smoothTiles(verse: LabVerse = GEN_1_3): { id: string; label: str
   return [...verse.chunks].reverse().map((chunk) => ({ id: chunk.id, label: chunk.smooth }));
 }
 
-const LORD_GOD = "the LORD God";
-const ADONAI_GOD = "Adonai God";
+const LORD = "the LORD";
+const ADONAI = "Adonai";
 
-/** The flowing sentence, plus “the LORD God” where that verse allows it. */
+/** The flowing sentence, plus “the LORD” (“the LORD God” for “Adonai God”) where that verse allows it. */
 export function flowingSentences(verse: LabVerse, which: "literal" | "smooth"): string[] {
   const model = which === "literal" ? verse.sentenceLiteral : verse.sentenceSmooth;
   if (!model) return [];
-  if (verse.sentenceAlsoDivineName && model.includes(ADONAI_GOD)) {
-    return [model, model.replaceAll(ADONAI_GOD, LORD_GOD)];
+  if (verse.sentenceAlsoDivineName && model.includes(ADONAI)) {
+    return [model, model.replaceAll(ADONAI, LORD)];
   }
   return [model];
 }

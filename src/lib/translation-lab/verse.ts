@@ -63,7 +63,7 @@ export type LabVerse = {
   sentenceLiteral?: string;
   /** Flowing English after a correct smooth check. Not a join of the chunk tiles. */
   sentenceSmooth?: string;
-  /** A sentence that says “Adonai God” also accepts “the LORD God”. */
+  /** A sentence that says “Adonai” also accepts “the LORD” (“the LORD God” when the model says “Adonai God”). */
   sentenceAlsoDivineName?: boolean;
   /** After-submit and Read notes. No review commentary. */
   readNotes?: LabReadNote[];

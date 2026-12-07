@@ -20,6 +20,7 @@ const {
   gradeAssemble,
   gradeSmooth,
   gradeFlowingSentence,
+  flowingSentences,
   sayChoices,
   lookReadings,
   publishedEnglishVisible,
@@ -489,6 +490,15 @@ test("the twenty Genesis 1–3 items match OSHB and grade under the lab rules", 
   assert.equal(gradeFlowingSentence(called.sentenceSmooth, called, "smooth"), true);
   assert.equal(gradeFlowingSentence(called.sentenceSmooth.replaceAll("Adonai God", "the LORD God"), called, "smooth"), true);
   assert.equal(gradeFlowingSentence(begin.sentenceSmooth.replaceAll("God", "the LORD God"), begin, "smooth"), false);
+  // The Name alone ("Adonai said …"): "the LORD" is accepted too where the verse sets sentenceAlsoDivineName.
+  const nameAlone = { ...called, sentenceSmooth: "Adonai said to Cain.", sentenceLiteral: "And Adonai said to Cain.", sentenceAlsoDivineName: true };
+  assert.equal(gradeFlowingSentence("Adonai said to Cain.", nameAlone, "smooth"), true);
+  assert.equal(gradeFlowingSentence("the LORD said to Cain.", nameAlone, "smooth"), true);
+  assert.equal(gradeFlowingSentence("And the LORD said to Cain.", nameAlone, "literal"), true);
+  assert.equal(gradeFlowingSentence("God said to Cain.", nameAlone, "smooth"), false);
+  assert.equal(gradeFlowingSentence("the LORD said to Cain.", { ...nameAlone, sentenceAlsoDivineName: false }, "smooth"), false);
+  // Gen 1–3 behaviour is unchanged: "Adonai God" still gives "the LORD God", and only that.
+  assert.deepEqual(flowingSentences(called, "smooth"), [called.sentenceSmooth, called.sentenceSmooth.replaceAll("Adonai God", "the LORD God")]);
   assert.equal(lookReadings(called).note, ADONAI_NOTE);
 });
 
