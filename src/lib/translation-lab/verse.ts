@@ -1,5 +1,7 @@
 import { lettersOnly } from "@/lib/hebrew";
-import raw from "../../../data/translation-lab/gen-1-3.json";
+import gen13 from "../../../data/translation-lab/gen-1-3.json";
+import gen46 from "../../../data/translation-lab/gen-4-6.json";
+import gen79 from "../../../data/translation-lab/gen-7-9.json";
 
 export const LAB_PARTICLES = ["ו", "אֵת", "כִּי", "לֹא", "מִן", "בְּ", "הַ", "לְ", "כְּ", "אֲשֶׁר", "הֲ"] as const;
 export type LabParticle = (typeof LAB_PARTICLES)[number];
@@ -72,11 +74,12 @@ export type LabVerse = {
 
 const MAQAF = "־";
 
-function asCatalog(input: typeof raw): LabVerse[] {
+function asCatalog(input: readonly object[]): LabVerse[] {
   return input as LabVerse[];
 }
 
-export const LAB_VERSES: readonly LabVerse[] = asCatalog(raw);
+/** Genesis order: 1–3, then 4–6, then 7–9. */
+export const LAB_VERSES: readonly LabVerse[] = [...asCatalog(gen13), ...asCatalog(gen46), ...asCatalog(gen79)];
 
 function requireVerse(ref: string): LabVerse {
   const verse = LAB_VERSES.find((item) => item.ref === ref);

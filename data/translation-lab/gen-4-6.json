@@ -1,0 +1,6014 @@
+[
+  {
+    "ref": "Gen.4.1",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 1,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וְהָ֣אָדָ֔ם יָדַ֖ע אֶת־חַוָּ֣ה אִשְׁתּ֑וֹ וַתַּ֨הַר֙ וַתֵּ֣לֶד אֶת־קַ֔יִן וַתֹּ֕אמֶר קָנִ֥יתִי אִ֖ישׁ אֶת־יְהוָֽה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01L3V",
+        "surface": "וְהָ֣אָדָ֔ם",
+        "trailer": " ",
+        "lemma": "c/d/120",
+        "morph": "HC/Td/Ncmsa",
+        "consonants": "והאדם"
+      },
+      {
+        "n": 2,
+        "id": "01Nkc",
+        "surface": "יָדַ֖ע",
+        "trailer": " ",
+        "lemma": "3045",
+        "morph": "HVqp3ms",
+        "consonants": "ידע"
+      },
+      {
+        "n": 3,
+        "id": "018qm",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 4,
+        "id": "01XRb",
+        "surface": "חַוָּ֣ה",
+        "trailer": " ",
+        "lemma": "2332",
+        "morph": "HNp",
+        "consonants": "חוה"
+      },
+      {
+        "n": 5,
+        "id": "01AkY",
+        "surface": "אִשְׁתּ֑וֹ",
+        "trailer": " ",
+        "lemma": "802",
+        "morph": "HNcfsc/Sp3ms",
+        "consonants": "אשתו"
+      },
+      {
+        "n": 6,
+        "id": "01e5T",
+        "surface": "וַתַּ֨הַר֙",
+        "trailer": " ",
+        "lemma": "c/2029",
+        "morph": "HC/Vqw3fs",
+        "consonants": "ותהר"
+      },
+      {
+        "n": 7,
+        "id": "01MGG",
+        "surface": "וַתֵּ֣לֶד",
+        "trailer": " ",
+        "lemma": "c/3205",
+        "morph": "HC/Vqw3fs",
+        "consonants": "ותלד"
+      },
+      {
+        "n": 8,
+        "id": "016q3",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 9,
+        "id": "01MDa",
+        "surface": "קַ֔יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 10,
+        "id": "01WBd",
+        "surface": "וַתֹּ֕אמֶר",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3fs",
+        "consonants": "ותאמר"
+      },
+      {
+        "n": 11,
+        "id": "01jGt",
+        "surface": "קָנִ֥יתִי",
+        "trailer": " ",
+        "lemma": "7069",
+        "morph": "HVqp1cs",
+        "consonants": "קניתי"
+      },
+      {
+        "n": 12,
+        "id": "01tyS",
+        "surface": "אִ֖ישׁ",
+        "trailer": " ",
+        "lemma": "376",
+        "morph": "HNcmsa",
+        "consonants": "איש"
+      },
+      {
+        "n": 13,
+        "id": "01k6N",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "854",
+        "morph": "HR",
+        "consonants": "את"
+      },
+      {
+        "n": 14,
+        "id": "01mY8",
+        "surface": "יְהוָֽה",
+        "trailer": "׃",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [
+          "ו",
+          "הַ"
+        ],
+        "literal": "and the man",
+        "also": [],
+        "smooth": "the man",
+        "wrong": [
+          "and a man",
+          "and the ground"
+        ],
+        "wrongSource": [
+          "misparse: HC/Td/Ncmsa read as HC/Ncmsa",
+          "Strong's H127 sense: ground"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "knew",
+        "also": [],
+        "smooth": "knew",
+        "smoothAlso": [
+          "had known"
+        ],
+        "wrong": [
+          "acknowledged",
+          "I knew"
+        ],
+        "wrongSource": [
+          "Strong's H3045 sense: acknowledge",
+          "misparse: HVqp3ms read as HVqp1cs"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "Eve",
+        "also": [
+          "Havvah"
+        ],
+        "smooth": "Eve",
+        "wrong": [
+          "Havilah",
+          "Adah"
+        ],
+        "wrongSource": [
+          "Strong's H2341 sense: Havilah",
+          "Strong's H5711 sense: Adah"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "his wife",
+        "also": [],
+        "smooth": "his wife",
+        "wrong": [
+          "my wife",
+          "his female"
+        ],
+        "wrongSource": [
+          "misparse: HNcfsc/Sp3ms read as HNcfsc/Sp1cs",
+          "Strong's H802 sense: female"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and she conceived",
+        "also": [
+          "and conceived"
+        ],
+        "smooth": "and she conceived",
+        "wrong": [
+          "and he conceived",
+          "and you conceived"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3fs read as HC/Vqw3ms",
+          "misparse: HC/Vqw3fs read as HC/Vqw2ms"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and she bore",
+        "also": [
+          "and bore"
+        ],
+        "smooth": "and gave birth to",
+        "wrong": [
+          "and she begot",
+          "and you bore"
+        ],
+        "wrongSource": [
+          "Strong's H3205 sense: beget",
+          "misparse: HC/Vqw3fs read as HC/Vqw2ms"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          8,
+          9
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "Cain",
+        "also": [],
+        "smooth": "Cain",
+        "wrong": [
+          "Abel",
+          "a Kenite"
+        ],
+        "wrongSource": [
+          "Strong's H1893 sense: Abel",
+          "Strong's H7014 sense: Kenite"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          10
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and she said",
+        "also": [
+          "and said"
+        ],
+        "smooth": "and said",
+        "wrong": [
+          "and you said",
+          "and she answered"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3fs read as HC/Vqw2ms",
+          "Strong's H559 sense: answer"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          11
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "I have gotten",
+        "also": [
+          "I have acquired",
+          "I have produced"
+        ],
+        "smooth": "I have gotten",
+        "wrong": [
+          "I have bought",
+          "she has gotten"
+        ],
+        "wrongSource": [
+          "Strong's H7069 sense: buy",
+          "misparse: HVqp1cs read as HVqp3fs"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          12
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "a man",
+        "also": [
+          "a male child"
+        ],
+        "smooth": "a man",
+        "wrong": [
+          "the man",
+          "a champion"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsa read as HTd/Ncmsa",
+          "Strong's H376 sense: champion"
+        ]
+      },
+      {
+        "id": "c11",
+        "words": [
+          13,
+          14
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "with Adonai",
+        "also": [
+          "with the LORD",
+          "by Adonai",
+          "by the LORD",
+          "from Adonai",
+          "from the LORD",
+          "Adonai",
+          "the LORD"
+        ],
+        "smooth": "with the help of Adonai",
+        "smoothAlso": [
+          "with the help of the LORD",
+          "with Adonai’s help",
+          "with the LORD’s help"
+        ],
+        "wrong": [
+          "against Adonai",
+          "before Adonai"
+        ],
+        "wrongSource": [
+          "Strong's H854 sense: against",
+          "Strong's H854 sense: before"
+        ],
+        "learnerNote": "אֶת can be the small word “with” (“with the help of the LORD”) or the mark of the object (“a man, the LORD”). Readers disagree. This lab accepts both."
+      }
+    ],
+    "readings": {
+      "ylt": "And the man knew Eve his wife, and she conceiveth and beareth Cain, and saith, 'I have gotten a man by Jehovah;'",
+      "web": "The man knew Eve his wife. She conceived, and gave birth to Cain, and said, “I have gotten a man with Yahweh’s help.”",
+      "jps": "And the man knew Eve his wife; and she conceived and bore Cain, and said: 'I have gotten a man with the help of the LORD.'"
+    },
+    "sentenceLiteral": "And the man knew Eve his wife, and she conceived and she bore Cain, and she said, “I have gotten a man with Adonai.”",
+    "sentenceSmooth": "The man knew Eve his wife. She conceived and gave birth to Cain, and said, “I have gotten a man with the help of Adonai.”",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.4.2",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 2,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַתֹּ֣סֶף לָלֶ֔דֶת אֶת־אָחִ֖יו אֶת־הָ֑בֶל וַֽיְהִי־הֶ֨בֶל֙ רֹ֣עֵה צֹ֔אן וְקַ֕יִן הָיָ֖ה עֹבֵ֥ד אֲדָמָֽה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01Hod",
+        "surface": "וַתֹּ֣סֶף",
+        "trailer": " ",
+        "lemma": "c/3254",
+        "morph": "HC/Vhw3fs",
+        "consonants": "ותסף"
+      },
+      {
+        "n": 2,
+        "id": "01LbG",
+        "surface": "לָלֶ֔דֶת",
+        "trailer": " ",
+        "lemma": "l/3205",
+        "morph": "HR/Vqc",
+        "consonants": "ללדת"
+      },
+      {
+        "n": 3,
+        "id": "01jJf",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 4,
+        "id": "01zJw",
+        "surface": "אָחִ֖יו",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "אחיו"
+      },
+      {
+        "n": 5,
+        "id": "01Sho",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 6,
+        "id": "018zu",
+        "surface": "הָ֑בֶל",
+        "trailer": " ",
+        "lemma": "1893",
+        "morph": "HNp",
+        "consonants": "הבל"
+      },
+      {
+        "n": 7,
+        "id": "016TZ",
+        "surface": "וַֽיְהִי",
+        "trailer": "־",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויהי"
+      },
+      {
+        "n": 8,
+        "id": "01mQU",
+        "surface": "הֶ֨בֶל֙",
+        "trailer": " ",
+        "lemma": "1893",
+        "morph": "HNp",
+        "consonants": "הבל"
+      },
+      {
+        "n": 9,
+        "id": "015oN",
+        "surface": "רֹ֣עֵה",
+        "trailer": " ",
+        "lemma": "7462 b",
+        "morph": "HVqrmsc",
+        "consonants": "רעה"
+      },
+      {
+        "n": 10,
+        "id": "01HQC",
+        "surface": "צֹ֔אן",
+        "trailer": " ",
+        "lemma": "6629",
+        "morph": "HNcbsa",
+        "consonants": "צאן"
+      },
+      {
+        "n": 11,
+        "id": "01tFU",
+        "surface": "וְקַ֕יִן",
+        "trailer": " ",
+        "lemma": "c/7014 b",
+        "morph": "HC/Np",
+        "consonants": "וקין"
+      },
+      {
+        "n": 12,
+        "id": "01QHV",
+        "surface": "הָיָ֖ה",
+        "trailer": " ",
+        "lemma": "1961",
+        "morph": "HVqp3ms",
+        "consonants": "היה"
+      },
+      {
+        "n": 13,
+        "id": "01ot3",
+        "surface": "עֹבֵ֥ד",
+        "trailer": " ",
+        "lemma": "5647",
+        "morph": "HVqrmsc",
+        "consonants": "עבד"
+      },
+      {
+        "n": 14,
+        "id": "01HBY",
+        "surface": "אֲדָמָֽה",
+        "trailer": "׃",
+        "lemma": "127",
+        "morph": "HNcfsa",
+        "consonants": "אדמה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1,
+          2
+        ],
+        "roles": [
+          "verb",
+          "verb"
+        ],
+        "particles": [
+          "ו",
+          "לְ"
+        ],
+        "literal": "and she added to bear",
+        "also": [
+          "and she again bore",
+          "and she bore again"
+        ],
+        "smooth": "again she bore",
+        "wrong": [
+          "and she ceased to bear",
+          "and he added to bear"
+        ],
+        "wrongSource": [
+          "Strong's H3254 sense: cease",
+          "misparse: HC/Vhw3fs read as HC/Vhw3ms"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "his brother",
+        "also": [],
+        "smooth": "his brother",
+        "wrong": [
+          "her brother",
+          "his kindred"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp3fs",
+          "Strong's H251 sense: kindred"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          5,
+          6
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "Abel",
+        "also": [],
+        "smooth": "Abel",
+        "wrong": [
+          "Cain",
+          "vanity"
+        ],
+        "wrongSource": [
+          "Strong's H7014 sense: Cain",
+          "Strong's H1892 sense: vanity"
+        ],
+        "learnerNote": "אֶת repeats the mark of the object before the name: “his brother, [namely] Abel”. Hebrew may repeat it before a name that explains the noun."
+      },
+      {
+        "id": "c4",
+        "words": [
+          7,
+          8
+        ],
+        "roles": [
+          "verb",
+          "subject"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and Abel was",
+        "also": [],
+        "smooth": "Abel was",
+        "wrong": [
+          "and let Abel be",
+          "and Abel will be"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms read as HC/Vqj3ms",
+          "misparse: HC/Vqw3ms read as HC/Vqi3ms"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          9,
+          10
+        ],
+        "roles": [
+          "verb",
+          "other"
+        ],
+        "particles": [],
+        "literal": "a shepherd of a flock",
+        "also": [
+          "a keeper of a flock",
+          "a shepherd of sheep",
+          "a keeper of sheep"
+        ],
+        "smooth": "a keeper of sheep",
+        "wrong": [
+          "a companion of a flock",
+          "devouring a flock"
+        ],
+        "wrongSource": [
+          "Strong's H7462 sense: companion",
+          "Strong's H7462 sense: devour"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          11
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and Cain",
+        "also": [],
+        "smooth": "but Cain",
+        "wrong": [
+          "and Abel",
+          "and a Kenite"
+        ],
+        "wrongSource": [
+          "Strong's H1893 sense: Abel",
+          "Strong's H7014 sense: Kenite"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          12
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "was",
+        "also": [],
+        "smooth": "was",
+        "wrong": [
+          "will be",
+          "happened"
+        ],
+        "wrongSource": [
+          "misparse: HVqp3ms read as HVqi3ms",
+          "Strong's H1961 sense: happen"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          13,
+          14
+        ],
+        "roles": [
+          "verb",
+          "other"
+        ],
+        "particles": [],
+        "literal": "a worker of ground",
+        "also": [
+          "a tiller of ground",
+          "a servant of ground"
+        ],
+        "smooth": "a tiller of the ground",
+        "wrong": [
+          "a bondman of ground",
+          "a worker of a country"
+        ],
+        "wrongSource": [
+          "Strong's H5647 sense: bondmen",
+          "Strong's H127 sense: country"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "and she addeth to bear his brother, even Abel. And Abel is feeding a flock, and Cain hath been servant of the ground.",
+      "web": "Again she gave birth, to Cain’s brother Abel. Abel was a keeper of sheep, but Cain was a tiller of the ground.",
+      "jps": "And again she bore his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground."
+    },
+    "sentenceLiteral": "And she added to bear his brother, Abel. And Abel was a shepherd of a flock, and Cain was a worker of ground.",
+    "sentenceSmooth": "Again she gave birth, to his brother Abel. Abel was a keeper of sheep, but Cain was a tiller of the ground."
+  },
+  {
+    "ref": "Gen.4.6",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 6,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיֹּ֥אמֶר יְהוָ֖ה אֶל־קָ֑יִן לָ֚מָּה חָ֣רָה לָ֔ךְ וְלָ֖מָּה נָפְל֥וּ פָנֶֽיךָ׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "013Qm",
+        "surface": "וַיֹּ֥אמֶר",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויאמר"
+      },
+      {
+        "n": 2,
+        "id": "01yeG",
+        "surface": "יְהוָ֖ה",
+        "trailer": " ",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      },
+      {
+        "n": 3,
+        "id": "011NW",
+        "surface": "אֶל",
+        "trailer": "־",
+        "lemma": "413",
+        "morph": "HR",
+        "consonants": "אל"
+      },
+      {
+        "n": 4,
+        "id": "01f13",
+        "surface": "קָ֑יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 5,
+        "id": "015on",
+        "surface": "לָ֚מָּה",
+        "trailer": " ",
+        "lemma": "l/4100",
+        "morph": "HR/Ti",
+        "consonants": "למה"
+      },
+      {
+        "n": 6,
+        "id": "01b2J",
+        "surface": "חָ֣רָה",
+        "trailer": " ",
+        "lemma": "2734",
+        "morph": "HVqp3ms",
+        "consonants": "חרה"
+      },
+      {
+        "n": 7,
+        "id": "01MnD",
+        "surface": "לָ֔ךְ",
+        "trailer": " ",
+        "lemma": "l",
+        "morph": "HR/Sp2fs",
+        "consonants": "לך"
+      },
+      {
+        "n": 8,
+        "id": "012B3",
+        "surface": "וְלָ֖מָּה",
+        "trailer": " ",
+        "lemma": "c/l/4100",
+        "morph": "HC/R/Ti",
+        "consonants": "ולמה"
+      },
+      {
+        "n": 9,
+        "id": "01eAA",
+        "surface": "נָפְל֥וּ",
+        "trailer": " ",
+        "lemma": "5307",
+        "morph": "HVqp3cp",
+        "consonants": "נפלו"
+      },
+      {
+        "n": 10,
+        "id": "01usA",
+        "surface": "פָנֶֽיךָ",
+        "trailer": "׃",
+        "lemma": "6440",
+        "morph": "HNcbpc/Sp2ms",
+        "consonants": "פניך"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he said",
+        "also": [
+          "and said"
+        ],
+        "smooth": "said",
+        "wrong": [
+          "and answered",
+          "and I said"
+        ],
+        "wrongSource": [
+          "Strong's H559 sense: answer",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Adonai",
+        "also": [
+          "the LORD"
+        ],
+        "smooth": "Adonai",
+        "smoothAlso": [
+          "the LORD"
+        ],
+        "wrong": [
+          "God",
+          "master"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: God",
+          "Strong's H113 sense: master"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "to Cain",
+        "also": [],
+        "smooth": "to Cain",
+        "wrong": [
+          "against Cain",
+          "concerning Cain"
+        ],
+        "wrongSource": [
+          "Strong's H413 sense: against",
+          "Strong's H413 sense: concerning"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "לְ"
+        ],
+        "literal": "why",
+        "also": [],
+        "smooth": "why",
+        "wrong": [
+          "what",
+          "how"
+        ],
+        "wrongSource": [
+          "Strong's H4100 sense: what",
+          "Strong's H4100 sense: how"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6,
+          7
+        ],
+        "roles": [
+          "verb",
+          "other"
+        ],
+        "particles": [
+          "לְ"
+        ],
+        "literal": "[it] burned to you",
+        "also": [
+          "it burned to you",
+          "it is hot to you",
+          "it became hot to you"
+        ],
+        "smooth": "are you angry",
+        "wrong": [
+          "it fretted to you",
+          "[it] burned to me"
+        ],
+        "wrongSource": [
+          "Strong's H2734 sense: fret",
+          "misparse: HR/Sp2fs read as HR/Sp1cs"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "ו",
+          "לְ"
+        ],
+        "literal": "and why",
+        "also": [],
+        "smooth": "and why",
+        "wrong": [
+          "and what",
+          "and how"
+        ],
+        "wrongSource": [
+          "Strong's H4100 sense: what",
+          "Strong's H4100 sense: how"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          9
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "fell",
+        "also": [
+          "have fallen",
+          "has fallen"
+        ],
+        "smooth": "has fallen",
+        "wrong": [
+          "cast",
+          "I fell"
+        ],
+        "wrongSource": [
+          "Strong's H5307 sense: cast",
+          "misparse: HVqp3cp read as HVqp1cs"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          10
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "your face",
+        "also": [],
+        "smooth": "your face",
+        "smoothAlso": [
+          "your countenance"
+        ],
+        "wrong": [
+          "your anger",
+          "his face"
+        ],
+        "wrongSource": [
+          "Strong's H6440 sense: anger",
+          "misparse: HNcbpc/Sp2ms read as HNcbpc/Sp3ms"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Jehovah saith unto Cain, 'Why hast thou displeasure? and why hath thy countenance fallen?",
+      "web": "Yahweh said to Cain, “Why are you angry? Why has the expression of your face fallen?",
+      "jps": "And the LORD said unto Cain: 'Why art thou wroth? and why is thy countenance fallen?"
+    },
+    "sentenceLiteral": "And Adonai said to Cain, “Why [has it] burned to you, and why has your face fallen?”",
+    "sentenceSmooth": "Adonai said to Cain, “Why are you angry? Why has your face fallen?”",
+    "sentenceAlsoDivineName": true,
+    "readNotes": [
+      {
+        "text": "לָךְ means ‘to you’, said to Cain, a man. The tag says feminine, but this is the pausal form of לְךָ (the ending shifts when a word sits at a pause).",
+        "word": 7
+      }
+    ]
+  },
+  {
+    "ref": "Gen.4.8",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 8,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיֹּ֥אמֶר קַ֖יִן אֶל־הֶ֣בֶל אָחִ֑יו וַֽיְהִי֙ בִּהְיוֹתָ֣ם בַּשָּׂדֶ֔ה וַיָּ֥קָם קַ֛יִן אֶל־הֶ֥בֶל אָחִ֖יו וַיַּהַרְגֵֽהוּ׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01zfG",
+        "surface": "וַיֹּ֥אמֶר",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויאמר"
+      },
+      {
+        "n": 2,
+        "id": "01y3Z",
+        "surface": "קַ֖יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 3,
+        "id": "01vtM",
+        "surface": "אֶל",
+        "trailer": "־",
+        "lemma": "413",
+        "morph": "HR",
+        "consonants": "אל"
+      },
+      {
+        "n": 4,
+        "id": "01BNu",
+        "surface": "הֶ֣בֶל",
+        "trailer": " ",
+        "lemma": "1893",
+        "morph": "HNp",
+        "consonants": "הבל"
+      },
+      {
+        "n": 5,
+        "id": "01QTj",
+        "surface": "אָחִ֑יו",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "אחיו"
+      },
+      {
+        "n": 6,
+        "id": "01Tgd",
+        "surface": "וַֽיְהִי֙",
+        "trailer": " ",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויהי"
+      },
+      {
+        "n": 7,
+        "id": "01hAp",
+        "surface": "בִּהְיוֹתָ֣ם",
+        "trailer": " ",
+        "lemma": "b/1961",
+        "morph": "HR/Vqc/Sp3mp",
+        "consonants": "בהיותם"
+      },
+      {
+        "n": 8,
+        "id": "01KNK",
+        "surface": "בַּשָּׂדֶ֔ה",
+        "trailer": " ",
+        "lemma": "b/7704 b",
+        "morph": "HRd/Ncmsa",
+        "consonants": "בשדה"
+      },
+      {
+        "n": 9,
+        "id": "01nk3",
+        "surface": "וַיָּ֥קָם",
+        "trailer": " ",
+        "lemma": "c/6965 b",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויקם"
+      },
+      {
+        "n": 10,
+        "id": "01wj3",
+        "surface": "קַ֛יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 11,
+        "id": "01vFK",
+        "surface": "אֶל",
+        "trailer": "־",
+        "lemma": "413",
+        "morph": "HR",
+        "consonants": "אל"
+      },
+      {
+        "n": 12,
+        "id": "01QNk",
+        "surface": "הֶ֥בֶל",
+        "trailer": " ",
+        "lemma": "1893",
+        "morph": "HNp",
+        "consonants": "הבל"
+      },
+      {
+        "n": 13,
+        "id": "01h1i",
+        "surface": "אָחִ֖יו",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "אחיו"
+      },
+      {
+        "n": 14,
+        "id": "01c5a",
+        "surface": "וַיַּהַרְגֵֽהוּ",
+        "trailer": "׃",
+        "lemma": "c/2026",
+        "morph": "HC/Vqw3ms/Sp3ms",
+        "consonants": "ויהרגהו"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and said",
+        "also": [
+          "and he said",
+          "and spoke",
+          "and talked"
+        ],
+        "smooth": "spoke",
+        "wrong": [
+          "and answered",
+          "and I said"
+        ],
+        "wrongSource": [
+          "Strong's H559 sense: answer",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ],
+        "smoothAlso": [
+          "said"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Cain",
+        "also": [],
+        "smooth": "Cain",
+        "wrong": [
+          "Abel",
+          "a Kenite"
+        ],
+        "wrongSource": [
+          "Strong's H1893 sense: Abel",
+          "Strong's H7014 sense: Kenite"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "to Abel",
+        "also": [],
+        "smooth": "to Abel",
+        "wrong": [
+          "concerning Abel",
+          "to Cain"
+        ],
+        "wrongSource": [
+          "Strong's H413 sense: concerning",
+          "Strong's H7014 sense: Cain"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "his brother",
+        "also": [],
+        "smooth": "his brother",
+        "wrong": [
+          "my brother",
+          "his kindred"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp1cs",
+          "Strong's H251 sense: kindred"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and it was",
+        "also": [
+          "and it came to pass",
+          "and it happened"
+        ],
+        "smooth": "and",
+        "smoothAlso": [
+          "and it came to pass"
+        ],
+        "wrong": [
+          "and they were",
+          "and let it be"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms read as HC/Vqw3mp",
+          "misparse: HC/Vqw3ms read as HC/Vqj3ms"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in their being",
+        "also": [
+          "when they were",
+          "while they were"
+        ],
+        "smooth": "while they were",
+        "wrong": [
+          "in his being",
+          "in our being"
+        ],
+        "wrongSource": [
+          "misparse: HR/Vqc/Sp3mp read as HR/Vqc/Sp3ms",
+          "misparse: HR/Vqc/Sp3mp read as HR/Vqc/Sp1cp"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          8
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ",
+          "הַ"
+        ],
+        "literal": "in the field",
+        "also": [],
+        "smooth": "in the field",
+        "wrong": [
+          "in the country",
+          "in a field"
+        ],
+        "wrongSource": [
+          "Strong's H7704 sense: country",
+          "misparse: HRd/Ncmsa read as HR/Ncmsa"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          9
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and rose up",
+        "also": [
+          "and he rose up",
+          "and arose"
+        ],
+        "smooth": "rose up",
+        "wrong": [
+          "and abode",
+          "and I rose up"
+        ],
+        "wrongSource": [
+          "Strong's H6965 sense: abide",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          10
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Cain",
+        "also": [],
+        "smooth": "Cain",
+        "wrong": [
+          "Abel",
+          "a Kenite"
+        ],
+        "wrongSource": [
+          "Strong's H1893 sense: Abel",
+          "Strong's H7014 sense: Kenite"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          11,
+          12
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "against Abel",
+        "also": [
+          "to Abel",
+          "toward Abel"
+        ],
+        "smooth": "against Abel",
+        "wrong": [
+          "concerning Abel",
+          "near Abel"
+        ],
+        "wrongSource": [
+          "Strong's H413 sense: concerning",
+          "Strong's H413 sense: near"
+        ]
+      },
+      {
+        "id": "c11",
+        "words": [
+          13
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "his brother",
+        "also": [],
+        "smooth": "his brother",
+        "wrong": [
+          "my brother",
+          "his kindred"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp1cs",
+          "Strong's H251 sense: kindred"
+        ]
+      },
+      {
+        "id": "c12",
+        "words": [
+          14
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and killed him",
+        "also": [
+          "and he killed him",
+          "and slew him"
+        ],
+        "smooth": "and killed him",
+        "wrong": [
+          "and killed them",
+          "and destroyed him"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms/Sp3ms read as HC/Vqw3ms/Sp3mp",
+          "Strong's H2026 sense: destroy"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Cain saith unto Abel his brother, ['Let us go into the field;'] and it cometh to pass in their being in the field, that Cain riseth up against Abel his brother, and slayeth him.",
+      "web": "Cain said to Abel, his brother, “Let’s go into the field.” While they were in the field, Cain rose up against Abel, his brother, and killed him.",
+      "jps": "And Cain spoke unto Abel his brother. And it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him."
+    },
+    "sentenceLiteral": "And Cain said to Abel his brother. And it was, in their being in the field, and Cain rose up against Abel his brother and killed him.",
+    "sentenceSmooth": "Cain spoke to his brother Abel. And while they were in the field, Cain rose up against his brother Abel and killed him.",
+    "readNotes": [
+      {
+        "text": "The Hebrew gives no words after וַיֹּאמֶר. YLT’s bracketed words come from the ancient versions, not from this text.",
+        "word": 1
+      }
+    ]
+  },
+  {
+    "ref": "Gen.4.9",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 9,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיֹּ֤אמֶר יְהוָה֙ אֶל־קַ֔יִן אֵ֖י הֶ֣בֶל אָחִ֑יךָ וַיֹּ֨אמֶר֙ לֹ֣א יָדַ֔עְתִּי הֲשֹׁמֵ֥ר אָחִ֖י אָנֹֽכִי׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01MZK",
+        "surface": "וַיֹּ֤אמֶר",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויאמר"
+      },
+      {
+        "n": 2,
+        "id": "01Hx4",
+        "surface": "יְהוָה֙",
+        "trailer": " ",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      },
+      {
+        "n": 3,
+        "id": "01f6t",
+        "surface": "אֶל",
+        "trailer": "־",
+        "lemma": "413",
+        "morph": "HR",
+        "consonants": "אל"
+      },
+      {
+        "n": 4,
+        "id": "01BzF",
+        "surface": "קַ֔יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 5,
+        "id": "01mrv",
+        "surface": "אֵ֖י",
+        "trailer": " ",
+        "lemma": "335",
+        "morph": "HTi",
+        "consonants": "אי"
+      },
+      {
+        "n": 6,
+        "id": "01TVv",
+        "surface": "הֶ֣בֶל",
+        "trailer": " ",
+        "lemma": "1893",
+        "morph": "HNp",
+        "consonants": "הבל"
+      },
+      {
+        "n": 7,
+        "id": "01ZUH",
+        "surface": "אָחִ֑יךָ",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp2ms",
+        "consonants": "אחיך"
+      },
+      {
+        "n": 8,
+        "id": "01HWF",
+        "surface": "וַיֹּ֨אמֶר֙",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויאמר"
+      },
+      {
+        "n": 9,
+        "id": "01rhu",
+        "surface": "לֹ֣א",
+        "trailer": " ",
+        "lemma": "3808",
+        "morph": "HTn",
+        "consonants": "לא"
+      },
+      {
+        "n": 10,
+        "id": "017YX",
+        "surface": "יָדַ֔עְתִּי",
+        "trailer": " ",
+        "lemma": "3045",
+        "morph": "HVqp1cs",
+        "consonants": "ידעתי"
+      },
+      {
+        "n": 11,
+        "id": "01caE",
+        "surface": "הֲשֹׁמֵ֥ר",
+        "trailer": " ",
+        "lemma": "i/8104",
+        "morph": "HTi/Vqrmsa",
+        "consonants": "השמר"
+      },
+      {
+        "n": 12,
+        "id": "01w2r",
+        "surface": "אָחִ֖י",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp1cs",
+        "consonants": "אחי"
+      },
+      {
+        "n": 13,
+        "id": "01j2a",
+        "surface": "אָנֹֽכִי",
+        "trailer": "׃",
+        "lemma": "595",
+        "morph": "HPp1cs",
+        "consonants": "אנכי"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he said",
+        "also": [
+          "and said"
+        ],
+        "smooth": "said",
+        "wrong": [
+          "and answered",
+          "and I said"
+        ],
+        "wrongSource": [
+          "Strong's H559 sense: answer",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Adonai",
+        "also": [
+          "the LORD"
+        ],
+        "smooth": "Adonai",
+        "smoothAlso": [
+          "the LORD"
+        ],
+        "wrong": [
+          "God",
+          "master"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: God",
+          "Strong's H113 sense: master"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "to Cain",
+        "also": [],
+        "smooth": "to Cain",
+        "wrong": [
+          "against Cain",
+          "concerning Cain"
+        ],
+        "wrongSource": [
+          "Strong's H413 sense: against",
+          "Strong's H413 sense: concerning"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "where [is]",
+        "also": [
+          "where is",
+          "where"
+        ],
+        "smooth": "where is",
+        "wrong": [
+          "how",
+          "which way"
+        ],
+        "wrongSource": [
+          "Strong's H335 sense: how",
+          "Strong's H335 sense: which (way)"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Abel",
+        "also": [],
+        "smooth": "Abel",
+        "wrong": [
+          "Cain",
+          "vanity"
+        ],
+        "wrongSource": [
+          "Strong's H7014 sense: Cain",
+          "Strong's H1892 sense: vanity"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "your brother",
+        "also": [],
+        "smooth": "your brother",
+        "wrong": [
+          "his brother",
+          "your kindred"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp2ms read as HNcmsc/Sp3ms",
+          "Strong's H251 sense: kindred"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          8
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he said",
+        "also": [
+          "and said"
+        ],
+        "smooth": "he said",
+        "wrong": [
+          "and she said",
+          "and I said"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms read as HC/Vqw3fs",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          9
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [
+          "לֹא"
+        ],
+        "literal": "not",
+        "also": [],
+        "smooth": "not",
+        "wrong": [
+          "nay",
+          "never"
+        ],
+        "wrongSource": [
+          "Strong's H3808 sense: nay",
+          "Strong's H3808 sense: never"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          10
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "I have known",
+        "also": [
+          "I know",
+          "I knew"
+        ],
+        "smooth": "I know",
+        "wrong": [
+          "you have known",
+          "I have acknowledged"
+        ],
+        "wrongSource": [
+          "misparse: HVqp1cs read as HVqp2ms",
+          "Strong's H3045 sense: acknowledge"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          11,
+          12
+        ],
+        "roles": [
+          "verb",
+          "object"
+        ],
+        "particles": [
+          "הֲ"
+        ],
+        "literal": "a keeper of my brother",
+        "also": [
+          "my brother’s keeper",
+          "the keeper of my brother"
+        ],
+        "smooth": "my brother’s keeper",
+        "wrong": [
+          "an observer of my brother",
+          "a keeper of his brother"
+        ],
+        "wrongSource": [
+          "Strong's H8104 sense: observe",
+          "misparse: HNcmsc/Sp1cs read as HNcmsc/Sp3ms"
+        ]
+      },
+      {
+        "id": "c11",
+        "words": [
+          13
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "[am] I?",
+        "also": [
+          "am I?",
+          "am I"
+        ],
+        "smooth": "am I?",
+        "wrong": [
+          "[are] you?",
+          "[is] he?"
+        ],
+        "wrongSource": [
+          "misparse: HPp1cs read as HPp2ms",
+          "misparse: HPp1cs read as HPp3ms"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Jehovah saith unto Cain, 'Where [is] Abel thy brother?' and he saith, 'I have not known; my brother's keeper — I?'",
+      "web": "Yahweh said to Cain, “Where is Abel, your brother?” He said, “I don’t know. Am I my brother’s keeper?”",
+      "jps": "And the LORD said unto Cain: 'Where is Abel thy brother?' And he said: 'I know not; am I my brother's keeper?'"
+    },
+    "sentenceLiteral": "And Adonai said to Cain, “Where [is] Abel your brother?” And he said, “I have not known. A keeper of my brother [am] I?”",
+    "sentenceSmooth": "Adonai said to Cain, “Where is Abel your brother?” He said, “I do not know. Am I my brother’s keeper?”",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.4.10",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 10,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיֹּ֖אמֶר מֶ֣ה עָשִׂ֑יתָ ק֚וֹל דְּמֵ֣י אָחִ֔יךָ צֹעֲקִ֥ים אֵלַ֖י מִן־הָֽאֲדָמָֽה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "014ei",
+        "surface": "וַיֹּ֖אמֶר",
+        "trailer": " ",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויאמר"
+      },
+      {
+        "n": 2,
+        "id": "01iQS",
+        "surface": "מֶ֣ה",
+        "trailer": " ",
+        "lemma": "4100",
+        "morph": "HTi",
+        "consonants": "מה"
+      },
+      {
+        "n": 3,
+        "id": "01pu1",
+        "surface": "עָשִׂ֑יתָ",
+        "trailer": " ",
+        "lemma": "6213 a",
+        "morph": "HVqp2ms",
+        "consonants": "עשית"
+      },
+      {
+        "n": 4,
+        "id": "019Gr",
+        "surface": "ק֚וֹל",
+        "trailer": " ",
+        "lemma": "6963 a",
+        "morph": "HNcmsc",
+        "consonants": "קול"
+      },
+      {
+        "n": 5,
+        "id": "01jGA",
+        "surface": "דְּמֵ֣י",
+        "trailer": " ",
+        "lemma": "1818",
+        "morph": "HNcmpc",
+        "consonants": "דמי"
+      },
+      {
+        "n": 6,
+        "id": "01Q9B",
+        "surface": "אָחִ֔יךָ",
+        "trailer": " ",
+        "lemma": "251",
+        "morph": "HNcmsc/Sp2ms",
+        "consonants": "אחיך"
+      },
+      {
+        "n": 7,
+        "id": "018LK",
+        "surface": "צֹעֲקִ֥ים",
+        "trailer": " ",
+        "lemma": "6817",
+        "morph": "HVqrmpa",
+        "consonants": "צעקים"
+      },
+      {
+        "n": 8,
+        "id": "01aWe",
+        "surface": "אֵלַ֖י",
+        "trailer": " ",
+        "lemma": "413",
+        "morph": "HR/Sp1cs",
+        "consonants": "אלי"
+      },
+      {
+        "n": 9,
+        "id": "01JRh",
+        "surface": "מִן",
+        "trailer": "־",
+        "lemma": "4480 a",
+        "morph": "HR",
+        "consonants": "מן"
+      },
+      {
+        "n": 10,
+        "id": "01iqH",
+        "surface": "הָֽאֲדָמָֽה",
+        "trailer": "׃",
+        "lemma": "d/127",
+        "morph": "HTd/Ncfsa",
+        "consonants": "האדמה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he said",
+        "also": [
+          "and said"
+        ],
+        "smooth": "he said",
+        "wrong": [
+          "and he answered",
+          "and I said"
+        ],
+        "wrongSource": [
+          "Strong's H559 sense: answer",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "what",
+        "also": [],
+        "smooth": "what",
+        "wrong": [
+          "why",
+          "how"
+        ],
+        "wrongSource": [
+          "Strong's H4100 sense: why",
+          "Strong's H4100 sense: how"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "you have done",
+        "also": [
+          "have you done"
+        ],
+        "smooth": "have you done",
+        "wrong": [
+          "I have done",
+          "you have appointed"
+        ],
+        "wrongSource": [
+          "misparse: HVqp2ms read as HVqp1cs",
+          "Strong's H6213 sense: appoint"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          4,
+          5,
+          6
+        ],
+        "roles": [
+          "subject",
+          "subject",
+          "subject"
+        ],
+        "particles": [],
+        "literal": "the voice of the blood of your brother",
+        "also": [
+          "the voice of the bloods of your brother"
+        ],
+        "smooth": "the voice of your brother’s blood",
+        "wrong": [
+          "the fame of the blood of your brother",
+          "the voice of the blood of my brother"
+        ],
+        "wrongSource": [
+          "Strong's H6963 sense: fame",
+          "misparse: HNcmsc/Sp2ms read as HNcmsc/Sp1cs"
+        ],
+        "learnerNote": "קוֹל works here almost like “Hark!” The blood of your brother is crying."
+      },
+      {
+        "id": "c5",
+        "words": [
+          7
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "[are] crying",
+        "also": [
+          "crying",
+          "is crying",
+          "cries"
+        ],
+        "smooth": "cries",
+        "wrong": [
+          "gathering together",
+          "cried"
+        ],
+        "wrongSource": [
+          "Strong's H6817 sense: gather (selves) (together",
+          "misparse: HVqrmpa read as HVqp3cp"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "to me",
+        "also": [],
+        "smooth": "to me",
+        "wrong": [
+          "to him",
+          "against me"
+        ],
+        "wrongSource": [
+          "misparse: HR/Sp1cs read as HR/Sp3ms",
+          "Strong's H413 sense: against"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          9,
+          10
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [
+          "מִן",
+          "הַ"
+        ],
+        "literal": "from the ground",
+        "also": [],
+        "smooth": "from the ground",
+        "wrong": [
+          "from the country",
+          "because of the ground"
+        ],
+        "wrongSource": [
+          "Strong's H127 sense: country",
+          "Strong's H4480 sense: because of"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And He saith, 'What hast thou done? the voice of thy brother's blood is crying unto Me from the ground;",
+      "web": "Yahweh said, “What have you done? The voice of your brother’s blood cries to me from the ground.",
+      "jps": "And He said: 'What hast thou done? the voice of thy brother's blood crieth unto Me from the ground."
+    },
+    "sentenceLiteral": "And he said, “What have you done? The voice of the blood of your brother [is] crying to me from the ground.”",
+    "sentenceSmooth": "He said, “What have you done? The voice of your brother’s blood cries out to me from the ground.”"
+  },
+  {
+    "ref": "Gen.4.16",
+    "book": "Gen",
+    "chapter": 4,
+    "verse": 16,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיֵּ֥צֵא קַ֖יִן מִלִּפְנֵ֣י יְהוָ֑ה וַיֵּ֥שֶׁב בְּאֶֽרֶץ־נ֖וֹד קִדְמַת־עֵֽדֶן׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01wcd",
+        "surface": "וַיֵּ֥צֵא",
+        "trailer": " ",
+        "lemma": "c/3318",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויצא"
+      },
+      {
+        "n": 2,
+        "id": "01DR2",
+        "surface": "קַ֖יִן",
+        "trailer": " ",
+        "lemma": "7014 b",
+        "morph": "HNp",
+        "consonants": "קין"
+      },
+      {
+        "n": 3,
+        "id": "018MF",
+        "surface": "מִלִּפְנֵ֣י",
+        "trailer": " ",
+        "lemma": "m/l/6440",
+        "morph": "HR/R/Ncbpc",
+        "consonants": "מלפני"
+      },
+      {
+        "n": 4,
+        "id": "015wJ",
+        "surface": "יְהוָ֑ה",
+        "trailer": " ",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      },
+      {
+        "n": 5,
+        "id": "01AuA",
+        "surface": "וַיֵּ֥שֶׁב",
+        "trailer": " ",
+        "lemma": "c/3427",
+        "morph": "HC/Vqw3ms",
+        "consonants": "וישב"
+      },
+      {
+        "n": 6,
+        "id": "01pa7",
+        "surface": "בְּאֶֽרֶץ",
+        "trailer": "־",
+        "lemma": "b/776",
+        "morph": "HR/Ncbsc",
+        "consonants": "בארץ"
+      },
+      {
+        "n": 7,
+        "id": "011Q7",
+        "surface": "נ֖וֹד",
+        "trailer": " ",
+        "lemma": "5113",
+        "morph": "HNp",
+        "consonants": "נוד"
+      },
+      {
+        "n": 8,
+        "id": "01147",
+        "surface": "קִדְמַת",
+        "trailer": "־",
+        "lemma": "6926",
+        "morph": "HNcfsc",
+        "consonants": "קדמת"
+      },
+      {
+        "n": 9,
+        "id": "01qpX",
+        "surface": "עֵֽדֶן",
+        "trailer": "׃",
+        "lemma": "5731 b",
+        "morph": "HNp",
+        "consonants": "עדן"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and went out",
+        "also": [
+          "and he went out"
+        ],
+        "smooth": "went out",
+        "wrong": [
+          "and brought out",
+          "and I went out"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms read as HC/Vhw3ms",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Cain",
+        "also": [],
+        "smooth": "Cain",
+        "wrong": [
+          "Abel",
+          "a Kenite"
+        ],
+        "wrongSource": [
+          "Strong's H1893 sense: Abel",
+          "Strong's H7014 sense: Kenite"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "מִן",
+          "לְ"
+        ],
+        "literal": "from before Adonai",
+        "also": [
+          "from before the LORD",
+          "from the presence of Adonai",
+          "from the presence of the LORD"
+        ],
+        "smooth": "from the presence of Adonai",
+        "smoothAlso": [
+          "from the presence of the LORD",
+          "from Adonai’s presence",
+          "from the LORD’s presence"
+        ],
+        "wrong": [
+          "from the anger of Adonai",
+          "before Adonai"
+        ],
+        "wrongSource": [
+          "Strong's H6440 sense: anger",
+          "misparse: HR/R/Ncbpc read as HR/Ncbpc"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and dwelt",
+        "also": [
+          "and he dwelt",
+          "and lived"
+        ],
+        "smooth": "and lived",
+        "wrong": [
+          "and sat down",
+          "and I dwelt"
+        ],
+        "wrongSource": [
+          "Strong's H3427 sense: sit down",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6,
+          7
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in the land of Nod",
+        "also": [],
+        "smooth": "in the land of Nod",
+        "wrong": [
+          "in the land of Eden",
+          "in a land, Nod"
+        ],
+        "wrongSource": [
+          "Strong's H5731 sense: Eden",
+          "misparse: HR/Ncbsc read as HR/Ncbsa"
+        ],
+        "learnerNote": "נוֹד sounds like the word for wandering (נָע וָנָד, 4:12 and 4:14)."
+      },
+      {
+        "id": "c6",
+        "words": [
+          8,
+          9
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [],
+        "literal": "east of Eden",
+        "also": [
+          "on the east of Eden"
+        ],
+        "smooth": "east of Eden",
+        "wrong": [
+          "east of Nod",
+          "the east, Eden"
+        ],
+        "wrongSource": [
+          "Strong's H5113 sense: Nod",
+          "misparse: HNcfsc read as HNcfsa"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Cain goeth out from before Jehovah, and dwelleth in the land, moving about east of Eden;",
+      "web": "Cain left Yahweh’s presence, and lived in the land of Nod, east of Eden.",
+      "jps": "And Cain went out from the presence of the LORD, and dwelt in the land of Nod, on the east of Eden."
+    },
+    "sentenceLiteral": "And Cain went out from before Adonai, and dwelt in the land of Nod, east of Eden.",
+    "sentenceSmooth": "Cain went out from the presence of Adonai and lived in the land of Nod, east of Eden.",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.5.1",
+    "book": "Gen",
+    "chapter": 5,
+    "verse": 1,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "זֶ֣ה סֵ֔פֶר תּוֹלְדֹ֖ת אָדָ֑ם בְּי֗וֹם בְּרֹ֤א אֱלֹהִים֙ אָדָ֔ם בִּדְמ֥וּת אֱלֹהִ֖ים עָשָׂ֥ה אֹתֽוֹ׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "015Xt",
+        "surface": "זֶ֣ה",
+        "trailer": " ",
+        "lemma": "2088",
+        "morph": "HPdxms",
+        "consonants": "זה"
+      },
+      {
+        "n": 2,
+        "id": "018jj",
+        "surface": "סֵ֔פֶר",
+        "trailer": " ",
+        "lemma": "5612 a",
+        "morph": "HNcmsc",
+        "consonants": "ספר"
+      },
+      {
+        "n": 3,
+        "id": "013v4",
+        "surface": "תּוֹלְדֹ֖ת",
+        "trailer": " ",
+        "lemma": "8435",
+        "morph": "HNcfpc",
+        "consonants": "תולדת"
+      },
+      {
+        "n": 4,
+        "id": "01hFh",
+        "surface": "אָדָ֑ם",
+        "trailer": " ",
+        "lemma": "121",
+        "morph": "HNp",
+        "consonants": "אדם"
+      },
+      {
+        "n": 5,
+        "id": "013it",
+        "surface": "בְּי֗וֹם",
+        "trailer": " ",
+        "lemma": "b/3117",
+        "morph": "HR/Ncmsc",
+        "consonants": "ביום"
+      },
+      {
+        "n": 6,
+        "id": "01pf7",
+        "surface": "בְּרֹ֤א",
+        "trailer": " ",
+        "lemma": "1254 a",
+        "morph": "HVqc",
+        "consonants": "ברא"
+      },
+      {
+        "n": 7,
+        "id": "01Dne",
+        "surface": "אֱלֹהִים֙",
+        "trailer": " ",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "consonants": "אלהים"
+      },
+      {
+        "n": 8,
+        "id": "01fqZ",
+        "surface": "אָדָ֔ם",
+        "trailer": " ",
+        "lemma": "120",
+        "morph": "HNcmsa",
+        "consonants": "אדם"
+      },
+      {
+        "n": 9,
+        "id": "017ev",
+        "surface": "בִּדְמ֥וּת",
+        "trailer": " ",
+        "lemma": "b/1823",
+        "morph": "HR/Ncfsc",
+        "consonants": "בדמות"
+      },
+      {
+        "n": 10,
+        "id": "01eWV",
+        "surface": "אֱלֹהִ֖ים",
+        "trailer": " ",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "consonants": "אלהים"
+      },
+      {
+        "n": 11,
+        "id": "01DUZ",
+        "surface": "עָשָׂ֥ה",
+        "trailer": " ",
+        "lemma": "6213 a",
+        "morph": "HVqp3ms",
+        "consonants": "עשה"
+      },
+      {
+        "n": 12,
+        "id": "01abv",
+        "surface": "אֹתֽוֹ",
+        "trailer": "׃",
+        "lemma": "853",
+        "morph": "HTo/Sp3ms",
+        "consonants": "אתו"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "this [is]",
+        "also": [
+          "this is"
+        ],
+        "smooth": "this is",
+        "wrong": [
+          "these [are]",
+          "here"
+        ],
+        "wrongSource": [
+          "misparse: HPdxms read as HPdxcp",
+          "Strong's H2088 sense: here"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2,
+          3,
+          4
+        ],
+        "roles": [
+          "other",
+          "other",
+          "other"
+        ],
+        "particles": [],
+        "literal": "the book of the generations of Adam",
+        "also": [
+          "the record of the generations of Adam",
+          "the scroll of the generations of Adam",
+          "the account of the generations of Adam"
+        ],
+        "smooth": "the book of the generations of Adam",
+        "wrong": [
+          "the letter of the generations of Adam",
+          "the book of the generations of man"
+        ],
+        "wrongSource": [
+          "Strong's H5612 sense: letter",
+          "General scholarship: reads the name אָדָם (word 4) as the noun אָדָם “man” (word 8)"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          5
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in the day of",
+        "also": [
+          "on the day of"
+        ],
+        "smooth": "on the day",
+        "wrong": [
+          "in the age of",
+          "in a day"
+        ],
+        "wrongSource": [
+          "Strong's H3117 sense: age",
+          "misparse: HR/Ncmsc read as HR/Ncmsa"
+        ],
+        "smoothAlso": [
+          "in the day"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          6
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "creating",
+        "also": [
+          "the creating of"
+        ],
+        "smooth": "created",
+        "wrong": [
+          "choosing",
+          "he created"
+        ],
+        "wrongSource": [
+          "Strong's H1254 sense: choose",
+          "misparse: HVqc read as HVqp3ms"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          7
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "God",
+        "also": [],
+        "smooth": "God",
+        "wrong": [
+          "Adonai",
+          "gods"
+        ],
+        "wrongSource": [
+          "Strong's H3068 sense: the Lord",
+          "Strong's H430 sense: gods"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "man",
+        "also": [
+          "mankind",
+          "humankind"
+        ],
+        "smooth": "man",
+        "wrong": [
+          "Adam",
+          "the ground"
+        ],
+        "wrongSource": [
+          "Strong's H121 sense: Adam",
+          "Strong's H127 sense: ground"
+        ],
+        "smoothAlso": [
+          "mankind",
+          "humankind"
+        ],
+        "learnerNote": "אָדָם (first part of the verse) is the name Adam. אָדָם (second part) is the word “man”, humankind. Same letters, two jobs."
+      },
+      {
+        "id": "c7",
+        "words": [
+          9,
+          10
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in the likeness of God",
+        "also": [],
+        "smooth": "in God’s likeness",
+        "wrong": [
+          "in the likeness of gods",
+          "in the fashion of God"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: gods",
+          "Strong's H1823 sense: fashion"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          11
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "he made",
+        "also": [
+          "made"
+        ],
+        "smooth": "he made",
+        "wrong": [
+          "he appointed",
+          "I made"
+        ],
+        "wrongSource": [
+          "Strong's H6213 sense: appoint",
+          "misparse: HVqp3ms read as HVqp1cs"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          12
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "him",
+        "also": [],
+        "smooth": "him",
+        "wrong": [
+          "them",
+          "with him"
+        ],
+        "wrongSource": [
+          "misparse: HTo/Sp3ms read as HTo/Sp3mp",
+          "Strong's H854 sense: with"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "This [is] an account of the births of Adam: In the day of God's preparing man, in the likeness of God He hath made him;",
+      "web": "This is the book of the generations of Adam. In the day that God created man, he made him in God’s likeness.",
+      "jps": "This is the book of the generations of Adam. In the day that God created man, in the likeness of God made He him;"
+    },
+    "sentenceLiteral": "This [is] the book of the generations of Adam. In the day of God’s creating man, in the likeness of God he made him.",
+    "sentenceSmooth": "This is the book of the generations of Adam. On the day God created man, he made him in the likeness of God."
+  },
+  {
+    "ref": "Gen.5.2",
+    "book": "Gen",
+    "chapter": 5,
+    "verse": 2,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "זָכָ֥ר וּנְקֵבָ֖ה בְּרָאָ֑ם וַיְבָ֣רֶךְ אֹתָ֗ם וַיִּקְרָ֤א אֶת־שְׁמָם֙ אָדָ֔ם בְּי֖וֹם הִבָּֽרְאָֽם׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "019XH",
+        "surface": "זָכָ֥ר",
+        "trailer": " ",
+        "lemma": "2145",
+        "morph": "HAamsa",
+        "consonants": "זכר"
+      },
+      {
+        "n": 2,
+        "id": "01tui",
+        "surface": "וּנְקֵבָ֖ה",
+        "trailer": " ",
+        "lemma": "c/5347",
+        "morph": "HC/Ncfsa",
+        "consonants": "ונקבה"
+      },
+      {
+        "n": 3,
+        "id": "015mW",
+        "surface": "בְּרָאָ֑ם",
+        "trailer": " ",
+        "lemma": "1254 a",
+        "morph": "HVqp3ms/Sp3mp",
+        "consonants": "בראם"
+      },
+      {
+        "n": 4,
+        "id": "019p4",
+        "surface": "וַיְבָ֣רֶךְ",
+        "trailer": " ",
+        "lemma": "c/1288",
+        "morph": "HC/Vpw3ms",
+        "consonants": "ויברך"
+      },
+      {
+        "n": 5,
+        "id": "011AP",
+        "surface": "אֹתָ֗ם",
+        "trailer": " ",
+        "lemma": "853",
+        "morph": "HTo/Sp3mp",
+        "consonants": "אתם"
+      },
+      {
+        "n": 6,
+        "id": "01Dh6",
+        "surface": "וַיִּקְרָ֤א",
+        "trailer": " ",
+        "lemma": "c/7121",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויקרא"
+      },
+      {
+        "n": 7,
+        "id": "01q22",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 8,
+        "id": "01Z1p",
+        "surface": "שְׁמָם֙",
+        "trailer": " ",
+        "lemma": "8034",
+        "morph": "HNcmsc/Sp3mp",
+        "consonants": "שמם"
+      },
+      {
+        "n": 9,
+        "id": "014mF",
+        "surface": "אָדָ֔ם",
+        "trailer": " ",
+        "lemma": "120",
+        "morph": "HNcmsa",
+        "consonants": "אדם"
+      },
+      {
+        "n": 10,
+        "id": "01PJU",
+        "surface": "בְּי֖וֹם",
+        "trailer": " ",
+        "lemma": "b/3117",
+        "morph": "HR/Ncmsc",
+        "consonants": "ביום"
+      },
+      {
+        "n": 11,
+        "id": "01eKG",
+        "surface": "הִבָּֽרְאָֽם",
+        "trailer": "׃",
+        "lemma": "1254 a",
+        "morph": "HVNc/Sp3mp",
+        "consonants": "הבראם"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "male",
+        "also": [],
+        "smooth": "male",
+        "wrong": [
+          "he remembered",
+          "a man-child"
+        ],
+        "wrongSource": [
+          "Strong's H2142 sense: remember",
+          "Strong's H2145 sense: man(child"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and female",
+        "also": [],
+        "smooth": "and female",
+        "wrong": [
+          "and the female",
+          "and pierced"
+        ],
+        "wrongSource": [
+          "misparse: HC/Ncfsa read as HC/Td/Ncfsa",
+          "Strong's H5344 sense: pierce"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "he created them",
+        "also": [
+          "created them"
+        ],
+        "smooth": "he created them",
+        "wrong": [
+          "he created him",
+          "he chose them"
+        ],
+        "wrongSource": [
+          "misparse: HVqp3ms/Sp3mp read as HVqp3ms/Sp3ms",
+          "Strong's H1254 sense: choose"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          4
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he blessed",
+        "also": [
+          "and blessed"
+        ],
+        "smooth": "and blessed",
+        "wrong": [
+          "and he cursed",
+          "and he knelt"
+        ],
+        "wrongSource": [
+          "Strong's H1288 sense: curse",
+          "Strong's H1288 sense: kneel"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          5
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "them",
+        "also": [],
+        "smooth": "them",
+        "wrong": [
+          "him",
+          "with them"
+        ],
+        "wrongSource": [
+          "misparse: HTo/Sp3mp read as HTo/Sp3ms",
+          "Strong's H854 sense: with"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          6
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he called",
+        "also": [
+          "and called",
+          "and named"
+        ],
+        "smooth": "and called",
+        "wrong": [
+          "and proclaimed",
+          "and invited"
+        ],
+        "wrongSource": [
+          "Strong's H7121 sense: proclaim",
+          "Strong's H7121 sense: invite"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          7,
+          8
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "their name",
+        "also": [],
+        "smooth": "their name",
+        "wrong": [
+          "his name",
+          "their fame"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp3mp read as HNcmsc/Sp3ms",
+          "Strong's H8034 sense: fame"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          9
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "Man",
+        "also": [
+          "Adam",
+          "Mankind",
+          "Humankind"
+        ],
+        "smooth": "Adam",
+        "wrong": [
+          "the ground",
+          "ruddy"
+        ],
+        "wrongSource": [
+          "Strong's H127 sense: ground",
+          "Strong's H120 sense: ruddy"
+        ],
+        "learnerNote": "אָדָם is the word for “man”, humankind. Here it is the name God gives them. KJV writes it “Adam”."
+      },
+      {
+        "id": "c9",
+        "words": [
+          10
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in the day of",
+        "also": [
+          "on the day of"
+        ],
+        "smooth": "on the day",
+        "wrong": [
+          "in the age of",
+          "in a day"
+        ],
+        "wrongSource": [
+          "Strong's H3117 sense: age",
+          "misparse: HR/Ncmsc read as HR/Ncmsa"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          11
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "their being created",
+        "also": [
+          "they were created"
+        ],
+        "smooth": "they were created",
+        "wrong": [
+          "their creating",
+          "his being created"
+        ],
+        "wrongSource": [
+          "misparse: HVNc/Sp3mp read as HVqc/Sp3mp",
+          "misparse: HVNc/Sp3mp read as HVNc/Sp3ms"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "a male and a female He hath prepared them, and He blesseth them, and calleth their name Man, in the day of their being prepared.",
+      "web": "He created them male and female, and blessed them. On the day they were created, he named them Adam.",
+      "jps": "male and female created He them, and blessed them, and called their name Adam, in the day when they were created."
+    },
+    "sentenceLiteral": "Male and female he created them, and he blessed them, and he called their name Man, in the day of their being created.",
+    "sentenceSmooth": "He created them male and female, and he blessed them and named them Adam on the day they were created."
+  },
+  {
+    "ref": "Gen.5.5",
+    "book": "Gen",
+    "chapter": 5,
+    "verse": 5,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיִּֽהְי֞וּ כָּל־יְמֵ֤י אָדָם֙ אֲשֶׁר־חַ֔י תְּשַׁ֤ע מֵאוֹת֙ שָׁנָ֔ה וּשְׁלֹשִׁ֖ים שָׁנָ֑ה וַיָּמֹֽת׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01Eq3",
+        "surface": "וַיִּֽהְי֞וּ",
+        "trailer": " ",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3mp",
+        "consonants": "ויהיו"
+      },
+      {
+        "n": 2,
+        "id": "014c8",
+        "surface": "כָּל",
+        "trailer": "־",
+        "lemma": "3605",
+        "morph": "HNcmsc",
+        "consonants": "כל"
+      },
+      {
+        "n": 3,
+        "id": "01Npb",
+        "surface": "יְמֵ֤י",
+        "trailer": " ",
+        "lemma": "3117",
+        "morph": "HNcmpc",
+        "consonants": "ימי"
+      },
+      {
+        "n": 4,
+        "id": "01ETF",
+        "surface": "אָדָם֙",
+        "trailer": " ",
+        "lemma": "121",
+        "morph": "HNp",
+        "consonants": "אדם"
+      },
+      {
+        "n": 5,
+        "id": "01TmV",
+        "surface": "אֲשֶׁר",
+        "trailer": "־",
+        "lemma": "834 a",
+        "morph": "HTr",
+        "consonants": "אשר"
+      },
+      {
+        "n": 6,
+        "id": "01tBT",
+        "surface": "חַ֔י",
+        "trailer": " ",
+        "lemma": "2425",
+        "morph": "HVqp3ms",
+        "consonants": "חי"
+      },
+      {
+        "n": 7,
+        "id": "01BBm",
+        "surface": "תְּשַׁ֤ע",
+        "trailer": " ",
+        "lemma": "8672",
+        "morph": "HAcfsa",
+        "consonants": "תשע"
+      },
+      {
+        "n": 8,
+        "id": "01qKL",
+        "surface": "מֵאוֹת֙",
+        "trailer": " ",
+        "lemma": "3967",
+        "morph": "HAcbpa",
+        "consonants": "מאות"
+      },
+      {
+        "n": 9,
+        "id": "01qip",
+        "surface": "שָׁנָ֔ה",
+        "trailer": " ",
+        "lemma": "8141",
+        "morph": "HNcfsa",
+        "consonants": "שנה"
+      },
+      {
+        "n": 10,
+        "id": "01p4D",
+        "surface": "וּשְׁלֹשִׁ֖ים",
+        "trailer": " ",
+        "lemma": "c/7970",
+        "morph": "HC/Acbpa",
+        "consonants": "ושלשים"
+      },
+      {
+        "n": 11,
+        "id": "01G5R",
+        "surface": "שָׁנָ֑ה",
+        "trailer": " ",
+        "lemma": "8141",
+        "morph": "HNcfsa",
+        "consonants": "שנה"
+      },
+      {
+        "n": 12,
+        "id": "01GXr",
+        "surface": "וַיָּמֹֽת",
+        "trailer": "׃",
+        "lemma": "c/4191",
+        "morph": "HC/Vqw3ms",
+        "consonants": "וימת"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and were",
+        "also": [],
+        "smooth": "were",
+        "wrong": [
+          "and he was",
+          "and let them be"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3mp read as HC/Vqw3ms",
+          "misparse: HC/Vqw3mp read as HC/Vqj3mp"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2,
+          3,
+          4
+        ],
+        "roles": [
+          "subject",
+          "subject",
+          "subject"
+        ],
+        "particles": [],
+        "literal": "all the days of Adam",
+        "also": [],
+        "smooth": "all the days of Adam",
+        "wrong": [
+          "all the ages of Adam",
+          "all the days of man"
+        ],
+        "wrongSource": [
+          "Strong's H3117 sense: age",
+          "General scholarship: reads the name אָדָם as the noun אָדָם “man”"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          5,
+          6
+        ],
+        "roles": [
+          "particle",
+          "verb"
+        ],
+        "particles": [
+          "אֲשֶׁר"
+        ],
+        "literal": "which he lived",
+        "also": [
+          "that he lived"
+        ],
+        "smooth": "that he lived",
+        "wrong": [
+          "which he saved alive",
+          "which I lived"
+        ],
+        "wrongSource": [
+          "Strong's H2425 sense: save life",
+          "misparse: HVqp3ms read as HVqp1cs"
+        ],
+        "learnerNote": "חַי is a verb here (“he lived”), not the adjective “living”."
+      },
+      {
+        "id": "c4",
+        "words": [
+          7,
+          8,
+          9
+        ],
+        "roles": [
+          "other",
+          "other",
+          "other"
+        ],
+        "particles": [],
+        "literal": "nine hundred years",
+        "also": [
+          "nine hundreds [of] year"
+        ],
+        "smooth": "nine hundred",
+        "wrong": [
+          "ninth hundred years",
+          "nine years"
+        ],
+        "wrongSource": [
+          "Strong's H8672 sense: ninth",
+          "General scholarship: leaves out מֵאוֹת (“hundreds”)"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          10,
+          11
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and thirty years",
+        "also": [],
+        "smooth": "and thirty years",
+        "wrong": [
+          "and the thirtieth year",
+          "and three years"
+        ],
+        "wrongSource": [
+          "Strong's H7970 sense: thirtieth",
+          "Strong's H7969 sense: three"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          12
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he died",
+        "also": [
+          "and died"
+        ],
+        "smooth": "and he died",
+        "wrong": [
+          "and he killed",
+          "and I died"
+        ],
+        "wrongSource": [
+          "misparse: HC/Vqw3ms read as HC/Vhw3ms",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And all the days of Adam which he lived are nine hundred and thirty years, and he dieth.",
+      "web": "All the days that Adam lived were nine hundred thirty years, then he died.",
+      "jps": "And all the days that Adam lived were nine hundred and thirty years; and he died."
+    },
+    "sentenceLiteral": "And all the days of Adam which he lived were nine hundred years and thirty years, and he died.",
+    "sentenceSmooth": "All the days that Adam lived were nine hundred and thirty years, and he died."
+  },
+  {
+    "ref": "Gen.5.24",
+    "book": "Gen",
+    "chapter": 5,
+    "verse": 24,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיִּתְהַלֵּ֥ךְ חֲנ֖וֹךְ אֶת־הָֽאֱלֹהִ֑ים וְאֵינֶ֕נּוּ כִּֽי־לָקַ֥ח אֹת֖וֹ אֱלֹהִֽים׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01bwc",
+        "surface": "וַיִּתְהַלֵּ֥ךְ",
+        "trailer": " ",
+        "lemma": "c/1980",
+        "morph": "HC/Vtw3ms",
+        "consonants": "ויתהלך"
+      },
+      {
+        "n": 2,
+        "id": "01tSL",
+        "surface": "חֲנ֖וֹךְ",
+        "trailer": " ",
+        "lemma": "2585",
+        "morph": "HNp",
+        "consonants": "חנוך"
+      },
+      {
+        "n": 3,
+        "id": "01HZZ",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "854",
+        "morph": "HR",
+        "consonants": "את"
+      },
+      {
+        "n": 4,
+        "id": "01Bo3",
+        "surface": "הָֽאֱלֹהִ֑ים",
+        "trailer": " ",
+        "lemma": "d/430",
+        "morph": "HTd/Ncmpa",
+        "consonants": "האלהים"
+      },
+      {
+        "n": 5,
+        "id": "01Mos",
+        "surface": "וְאֵינֶ֕נּוּ",
+        "trailer": " ",
+        "lemma": "c/369",
+        "morph": "HC/Tn/Sp3ms",
+        "consonants": "ואיננו"
+      },
+      {
+        "n": 6,
+        "id": "01JJB",
+        "surface": "כִּֽי",
+        "trailer": "־",
+        "lemma": "3588 a",
+        "morph": "HC",
+        "consonants": "כי"
+      },
+      {
+        "n": 7,
+        "id": "01yAj",
+        "surface": "לָקַ֥ח",
+        "trailer": " ",
+        "lemma": "3947",
+        "morph": "HVqp3ms",
+        "consonants": "לקח"
+      },
+      {
+        "n": 8,
+        "id": "01Gon",
+        "surface": "אֹת֖וֹ",
+        "trailer": " ",
+        "lemma": "853",
+        "morph": "HTo/Sp3ms",
+        "consonants": "אתו"
+      },
+      {
+        "n": 9,
+        "id": "01Fu4",
+        "surface": "אֱלֹהִֽים",
+        "trailer": "׃",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "consonants": "אלהים"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and walked",
+        "also": [
+          "and he walked",
+          "and walked habitually"
+        ],
+        "smooth": "walked",
+        "wrong": [
+          "and departed",
+          "and led"
+        ],
+        "wrongSource": [
+          "Strong's H1980 sense: depart",
+          "misparse: HC/Vtw3ms read as HC/Vhw3ms"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Enoch",
+        "also": [],
+        "smooth": "Enoch",
+        "wrong": [
+          "Noah",
+          "Enosh"
+        ],
+        "wrongSource": [
+          "Strong's H5146 sense: Noah",
+          "Strong's H583 sense: Enosh"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "with the God",
+        "also": [
+          "with God"
+        ],
+        "smooth": "with God",
+        "wrong": [
+          "with the gods",
+          "against the God"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: gods",
+          "Strong's H854 sense: against"
+        ],
+        "learnerNote": "הָאֱלֹהִים has “the” in Hebrew: “the God”, the one true God. English just says “God”."
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he [was] not",
+        "also": [
+          "and he was not",
+          "and he is not"
+        ],
+        "smooth": "and he was no more",
+        "smoothAlso": [
+          "and he was not"
+        ],
+        "wrong": [
+          "and you [were] not",
+          "and I [was] not"
+        ],
+        "wrongSource": [
+          "misparse: HC/Tn/Sp3ms read as HC/Tn/Sp2ms",
+          "misparse: HC/Tn/Sp3ms read as HC/Tn/Sp1cs"
+        ],
+        "learnerNote": "וְאֵינֶנּוּ = “there is not” + “him”: “he is not”. It says he was gone. It does not say “died”."
+      },
+      {
+        "id": "c5",
+        "words": [
+          6,
+          7
+        ],
+        "roles": [
+          "particle",
+          "verb"
+        ],
+        "particles": [
+          "כִּי"
+        ],
+        "literal": "for took",
+        "also": [],
+        "smooth": "for … took",
+        "wrong": [
+          "that took",
+          "for received"
+        ],
+        "wrongSource": [
+          "Strong's H3588 sense: that",
+          "Strong's H3947 sense: receive"
+        ],
+        "smoothAlso": [
+          "because … took"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "him",
+        "also": [],
+        "smooth": "him",
+        "wrong": [
+          "them",
+          "with him"
+        ],
+        "wrongSource": [
+          "misparse: HTo/Sp3ms read as HTo/Sp3mp",
+          "Strong's H854 sense: with"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          9
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "God",
+        "also": [],
+        "smooth": "God",
+        "wrong": [
+          "Adonai",
+          "gods"
+        ],
+        "wrongSource": [
+          "Strong's H3068 sense: the Lord",
+          "Strong's H430 sense: gods"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Enoch walketh habitually with God, and he is not, for God hath taken him.",
+      "web": "Enoch walked with God, and he was not found, for God took him.",
+      "jps": "And Enoch walked with God, and he was not; for God took him."
+    },
+    "sentenceLiteral": "And Enoch walked with the God, and he [was] not, for God took him.",
+    "sentenceSmooth": "Enoch walked with God, and he was no more, because God took him."
+  },
+  {
+    "ref": "Gen.5.29",
+    "book": "Gen",
+    "chapter": 5,
+    "verse": 29,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיִּקְרָ֧א אֶת־שְׁמ֛וֹ נֹ֖חַ לֵאמֹ֑ר זֶ֞֠ה יְנַחֲמֵ֤נוּ מִֽמַּעֲשֵׂ֨נוּ֙ וּמֵעִצְּב֣וֹן יָדֵ֔ינוּ מִן־הָ֣אֲדָמָ֔ה אֲשֶׁ֥ר אֵֽרְרָ֖הּ יְהוָֽה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01ZK9",
+        "surface": "וַיִּקְרָ֧א",
+        "trailer": " ",
+        "lemma": "c/7121",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויקרא"
+      },
+      {
+        "n": 2,
+        "id": "01yjm",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 3,
+        "id": "01yxA",
+        "surface": "שְׁמ֛וֹ",
+        "trailer": " ",
+        "lemma": "8034",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "שמו"
+      },
+      {
+        "n": 4,
+        "id": "017ug",
+        "surface": "נֹ֖חַ",
+        "trailer": " ",
+        "lemma": "5146",
+        "morph": "HNp",
+        "consonants": "נח"
+      },
+      {
+        "n": 5,
+        "id": "01PGz",
+        "surface": "לֵאמֹ֑ר",
+        "trailer": " ",
+        "lemma": "l/559",
+        "morph": "HR/Vqc",
+        "consonants": "לאמר"
+      },
+      {
+        "n": 6,
+        "id": "01wpp",
+        "surface": "זֶ֞֠ה",
+        "trailer": " ",
+        "lemma": "2088",
+        "morph": "HPdxms",
+        "consonants": "זה"
+      },
+      {
+        "n": 7,
+        "id": "01PeV",
+        "surface": "יְנַחֲמֵ֤נוּ",
+        "trailer": " ",
+        "lemma": "5162",
+        "morph": "HVpi3ms/Sp1cp",
+        "consonants": "ינחמנו"
+      },
+      {
+        "n": 8,
+        "id": "01zGh",
+        "surface": "מִֽמַּעֲשֵׂ֨נוּ֙",
+        "trailer": " ",
+        "lemma": "m/4639",
+        "morph": "HR/Ncmsc/Sp1cp",
+        "consonants": "ממעשנו"
+      },
+      {
+        "n": 9,
+        "id": "018sY",
+        "surface": "וּמֵעִצְּב֣וֹן",
+        "trailer": " ",
+        "lemma": "c/m/6093",
+        "morph": "HC/R/Ncmsc",
+        "consonants": "ומעצבון"
+      },
+      {
+        "n": 10,
+        "id": "01Jdo",
+        "surface": "יָדֵ֔ינוּ",
+        "trailer": " ",
+        "lemma": "3027",
+        "morph": "HNcbdc/Sp1cp",
+        "consonants": "ידינו"
+      },
+      {
+        "n": 11,
+        "id": "016E3",
+        "surface": "מִן",
+        "trailer": "־",
+        "lemma": "4480 a",
+        "morph": "HR",
+        "consonants": "מן"
+      },
+      {
+        "n": 12,
+        "id": "016P5",
+        "surface": "הָ֣אֲדָמָ֔ה",
+        "trailer": " ",
+        "lemma": "d/127",
+        "morph": "HTd/Ncfsa",
+        "consonants": "האדמה"
+      },
+      {
+        "n": 13,
+        "id": "01apQ",
+        "surface": "אֲשֶׁ֥ר",
+        "trailer": " ",
+        "lemma": "834 a",
+        "morph": "HTr",
+        "consonants": "אשר"
+      },
+      {
+        "n": 14,
+        "id": "01BqY",
+        "surface": "אֵֽרְרָ֖הּ",
+        "trailer": " ",
+        "lemma": "779",
+        "morph": "HVpp3ms/Sp3fs",
+        "consonants": "אררה"
+      },
+      {
+        "n": 15,
+        "id": "0149o",
+        "surface": "יְהוָֽה",
+        "trailer": "׃",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he called",
+        "also": [
+          "and called",
+          "and named"
+        ],
+        "smooth": "and called",
+        "wrong": [
+          "and proclaimed",
+          "and invited"
+        ],
+        "wrongSource": [
+          "Strong's H7121 sense: proclaim",
+          "Strong's H7121 sense: invite"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2,
+          3
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "his name",
+        "also": [],
+        "smooth": "his name",
+        "wrong": [
+          "their name",
+          "his fame"
+        ],
+        "wrongSource": [
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp3mp",
+          "Strong's H8034 sense: fame"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          4
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "Noah",
+        "also": [],
+        "smooth": "Noah",
+        "wrong": [
+          "Enoch",
+          "Nod"
+        ],
+        "wrongSource": [
+          "Strong's H2585 sense: Enoch",
+          "Strong's H5113 sense: Nod"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "לְ"
+        ],
+        "literal": "saying",
+        "also": [
+          "to say"
+        ],
+        "smooth": "saying",
+        "wrong": [
+          "to answer",
+          "to boast"
+        ],
+        "wrongSource": [
+          "Strong's H559 sense: answer",
+          "Strong's H559 sense: boast self"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "this [one]",
+        "also": [
+          "this one",
+          "this"
+        ],
+        "smooth": "this one",
+        "wrong": [
+          "these",
+          "here"
+        ],
+        "wrongSource": [
+          "misparse: HPdxms read as HPdxcp",
+          "Strong's H2088 sense: here"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "will comfort us",
+        "also": [
+          "shall comfort us"
+        ],
+        "smooth": "will comfort us",
+        "wrong": [
+          "will repent",
+          "will comfort me"
+        ],
+        "wrongSource": [
+          "Strong's H5162 sense: repent",
+          "misparse: HVpi3ms/Sp1cp read as HVpi3ms/Sp1cs"
+        ],
+        "learnerNote": "יְנַחֲמֵנוּ (“he will comfort us”) sounds like נֹחַ (Noah). The sound ties the two together. The roots are different: נָחַם “comfort” and נוּחַ “rest”."
+      },
+      {
+        "id": "c7",
+        "words": [
+          8
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "מִן"
+        ],
+        "literal": "from our work",
+        "also": [
+          "concerning our work"
+        ],
+        "smooth": "in our work",
+        "wrong": [
+          "from our business",
+          "from your work"
+        ],
+        "wrongSource": [
+          "Strong's H4639 sense: business",
+          "misparse: HR/Ncmsc/Sp1cp read as HR/Ncmsc/Sp2ms"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          9,
+          10
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "ו",
+          "מִן"
+        ],
+        "literal": "and from the toil of our hands",
+        "also": [
+          "and concerning the toil of our hands"
+        ],
+        "smooth": "and in the toil of our hands",
+        "wrong": [
+          "and from the toil of his hands",
+          "and from the toil of our hand"
+        ],
+        "wrongSource": [
+          "misparse: HNcbdc/Sp1cp read as HNcbdc/Sp3ms",
+          "misparse: HNcbdc/Sp1cp read as HNcbsc/Sp1cp"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          11,
+          12
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [
+          "מִן",
+          "הַ"
+        ],
+        "literal": "from the ground",
+        "also": [
+          "because of the ground"
+        ],
+        "smooth": "from the ground",
+        "wrong": [
+          "from the country",
+          "from a ground"
+        ],
+        "wrongSource": [
+          "Strong's H127 sense: country",
+          "misparse: HTd/Ncfsa read as HNcfsa"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          13
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [
+          "אֲשֶׁר"
+        ],
+        "literal": "which",
+        "also": [
+          "that"
+        ],
+        "smooth": "that",
+        "wrong": [
+          "because",
+          "as"
+        ],
+        "wrongSource": [
+          "Strong's H834 sense: because",
+          "Strong's H834 sense: as (soon as"
+        ]
+      },
+      {
+        "id": "c11",
+        "words": [
+          14
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "cursed it",
+        "also": [
+          "has cursed it",
+          "has cursed"
+        ],
+        "smooth": "has cursed",
+        "wrong": [
+          "cursed him",
+          "I cursed it"
+        ],
+        "wrongSource": [
+          "misparse: HVpp3ms/Sp3fs read as HVpp3ms/Sp3ms",
+          "misparse: HVpp3ms/Sp3fs read as HVpp1cs/Sp3fs"
+        ]
+      },
+      {
+        "id": "c12",
+        "words": [
+          15
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Adonai",
+        "also": [
+          "the LORD"
+        ],
+        "smooth": "Adonai",
+        "smoothAlso": [
+          "the LORD"
+        ],
+        "wrong": [
+          "God",
+          "master"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: God",
+          "Strong's H113 sense: master"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "and calleth his name Noah, saying, 'This [one] doth comfort us concerning our work, and concerning the labour of our hands, because of the ground which Jehovah hath cursed.'",
+      "web": "He named him Noah, saying, “This one will comfort us in our work and in the toil of our hands, caused by the ground which Yahweh has cursed.”",
+      "jps": "And he called his name Noah, saying: 'This same shall comfort us in our work and in the toil of our hands, which cometh from the ground which the LORD hath cursed.'"
+    },
+    "sentenceLiteral": "And he called his name Noah, saying, “This [one] will comfort us from our work and from the toil of our hands, from the ground which Adonai cursed it.”",
+    "sentenceSmooth": "He named him Noah, saying, “This one will comfort us in our work and in the toil of our hands, from the ground that Adonai has cursed.”",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.6.5",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 5,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיַּ֣רְא יְהוָ֔ה כִּ֥י רַבָּ֛ה רָעַ֥ת הָאָדָ֖ם בָּאָ֑רֶץ וְכָל־יֵ֨צֶר֙ מַחְשְׁבֹ֣ת לִבּ֔וֹ רַ֥ק רַ֖ע כָּל־הַיּֽוֹם׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01Rr8",
+        "surface": "וַיַּ֣רְא",
+        "trailer": " ",
+        "lemma": "c/7200",
+        "morph": "HC/Vqw3ms",
+        "consonants": "וירא"
+      },
+      {
+        "n": 2,
+        "id": "01q3q",
+        "surface": "יְהוָ֔ה",
+        "trailer": " ",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      },
+      {
+        "n": 3,
+        "id": "01zBj",
+        "surface": "כִּ֥י",
+        "trailer": " ",
+        "lemma": "3588 a",
+        "morph": "HC",
+        "consonants": "כי"
+      },
+      {
+        "n": 4,
+        "id": "01mM8",
+        "surface": "רַבָּ֛ה",
+        "trailer": " ",
+        "lemma": "7227 a",
+        "morph": "HAafsa",
+        "consonants": "רבה"
+      },
+      {
+        "n": 5,
+        "id": "01Boi",
+        "surface": "רָעַ֥ת",
+        "trailer": " ",
+        "lemma": "7451 c",
+        "morph": "HNcfsc",
+        "consonants": "רעת"
+      },
+      {
+        "n": 6,
+        "id": "019tu",
+        "surface": "הָאָדָ֖ם",
+        "trailer": " ",
+        "lemma": "d/120",
+        "morph": "HTd/Ncmsa",
+        "consonants": "האדם"
+      },
+      {
+        "n": 7,
+        "id": "01cJ2",
+        "surface": "בָּאָ֑רֶץ",
+        "trailer": " ",
+        "lemma": "b/776",
+        "morph": "HRd/Ncbsa",
+        "consonants": "בארץ"
+      },
+      {
+        "n": 8,
+        "id": "01qwa",
+        "surface": "וְכָל",
+        "trailer": "־",
+        "lemma": "c/3605",
+        "morph": "HC/Ncmsc",
+        "consonants": "וכל"
+      },
+      {
+        "n": 9,
+        "id": "01U6p",
+        "surface": "יֵ֨צֶר֙",
+        "trailer": " ",
+        "lemma": "3336",
+        "morph": "HNcmsc",
+        "consonants": "יצר"
+      },
+      {
+        "n": 10,
+        "id": "01gi1",
+        "surface": "מַחְשְׁבֹ֣ת",
+        "trailer": " ",
+        "lemma": "4284",
+        "morph": "HNcfpc",
+        "consonants": "מחשבת"
+      },
+      {
+        "n": 11,
+        "id": "01zuP",
+        "surface": "לִבּ֔וֹ",
+        "trailer": " ",
+        "lemma": "3820 a",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "לבו"
+      },
+      {
+        "n": 12,
+        "id": "01RH3",
+        "surface": "רַ֥ק",
+        "trailer": " ",
+        "lemma": "7535",
+        "morph": "HTa",
+        "consonants": "רק"
+      },
+      {
+        "n": 13,
+        "id": "01tap",
+        "surface": "רַ֖ע",
+        "trailer": " ",
+        "lemma": "7451 a",
+        "morph": "HAamsa",
+        "consonants": "רע"
+      },
+      {
+        "n": 14,
+        "id": "01dpu",
+        "surface": "כָּל",
+        "trailer": "־",
+        "lemma": "3605",
+        "morph": "HNcmsc",
+        "consonants": "כל"
+      },
+      {
+        "n": 15,
+        "id": "01bEm",
+        "surface": "הַיּֽוֹם",
+        "trailer": "׃",
+        "lemma": "d/3117",
+        "morph": "HTd/Ncmsa",
+        "consonants": "היום"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and saw",
+        "also": [
+          "and he saw"
+        ],
+        "smooth": "saw",
+        "wrong": [
+          "and approved",
+          "and I saw"
+        ],
+        "wrongSource": [
+          "Strong's H7200 sense: approve",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Adonai",
+        "also": [
+          "the LORD"
+        ],
+        "smooth": "Adonai",
+        "smoothAlso": [
+          "the LORD"
+        ],
+        "wrong": [
+          "God",
+          "master"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: God",
+          "Strong's H113 sense: master"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [
+          "כִּי"
+        ],
+        "literal": "that",
+        "also": [],
+        "smooth": "that",
+        "wrong": [
+          "for",
+          "surely"
+        ],
+        "wrongSource": [
+          "Strong's H3588 sense: for",
+          "Strong's H3588 sense: certainly"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          4
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "great [was]",
+        "also": [
+          "great was",
+          "abundant [was]"
+        ],
+        "smooth": "was great",
+        "wrong": [
+          "captain",
+          "elder"
+        ],
+        "wrongSource": [
+          "Strong's H7227 sense: captain",
+          "Strong's H7227 sense: elder"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          5,
+          6
+        ],
+        "roles": [
+          "subject",
+          "subject"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "the evil of the man",
+        "also": [
+          "the wickedness of the man",
+          "the evil of man",
+          "the wickedness of man"
+        ],
+        "smooth": "the wickedness of man",
+        "wrong": [
+          "the calamity of the man",
+          "the evil of a man"
+        ],
+        "wrongSource": [
+          "Strong's H7451 sense: calamity",
+          "misparse: HTd/Ncmsa read as HNcmsa"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ",
+          "הַ"
+        ],
+        "literal": "in the earth",
+        "also": [
+          "on the earth"
+        ],
+        "smooth": "on the earth",
+        "wrong": [
+          "in the country",
+          "in an earth"
+        ],
+        "wrongSource": [
+          "Strong's H776 sense: country",
+          "misparse: HRd/Ncbsa read as HR/Ncbsa"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          8,
+          9
+        ],
+        "roles": [
+          "subject",
+          "subject"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and every imagination of",
+        "also": [
+          "and every inclination of",
+          "and every form of",
+          "and every impulse of",
+          "and every tendency of"
+        ],
+        "smooth": "and every inclination of",
+        "wrong": [
+          "and every potter of",
+          "and every imagination"
+        ],
+        "wrongSource": [
+          "Strong's H3335 sense: potter",
+          "misparse: HNcmsc read as HNcmsa"
+        ],
+        "learnerNote": "The word “of” joins the chain: imagination of the thoughts of his heart."
+      },
+      {
+        "id": "c8",
+        "words": [
+          10,
+          11
+        ],
+        "roles": [
+          "subject",
+          "subject"
+        ],
+        "particles": [],
+        "literal": "the thoughts of his heart",
+        "also": [],
+        "smooth": "the thoughts of his heart",
+        "wrong": [
+          "the curious works of his heart",
+          "the thoughts of my heart"
+        ],
+        "wrongSource": [
+          "Strong's H4284 sense: curious work",
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp1cs"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          12
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [],
+        "literal": "only",
+        "also": [],
+        "smooth": "only",
+        "wrong": [
+          "but",
+          "at the least"
+        ],
+        "wrongSource": [
+          "Strong's H7535 sense: but",
+          "Strong's H7535 sense: at the least"
+        ]
+      },
+      {
+        "id": "c10",
+        "words": [
+          13
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "evil",
+        "also": [],
+        "smooth": "evil",
+        "wrong": [
+          "adversity",
+          "affliction"
+        ],
+        "wrongSource": [
+          "Strong's H7451 sense: adversity",
+          "Strong's H7451 sense: affliction"
+        ]
+      },
+      {
+        "id": "c11",
+        "words": [
+          14,
+          15
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "all the day",
+        "also": [
+          "all day",
+          "continually"
+        ],
+        "smooth": "continually",
+        "wrong": [
+          "all the age",
+          "all of a day"
+        ],
+        "wrongSource": [
+          "Strong's H3117 sense: age",
+          "misparse: HTd/Ncmsa read as HNcmsa"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Jehovah seeth that abundant [is] the wickedness of man in the earth, and every imagination of the thoughts of his heart only evil all the day;",
+      "web": "Yahweh saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of man’s heart was continually only evil.",
+      "jps": "And the LORD saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually."
+    },
+    "sentenceLiteral": "And Adonai saw that great [was] the evil of the man in the earth, and every imagination of the thoughts of his heart [was] only evil all the day.",
+    "sentenceSmooth": "Adonai saw that the wickedness of man was great on the earth, and that every inclination of the thoughts of his heart was only evil continually.",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.6.6",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 6,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיִּנָּ֣חֶם יְהוָ֔ה כִּֽי־עָשָׂ֥ה אֶת־הָֽאָדָ֖ם בָּאָ֑רֶץ וַיִּתְעַצֵּ֖ב אֶל־לִבּֽוֹ׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01jsC",
+        "surface": "וַיִּנָּ֣חֶם",
+        "trailer": " ",
+        "lemma": "c/5162",
+        "morph": "HC/VNw3ms",
+        "consonants": "וינחם"
+      },
+      {
+        "n": 2,
+        "id": "01VLV",
+        "surface": "יְהוָ֔ה",
+        "trailer": " ",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      },
+      {
+        "n": 3,
+        "id": "01RYi",
+        "surface": "כִּֽי",
+        "trailer": "־",
+        "lemma": "3588 a",
+        "morph": "HC",
+        "consonants": "כי"
+      },
+      {
+        "n": 4,
+        "id": "01VMS",
+        "surface": "עָשָׂ֥ה",
+        "trailer": " ",
+        "lemma": "6213 a",
+        "morph": "HVqp3ms",
+        "consonants": "עשה"
+      },
+      {
+        "n": 5,
+        "id": "01WwP",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "853",
+        "morph": "HTo",
+        "consonants": "את"
+      },
+      {
+        "n": 6,
+        "id": "019hJ",
+        "surface": "הָֽאָדָ֖ם",
+        "trailer": " ",
+        "lemma": "d/120",
+        "morph": "HTd/Ncmsa",
+        "consonants": "האדם"
+      },
+      {
+        "n": 7,
+        "id": "01wDc",
+        "surface": "בָּאָ֑רֶץ",
+        "trailer": " ",
+        "lemma": "b/776",
+        "morph": "HRd/Ncbsa",
+        "consonants": "בארץ"
+      },
+      {
+        "n": 8,
+        "id": "011ME",
+        "surface": "וַיִּתְעַצֵּ֖ב",
+        "trailer": " ",
+        "lemma": "c/6087 a",
+        "morph": "HC/Vtw3ms",
+        "consonants": "ויתעצב"
+      },
+      {
+        "n": 9,
+        "id": "01bxs",
+        "surface": "אֶל",
+        "trailer": "־",
+        "lemma": "413",
+        "morph": "HR",
+        "consonants": "אל"
+      },
+      {
+        "n": 10,
+        "id": "01Eya",
+        "surface": "לִבּֽוֹ",
+        "trailer": "׃",
+        "lemma": "3820 a",
+        "morph": "HNcmsc/Sp3ms",
+        "consonants": "לבו"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and was sorry",
+        "also": [
+          "and regretted",
+          "and he was sorry",
+          "and repented"
+        ],
+        "smooth": "regretted",
+        "wrong": [
+          "and comforted",
+          "and eased himself"
+        ],
+        "wrongSource": [
+          "misparse: HC/VNw3ms read as HC/Vpw3ms",
+          "Strong's H5162 sense: ease (one's self"
+        ],
+        "learnerNote": "KJV says “it repented the LORD”. Here “repent” means “be sorry, feel regret”. It is not about confessing sin."
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Adonai",
+        "also": [
+          "the LORD"
+        ],
+        "smooth": "Adonai",
+        "smoothAlso": [
+          "the LORD"
+        ],
+        "wrong": [
+          "God",
+          "master"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: God",
+          "Strong's H113 sense: master"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "particle",
+          "verb"
+        ],
+        "particles": [
+          "כִּי"
+        ],
+        "literal": "that he made",
+        "also": [
+          "that he had made",
+          "that made"
+        ],
+        "smooth": "that he had made",
+        "wrong": [
+          "that he appointed",
+          "that I made"
+        ],
+        "wrongSource": [
+          "Strong's H6213 sense: appoint",
+          "misparse: HVqp3ms read as HVqp1cs"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5,
+          6
+        ],
+        "roles": [
+          "particle",
+          "object"
+        ],
+        "particles": [
+          "אֵת",
+          "הַ"
+        ],
+        "literal": "the man",
+        "also": [
+          "man",
+          "mankind",
+          "humankind"
+        ],
+        "smooth": "man",
+        "wrong": [
+          "with the man",
+          "the ground"
+        ],
+        "wrongSource": [
+          "Strong's H854 sense: with",
+          "Strong's H127 sense: ground"
+        ],
+        "smoothAlso": [
+          "mankind",
+          "humankind"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          7
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ",
+          "הַ"
+        ],
+        "literal": "in the earth",
+        "also": [
+          "on the earth"
+        ],
+        "smooth": "on the earth",
+        "wrong": [
+          "in the country",
+          "in an earth"
+        ],
+        "wrongSource": [
+          "Strong's H776 sense: country",
+          "misparse: HRd/Ncbsa read as HR/Ncbsa"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and he was grieved",
+        "also": [
+          "and grieved himself",
+          "and it grieved him"
+        ],
+        "smooth": "and he was grieved",
+        "wrong": [
+          "and he fashioned",
+          "and he worshipped"
+        ],
+        "wrongSource": [
+          "Strong's H6087 sense: fashion",
+          "Strong's H6087 sense: worship"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          9,
+          10
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [],
+        "literal": "to his heart",
+        "also": [
+          "in his heart",
+          "at his heart"
+        ],
+        "smooth": "in his heart",
+        "wrong": [
+          "against his heart",
+          "to my heart"
+        ],
+        "wrongSource": [
+          "Strong's H413 sense: against",
+          "misparse: HNcmsc/Sp3ms read as HNcmsc/Sp1cs"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "and Jehovah repenteth that He hath made man in the earth, and He grieveth Himself — unto His heart.",
+      "web": "Yahweh was sorry that he had made man on the earth, and it grieved him in his heart.",
+      "jps": "And it repented the LORD that He had made man on the earth, and it grieved Him at His heart."
+    },
+    "sentenceLiteral": "And Adonai was sorry that he made the man in the earth, and he was grieved to his heart.",
+    "sentenceSmooth": "Adonai regretted that he had made man on the earth, and he was grieved in his heart.",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.6.8",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 8,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וְנֹ֕חַ מָ֥צָא חֵ֖ן בְּעֵינֵ֥י יְהוָֽה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01Gch",
+        "surface": "וְנֹ֕חַ",
+        "trailer": " ",
+        "lemma": "c/5146",
+        "morph": "HC/Np",
+        "consonants": "ונח"
+      },
+      {
+        "n": 2,
+        "id": "01tZs",
+        "surface": "מָ֥צָא",
+        "trailer": " ",
+        "lemma": "4672",
+        "morph": "HVqp3ms",
+        "consonants": "מצא"
+      },
+      {
+        "n": 3,
+        "id": "01Sx5",
+        "surface": "חֵ֖ן",
+        "trailer": " ",
+        "lemma": "2580",
+        "morph": "HNcmsa",
+        "consonants": "חן"
+      },
+      {
+        "n": 4,
+        "id": "01mYa",
+        "surface": "בְּעֵינֵ֥י",
+        "trailer": " ",
+        "lemma": "b/5869 a",
+        "morph": "HR/Ncbdc",
+        "consonants": "בעיני"
+      },
+      {
+        "n": 5,
+        "id": "01Fc9",
+        "surface": "יְהוָֽה",
+        "trailer": "׃",
+        "lemma": "3068",
+        "morph": "HNp",
+        "consonants": "יהוה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and Noah",
+        "also": [],
+        "smooth": "but Noah",
+        "wrong": [
+          "and Enoch",
+          "and Enosh"
+        ],
+        "wrongSource": [
+          "Strong's H2585 sense: Enoch",
+          "Strong's H583 sense: Enosh"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "found",
+        "also": [],
+        "smooth": "found",
+        "wrong": [
+          "I found",
+          "caught"
+        ],
+        "wrongSource": [
+          "misparse: HVqp3ms read as HVqp1cs",
+          "Strong's H4672 sense: catch"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [],
+        "literal": "grace",
+        "also": [
+          "favor",
+          "favour"
+        ],
+        "smooth": "favor",
+        "wrong": [
+          "beauty",
+          "precious"
+        ],
+        "wrongSource": [
+          "Strong's H2580 sense: beauty",
+          "Strong's H2580 sense: precious"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          4,
+          5
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in the eyes of Adonai",
+        "also": [
+          "in the eyes of the LORD"
+        ],
+        "smooth": "in the eyes of Adonai",
+        "smoothAlso": [
+          "in the eyes of the LORD",
+          "in Adonai’s eyes",
+          "in the LORD’s eyes"
+        ],
+        "wrong": [
+          "in the fountain of Adonai",
+          "in the eye of Adonai"
+        ],
+        "wrongSource": [
+          "Strong's H5869 sense: fountain",
+          "misparse: HR/Ncbdc read as HR/Ncbsc"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Noah found grace in the eyes of Jehovah.",
+      "web": "But Noah found favor in Yahweh’s eyes.",
+      "jps": "But Noah found grace in the eyes of the LORD."
+    },
+    "sentenceLiteral": "And Noah found grace in the eyes of Adonai.",
+    "sentenceSmooth": "But Noah found favor in the eyes of Adonai.",
+    "sentenceAlsoDivineName": true
+  },
+  {
+    "ref": "Gen.6.9",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 9,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "אֵ֚לֶּה תּוֹלְדֹ֣ת נֹ֔חַ נֹ֗חַ אִ֥ישׁ צַדִּ֛יק תָּמִ֥ים הָיָ֖ה בְּדֹֽרֹתָ֑יו אֶת־הָֽאֱלֹהִ֖ים הִֽתְהַלֶּךְ־נֹֽחַ׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "0163V",
+        "surface": "אֵ֚לֶּה",
+        "trailer": " ",
+        "lemma": "428",
+        "morph": "HPdxcp",
+        "consonants": "אלה"
+      },
+      {
+        "n": 2,
+        "id": "01xVx",
+        "surface": "תּוֹלְדֹ֣ת",
+        "trailer": " ",
+        "lemma": "8435",
+        "morph": "HNcfpc",
+        "consonants": "תולדת"
+      },
+      {
+        "n": 3,
+        "id": "01ZMa",
+        "surface": "נֹ֔חַ",
+        "trailer": " ",
+        "lemma": "5146",
+        "morph": "HNp",
+        "consonants": "נח"
+      },
+      {
+        "n": 4,
+        "id": "01K9n",
+        "surface": "נֹ֗חַ",
+        "trailer": " ",
+        "lemma": "5146",
+        "morph": "HNp",
+        "consonants": "נח"
+      },
+      {
+        "n": 5,
+        "id": "01rsj",
+        "surface": "אִ֥ישׁ",
+        "trailer": " ",
+        "lemma": "376",
+        "morph": "HNcmsa",
+        "consonants": "איש"
+      },
+      {
+        "n": 6,
+        "id": "01QzN",
+        "surface": "צַדִּ֛יק",
+        "trailer": " ",
+        "lemma": "6662",
+        "morph": "HAamsa",
+        "consonants": "צדיק"
+      },
+      {
+        "n": 7,
+        "id": "01zQg",
+        "surface": "תָּמִ֥ים",
+        "trailer": " ",
+        "lemma": "8549",
+        "morph": "HAamsa",
+        "consonants": "תמים"
+      },
+      {
+        "n": 8,
+        "id": "01s54",
+        "surface": "הָיָ֖ה",
+        "trailer": " ",
+        "lemma": "1961",
+        "morph": "HVqp3ms",
+        "consonants": "היה"
+      },
+      {
+        "n": 9,
+        "id": "01ZxQ",
+        "surface": "בְּדֹֽרֹתָ֑יו",
+        "trailer": " ",
+        "lemma": "b/1755",
+        "morph": "HR/Ncmpc/Sp3ms",
+        "consonants": "בדרתיו"
+      },
+      {
+        "n": 10,
+        "id": "01mBQ",
+        "surface": "אֶת",
+        "trailer": "־",
+        "lemma": "854",
+        "morph": "HR",
+        "consonants": "את"
+      },
+      {
+        "n": 11,
+        "id": "01kmu",
+        "surface": "הָֽאֱלֹהִ֖ים",
+        "trailer": " ",
+        "lemma": "d/430",
+        "morph": "HTd/Ncmpa",
+        "consonants": "האלהים"
+      },
+      {
+        "n": 12,
+        "id": "01Rpd",
+        "surface": "הִֽתְהַלֶּךְ",
+        "trailer": "־",
+        "lemma": "1980",
+        "morph": "HVtp3ms",
+        "consonants": "התהלך"
+      },
+      {
+        "n": 13,
+        "id": "012xG",
+        "surface": "נֹֽחַ",
+        "trailer": "׃",
+        "lemma": "5146",
+        "morph": "HNp",
+        "consonants": "נח"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "these [are]",
+        "also": [
+          "these are"
+        ],
+        "smooth": "these are",
+        "wrong": [
+          "this [is]",
+          "such [are]"
+        ],
+        "wrongSource": [
+          "misparse: HPdxcp read as HPdxms",
+          "Strong's H428 sense: such"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2,
+          3
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [],
+        "literal": "the generations of Noah",
+        "also": [
+          "the history of Noah",
+          "the births of Noah"
+        ],
+        "smooth": "the generations of Noah",
+        "wrong": [
+          "the generations of Enoch",
+          "generations, Noah"
+        ],
+        "wrongSource": [
+          "Strong's H2585 sense: Enoch",
+          "misparse: HNcfpc read as HNcfpa"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          4
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Noah",
+        "also": [],
+        "smooth": "Noah",
+        "wrong": [
+          "Enoch",
+          "Enosh"
+        ],
+        "wrongSource": [
+          "Strong's H2585 sense: Enoch",
+          "Strong's H583 sense: Enosh"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5,
+          6
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [],
+        "literal": "a righteous man",
+        "also": [
+          "a just man"
+        ],
+        "smooth": "a righteous man",
+        "wrong": [
+          "a lawful man",
+          "the righteous man"
+        ],
+        "wrongSource": [
+          "Strong's H6662 sense: lawful",
+          "misparse: HNcmsa read as HTd/Ncmsa"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          7
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "blameless",
+        "also": [
+          "perfect",
+          "whole"
+        ],
+        "smooth": "blameless",
+        "wrong": [
+          "full",
+          "blameless ones"
+        ],
+        "wrongSource": [
+          "Strong's H8549 sense: full",
+          "misparse: HAamsa read as HAampa"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          8
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "he was",
+        "also": [
+          "was"
+        ],
+        "smooth": "he was",
+        "wrong": [
+          "will be",
+          "happened"
+        ],
+        "wrongSource": [
+          "misparse: HVqp3ms read as HVqi3ms",
+          "Strong's H1961 sense: happen"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          9
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "בְּ"
+        ],
+        "literal": "in his generations",
+        "also": [
+          "among his generations"
+        ],
+        "smooth": "in his generation",
+        "wrong": [
+          "in his dwellings",
+          "in my generations"
+        ],
+        "wrongSource": [
+          "Strong's H1755 sense: dwelling",
+          "misparse: HR/Ncmpc/Sp3ms read as HR/Ncmpc/Sp1cs"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          10,
+          11
+        ],
+        "roles": [
+          "particle",
+          "other"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "with the God",
+        "also": [
+          "with God"
+        ],
+        "smooth": "with God",
+        "wrong": [
+          "with the gods",
+          "against the God"
+        ],
+        "wrongSource": [
+          "Strong's H430 sense: gods",
+          "Strong's H854 sense: against"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          12,
+          13
+        ],
+        "roles": [
+          "verb",
+          "subject"
+        ],
+        "particles": [],
+        "literal": "walked Noah",
+        "also": [
+          "Noah walked",
+          "Noah walked habitually"
+        ],
+        "smooth": "Noah walked",
+        "wrong": [
+          "walk, Noah!",
+          "departed Noah"
+        ],
+        "wrongSource": [
+          "misparse: HVtp3ms read as HVtv2ms",
+          "Strong's H1980 sense: depart"
+        ],
+        "learnerNote": "הִתְהַלֶּךְ could look like the command “walk!”, but Noah is the subject, so it is “walked”."
+      }
+    ],
+    "readings": {
+      "ylt": "These [are] births of Noah: Noah [is] a righteous man; perfect he hath been among his generations; with God hath Noah walked habitually.",
+      "web": "This is the history of the generations of Noah: Noah was a righteous man, blameless among the people of his time. Noah walked with God.",
+      "jps": "These are the generations of Noah. Noah was in his generations a man righteous and whole-hearted; Noah walked with God."
+    },
+    "sentenceLiteral": "These [are] the generations of Noah. Noah [was] a righteous man; blameless he was in his generations; with the God walked Noah.",
+    "sentenceSmooth": "These are the generations of Noah. Noah was a righteous man, blameless in his generation; Noah walked with God."
+  },
+  {
+    "ref": "Gen.6.11",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 11,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַתִּשָּׁחֵ֥ת הָאָ֖רֶץ לִפְנֵ֣י הָֽאֱלֹהִ֑ים וַתִּמָּלֵ֥א הָאָ֖רֶץ חָמָֽס׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01tDy",
+        "surface": "וַתִּשָּׁחֵ֥ת",
+        "trailer": " ",
+        "lemma": "c/7843",
+        "morph": "HC/VNw3fs",
+        "consonants": "ותשחת"
+      },
+      {
+        "n": 2,
+        "id": "01NLe",
+        "surface": "הָאָ֖רֶץ",
+        "trailer": " ",
+        "lemma": "d/776",
+        "morph": "HTd/Ncbsa",
+        "consonants": "הארץ"
+      },
+      {
+        "n": 3,
+        "id": "01GtD",
+        "surface": "לִפְנֵ֣י",
+        "trailer": " ",
+        "lemma": "l/6440",
+        "morph": "HR/Ncbpc",
+        "consonants": "לפני"
+      },
+      {
+        "n": 4,
+        "id": "01mwz",
+        "surface": "הָֽאֱלֹהִ֑ים",
+        "trailer": " ",
+        "lemma": "d/430",
+        "morph": "HTd/Ncmpa",
+        "consonants": "האלהים"
+      },
+      {
+        "n": 5,
+        "id": "01v4c",
+        "surface": "וַתִּמָּלֵ֥א",
+        "trailer": " ",
+        "lemma": "c/4390",
+        "morph": "HC/VNw3fs",
+        "consonants": "ותמלא"
+      },
+      {
+        "n": 6,
+        "id": "01SkK",
+        "surface": "הָאָ֖רֶץ",
+        "trailer": " ",
+        "lemma": "d/776",
+        "morph": "HTd/Ncbsa",
+        "consonants": "הארץ"
+      },
+      {
+        "n": 7,
+        "id": "015xn",
+        "surface": "חָמָֽס",
+        "trailer": "׃",
+        "lemma": "2555",
+        "morph": "HNcmsa",
+        "consonants": "חמס"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and was corrupt",
+        "also": [
+          "and was corrupted",
+          "and became corrupt"
+        ],
+        "smooth": "was corrupt",
+        "wrong": [
+          "and destroyed",
+          "and you were corrupt"
+        ],
+        "wrongSource": [
+          "misparse: HC/VNw3fs read as HC/Vhw3fs",
+          "misparse: HC/VNw3fs read as HC/VNw2ms"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "the earth",
+        "also": [],
+        "smooth": "the earth",
+        "wrong": [
+          "the field",
+          "an earth"
+        ],
+        "wrongSource": [
+          "Strong's H776 sense: field",
+          "misparse: HTd/Ncbsa read as HNcbsa"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3,
+          4
+        ],
+        "roles": [
+          "other",
+          "other"
+        ],
+        "particles": [
+          "לְ",
+          "הַ"
+        ],
+        "literal": "before the God",
+        "also": [
+          "in the presence of the God",
+          "before God"
+        ],
+        "smooth": "before God",
+        "wrong": [
+          "from before the God",
+          "before the gods"
+        ],
+        "wrongSource": [
+          "misparse: HR/Ncbpc read as HR/R/Ncbpc",
+          "Strong's H430 sense: gods"
+        ],
+        "smoothAlso": [
+          "in the presence of God"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          5
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and was filled",
+        "also": [
+          "and was full"
+        ],
+        "smooth": "and was filled",
+        "wrong": [
+          "and filled",
+          "and was fenced"
+        ],
+        "wrongSource": [
+          "misparse: HC/VNw3fs read as HC/Vpw3fs",
+          "Strong's H4390 sense: be fenced"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          6
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [
+          "הַ"
+        ],
+        "literal": "the earth",
+        "also": [],
+        "smooth": "the earth",
+        "wrong": [
+          "the field",
+          "an earth"
+        ],
+        "wrongSource": [
+          "Strong's H776 sense: field",
+          "misparse: HTd/Ncbsa read as HNcbsa"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          7
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [],
+        "literal": "[with] violence",
+        "also": [
+          "with violence",
+          "violence"
+        ],
+        "smooth": "with violence",
+        "wrong": [
+          "unjust gain",
+          "false"
+        ],
+        "wrongSource": [
+          "Strong's H2555 sense: unjust gain",
+          "Strong's H2555 sense: false"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And the earth is corrupt before God, and the earth is filled [with] violence.",
+      "web": "The earth was corrupt before God, and the earth was filled with violence.",
+      "jps": "And the earth was corrupt before God, and the earth was filled with violence."
+    },
+    "sentenceLiteral": "And the earth was corrupt before the God, and the earth was filled [with] violence.",
+    "sentenceSmooth": "The earth was corrupt before God, and the earth was filled with violence."
+  },
+  {
+    "ref": "Gen.6.22",
+    "book": "Gen",
+    "chapter": 6,
+    "verse": 22,
+    "oshb": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "dataset": "1.2.0",
+    "text": "וַיַּ֖עַשׂ נֹ֑חַ כְּ֠כֹל אֲשֶׁ֨ר צִוָּ֥ה אֹת֛וֹ אֱלֹהִ֖ים כֵּ֥ן עָשָֽׂה׃",
+    "words": [
+      {
+        "n": 1,
+        "id": "01syM",
+        "surface": "וַיַּ֖עַשׂ",
+        "trailer": " ",
+        "lemma": "c/6213 a",
+        "morph": "HC/Vqw3ms",
+        "consonants": "ויעש"
+      },
+      {
+        "n": 2,
+        "id": "01ayp",
+        "surface": "נֹ֑חַ",
+        "trailer": " ",
+        "lemma": "5146",
+        "morph": "HNp",
+        "consonants": "נח"
+      },
+      {
+        "n": 3,
+        "id": "01zG9",
+        "surface": "כְּ֠כֹל",
+        "trailer": " ",
+        "lemma": "k/3605",
+        "morph": "HR/Ncmsa",
+        "consonants": "ככל"
+      },
+      {
+        "n": 4,
+        "id": "01DUx",
+        "surface": "אֲשֶׁ֨ר",
+        "trailer": " ",
+        "lemma": "834 a",
+        "morph": "HTr",
+        "consonants": "אשר"
+      },
+      {
+        "n": 5,
+        "id": "01G26",
+        "surface": "צִוָּ֥ה",
+        "trailer": " ",
+        "lemma": "6680",
+        "morph": "HVpp3ms",
+        "consonants": "צוה"
+      },
+      {
+        "n": 6,
+        "id": "01r7o",
+        "surface": "אֹת֛וֹ",
+        "trailer": " ",
+        "lemma": "853",
+        "morph": "HTo/Sp3ms",
+        "consonants": "אתו"
+      },
+      {
+        "n": 7,
+        "id": "01kDi",
+        "surface": "אֱלֹהִ֖ים",
+        "trailer": " ",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "consonants": "אלהים"
+      },
+      {
+        "n": 8,
+        "id": "01VnV",
+        "surface": "כֵּ֥ן",
+        "trailer": " ",
+        "lemma": "3651 c",
+        "morph": "HTm",
+        "consonants": "כן"
+      },
+      {
+        "n": 9,
+        "id": "01J24",
+        "surface": "עָשָֽׂה",
+        "trailer": "׃",
+        "lemma": "6213 a",
+        "morph": "HVqp3ms",
+        "consonants": "עשה"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "words": [
+          1
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [
+          "ו"
+        ],
+        "literal": "and did",
+        "also": [
+          "and he did"
+        ],
+        "smooth": "did",
+        "wrong": [
+          "and appointed",
+          "and I did"
+        ],
+        "wrongSource": [
+          "Strong's H6213 sense: appoint",
+          "misparse: HC/Vqw3ms read as HC/Vqw1cs"
+        ]
+      },
+      {
+        "id": "c2",
+        "words": [
+          2
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "Noah",
+        "also": [],
+        "smooth": "Noah",
+        "wrong": [
+          "Enoch",
+          "Enosh"
+        ],
+        "wrongSource": [
+          "Strong's H2585 sense: Enoch",
+          "Strong's H583 sense: Enosh"
+        ]
+      },
+      {
+        "id": "c3",
+        "words": [
+          3
+        ],
+        "roles": [
+          "other"
+        ],
+        "particles": [
+          "כְּ"
+        ],
+        "literal": "according to all",
+        "also": [
+          "like all"
+        ],
+        "smooth": "according to all",
+        "wrong": [
+          "according to any",
+          "altogether"
+        ],
+        "wrongSource": [
+          "Strong's H3605 sense: any",
+          "Strong's H3605 sense: altogether"
+        ]
+      },
+      {
+        "id": "c4",
+        "words": [
+          4
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [
+          "אֲשֶׁר"
+        ],
+        "literal": "that",
+        "also": [
+          "which"
+        ],
+        "smooth": "that",
+        "wrong": [
+          "because",
+          "when"
+        ],
+        "wrongSource": [
+          "Strong's H834 sense: because",
+          "Strong's H834 sense: when"
+        ]
+      },
+      {
+        "id": "c5",
+        "words": [
+          5
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "commanded",
+        "also": [
+          "had commanded"
+        ],
+        "smooth": "commanded",
+        "wrong": [
+          "was commanded",
+          "sent a messenger"
+        ],
+        "wrongSource": [
+          "misparse: HVpp3ms read as HVPp3ms",
+          "Strong's H6680 sense: send a messenger"
+        ]
+      },
+      {
+        "id": "c6",
+        "words": [
+          6
+        ],
+        "roles": [
+          "object"
+        ],
+        "particles": [
+          "אֵת"
+        ],
+        "literal": "him",
+        "also": [],
+        "smooth": "him",
+        "wrong": [
+          "them",
+          "with him"
+        ],
+        "wrongSource": [
+          "misparse: HTo/Sp3ms read as HTo/Sp3mp",
+          "Strong's H854 sense: with"
+        ]
+      },
+      {
+        "id": "c7",
+        "words": [
+          7
+        ],
+        "roles": [
+          "subject"
+        ],
+        "particles": [],
+        "literal": "God",
+        "also": [],
+        "smooth": "God",
+        "wrong": [
+          "Adonai",
+          "gods"
+        ],
+        "wrongSource": [
+          "Strong's H3068 sense: the Lord",
+          "Strong's H430 sense: gods"
+        ]
+      },
+      {
+        "id": "c8",
+        "words": [
+          8
+        ],
+        "roles": [
+          "particle"
+        ],
+        "particles": [],
+        "literal": "so",
+        "also": [
+          "thus"
+        ],
+        "smooth": "so",
+        "wrong": [
+          "just",
+          "upright"
+        ],
+        "wrongSource": [
+          "Strong's H3651 sense: just",
+          "Strong's H3651 sense: set upright"
+        ]
+      },
+      {
+        "id": "c9",
+        "words": [
+          9
+        ],
+        "roles": [
+          "verb"
+        ],
+        "particles": [],
+        "literal": "he did",
+        "also": [
+          "did"
+        ],
+        "smooth": "he did",
+        "wrong": [
+          "I did",
+          "he appointed"
+        ],
+        "wrongSource": [
+          "misparse: HVqp3ms read as HVqp1cs",
+          "Strong's H6213 sense: appoint"
+        ]
+      }
+    ],
+    "readings": {
+      "ylt": "And Noah doth according to all that God hath commanded him; so hath he done.",
+      "web": "Thus Noah did. He did all that God commanded him.",
+      "jps": "Thus did Noah; according to all that God commanded him, so did he."
+    },
+    "sentenceLiteral": "And Noah did according to all that God commanded him; so he did.",
+    "sentenceSmooth": "Noah did just as God commanded him; so he did."
+  }
+]
