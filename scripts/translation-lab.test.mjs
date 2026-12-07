@@ -102,6 +102,7 @@ test("the lab pins its snapshot and does not call Sefaria", () => {
     "gen-14-17.json",
     "gen-18-21.json",
     "gen-22-25.json",
+    "gen-26-29.json",
     ...LAB_VERSES.map((verse) => `jps1917/GEN.${verse.chapter}.${verse.verse}.txt`),
   ];
   assert.deepEqual(names, pins);
@@ -296,7 +297,7 @@ const ACCEPT_BOTH = [
   ["Gen.3.19", "c2", "your face"],
 ];
 
-test("the one hundred fifty-five Genesis 1–25 items match OSHB and grade under the lab rules", () => {
+test("the one hundred ninety-four Genesis 1–29 items match OSHB and grade under the lab rules", () => {
   const gen13 = ["1:1", "1:3", "1:4", "1:5", "1:8", "1:10", "1:27", "1:31", "2:7", "2:15", "2:17", "2:18", "2:25", "3:1", "3:9", "3:10", "3:13", "3:19", "3:20", "3:23"];
   const gen46 = ["4:1", "4:2", "4:6", "4:8", "4:9", "4:10", "4:16", "5:1", "5:2", "5:5", "5:24", "5:29", "6:5", "6:6", "6:8", "6:9", "6:11", "6:22"];
   const gen79 = ["7:1", "7:4", "7:11", "7:16", "7:21", "7:24", "8:1", "8:4", "8:7", "8:11", "8:20", "8:22", "9:1", "9:6", "9:9", "9:11", "9:13", "9:20", "9:26"];
@@ -304,7 +305,8 @@ test("the one hundred fifty-five Genesis 1–25 items match OSHB and grade under
   const gen1417 = ["14:12", "14:13", "14:18", "14:19", "14:20", "15:1", "15:5", "15:6", "15:7", "15:13", "15:18", "16:1", "16:2", "16:4", "16:7", "16:11", "17:1", "17:3", "17:5", "17:10", "17:15", "17:19", "17:22"];
   const gen1821 = ["18:1", "18:2", "18:6", "18:17", "18:18", "18:20", "18:23", "18:33", "19:1", "19:7", "19:13", "19:16", "19:24", "19:26", "19:27", "19:29", "20:2", "20:3", "20:11", "20:17", "20:18", "21:1", "21:2", "21:5", "21:6", "21:8", "21:10", "21:19", "21:33"];
   const gen2225 = ["22:1", "22:6", "22:8", "22:11", "22:14", "22:18", "23:1", "23:2", "23:4", "23:16", "23:20", "24:1", "24:12", "24:16", "24:19", "24:27", "24:58", "24:63", "24:67", "25:8", "25:11", "25:21", "25:27", "25:28", "25:30", "25:34"];
-  assert.equal(LAB_VERSES.length, 155);
+  const gen2629 = ["26:2", "26:4", "26:5", "26:8", "26:10", "26:12", "26:19", "26:22", "26:25", "26:31", "27:1", "27:11", "27:22", "27:28", "27:34", "27:36", "27:41", "27:43", "28:3", "28:10", "28:12", "28:16", "28:17", "28:22", "29:1", "29:4", "29:14", "29:17", "29:20", "29:23", "29:24", "29:25", "29:26", "29:27", "29:28", "29:29", "29:30", "29:31", "29:32"];
+  assert.equal(LAB_VERSES.length, 194);
   assert.equal(gen1417.includes("14:22"), false);
   assert.equal(gen1821.includes("18:25"), false);
   assert.equal(gen1821.includes("21:4"), false);
@@ -314,11 +316,16 @@ test("the one hundred fifty-five Genesis 1–25 items match OSHB and grade under
   assert.equal(gen2225.includes("25:23"), false);
   assert.equal(gen2225.includes("25:31"), false);
   assert.equal(gen2225.includes("25:33"), false);
+  assert.equal(gen2629.includes("26:18"), false);
+  assert.equal(gen2629.includes("28:6"), false);
+  assert.equal(gen2629.includes("29:10"), false);
+  assert.equal(gen2629.includes("29:13"), false);
+  assert.equal(gen2629.includes("29:21"), false);
   assert.deepEqual(
     LAB_VERSES.map((verse) => `${verse.chapter}:${verse.verse}`),
-    [...gen13, ...gen46, ...gen79, ...gen1013, ...gen1417, ...gen1821, ...gen2225],
+    [...gen13, ...gen46, ...gen79, ...gen1013, ...gen1417, ...gen1821, ...gen2225, ...gen2629],
   );
-  for (const name of ["gen-1-3.json", "gen-4-6.json", "gen-7-9.json", "gen-10-13.json", "gen-14-17.json", "gen-18-21.json", "gen-22-25.json"]) {
+  for (const name of ["gen-1-3.json", "gen-4-6.json", "gen-7-9.json", "gen-10-13.json", "gen-14-17.json", "gen-18-21.json", "gen-22-25.json", "gen-26-29.json"]) {
     const catalog = readFileSync(join(root, "data/translation-lab", name), "utf8");
     assert.equal(catalog.includes('"draft"'), false, name);
     assert.equal(catalog.includes("tutorVerdict"), false, name);
@@ -699,4 +706,27 @@ test("a sample of Genesis 22–25 Hebrew bytes matches the Tutor-approved input"
   }
   assert.equal(nonNfc >= 4, true);
   assert.ok(files.has("gen-22-25.json"));
+});
+
+test("a sample of Genesis 26–29 Hebrew bytes matches the Tutor-approved input", () => {
+  const { samples } = JSON.parse(readFileSync(join(root, "scripts/translation-lab-gen-26-29-hebrew-bytes.json"), "utf8"));
+  assert.equal(samples.length >= 8, true);
+  const files = new Map();
+  let nonNfc = 0;
+  for (const sample of samples) {
+    if (!files.has(sample.file)) files.set(sample.file, readFileSync(join(root, "data/translation-lab", sample.file)));
+    const file = files.get(sample.file);
+    const catalog = JSON.parse(file.toString("utf8"));
+    const verse = catalog.find((item) => item.ref === sample.ref);
+    const value = hebrewAt(verse, sample.path);
+    const expected = Buffer.from(sample.utf8);
+    assert.ok(Buffer.from(value, "utf8").equals(expected), `${sample.ref} ${sample.path}`);
+    assert.ok(file.includes(expected), `${sample.file} ${sample.ref} ${sample.path}`);
+    if (sample.notNfc) {
+      nonNfc += 1;
+      assert.notEqual(value, value.normalize("NFC"), `${sample.ref} ${sample.path}`);
+    }
+  }
+  assert.equal(nonNfc >= 4, true);
+  assert.ok(files.has("gen-26-29.json"));
 });
