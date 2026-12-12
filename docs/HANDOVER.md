@@ -183,3 +183,30 @@ Open http://localhost:8080/listen/lab and choose the Grammar path and Semester 1
 ## Next step
 
 Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
+
+## Step 2d
+
+Branch: `cursor/step2d-genesis-labels-ec36`
+
+Code commit: `0ce013c` (`0ce013ce31a769c0e17394f50c12cf6a211e5d3d`).
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a, 2b, or 2c. Merge those first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when an entry is missing and when the load fails.
+
+### What this branch does
+
+- The lexicon card shows a small spinner with the screen-reader text "Opening the lexicon". After about 4 seconds it adds "Still looking…". After about 10 seconds, or when the load fails, it shows Try again. Try again clears the cached failed chunk and fetches again. A word with no entry still says "No lexicon entry for …".
+- The failed load is its own result, separate from a missing entry.
+- A previous arrow at the first verse or first chapter is an outline with an ink glyph, `aria-disabled`, and stays focusable. The tip "This is the first verse" or "This is the first chapter" opens on hover and on keyboard focus. The next arrow uses the same treatment at the end of the range. The word-card drill links are unchanged.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 814 tests, 809 pass, 0 fail, 5 skipped
+
+That is 3 tests above the 811 at `1081538` (806 pass, 5 skipped). The new checks are in `scripts/step2d-genesis.test.mjs`.
+
+Do not merge. The Chairman approves the merge.

@@ -21,10 +21,13 @@ test("the Reading Lab lexicon sits under the existing word card rows", () => {
   assert.match(card, /morph=\{word\.morph\}/);
 
   const lexicon = readFileSync(new URL("../src/components/wlc-lexicon.tsx", import.meta.url), "utf8");
+  const status = readFileSync(new URL("../src/components/lexicon-status.tsx", import.meta.url), "utf8");
   assert.match(lexicon, /aria-label="Lexicon"/);
   assert.match(lexicon, /Strong's \(1894\)/);
-  assert.match(lexicon, /Opening the lexicon…/);
-  assert.match(lexicon, /No lexicon entry for/);
+  assert.match(lexicon, /LexiconStatus/);
+  assert.match(status, /sr-only">Opening the lexicon</);
+  assert.doesNotMatch(status, /Opening the lexicon…/);
+  assert.match(status, /No lexicon entry for/);
   assert.match(lexicon, /No Strong's number on this word/);
   assert.match(lexicon, /data-bdb-slot/);
   assert.match(lexicon, /explainMorph/);
