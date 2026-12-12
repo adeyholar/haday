@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { EdgeStepButton } from "@/components/edge-step-button";
 import { WlcReading, type SheetSize, type SheetTone } from "@/components/wlc-desk";
 import { WlcPlayer } from "@/components/wlc-player";
 import { Panel } from "@/components/panel";
@@ -315,24 +316,22 @@ function WlcChapterPage() {
                 </option>
               ))}
             </select>
-            <button
-              type="button"
-              aria-label="Previous chapter"
-              disabled={!prev}
-              onClick={() => prev && go(prev)}
-              className="inline-flex size-11 shrink-0 items-center justify-center font-semibold text-ink disabled:text-muted"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              aria-label="Next chapter"
-              disabled={!next}
-              onClick={() => next && go(next)}
-              className="inline-flex size-11 shrink-0 items-center justify-center font-semibold text-ink disabled:text-muted"
-            >
-              ›
-            </button>
+            <EdgeStepButton
+              label="Previous chapter"
+              glyph="‹"
+              blocked={!prev}
+              blockedTip="This is the first chapter"
+              onStep={() => prev && go(prev)}
+              className="shrink-0"
+            />
+            <EdgeStepButton
+              label="Next chapter"
+              glyph="›"
+              blocked={!next}
+              blockedTip="This is the last chapter"
+              onStep={() => next && go(next)}
+              className="shrink-0"
+            />
           </div>
         </div>
         <div className="flex shrink-0 items-center">

@@ -60,8 +60,8 @@ test("the dock steps verses, not chapters, and the bars use variables", () => {
   const page = readFileSync(new URL("../src/routes/iibs/wlc/$book/$ch.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
   const prefsSrc = readFileSync(new URL("../src/lib/wlc-prefs.ts", import.meta.url), "utf8");
-  assert.match(player, /aria-label="Previous verse"/);
-  assert.match(player, /aria-label="Next verse"/);
+  assert.match(player, /label="Previous verse"/);
+  assert.match(player, /label="Next verse"/);
   assert.doesNotMatch(player, /Previous chapter|Next chapter/);
   assert.match(player, /rounded-full/);
   assert.match(player, /Reading speed,/);
@@ -75,8 +75,8 @@ test("the dock steps verses, not chapters, and the bars use variables", () => {
   assert.match(player, /if \(!starts\.length\) return/);
   assert.match(player, /onEngageRef\.current\?\.\(\)/);
   assert.doesNotMatch(player, /starts\[next\] \?\? 0|verses\[next\] \?\? 0/);
-  assert.match(page, /aria-label="Previous chapter"/);
-  assert.match(page, /aria-label="Next chapter"/);
+  assert.match(page, /label="Previous chapter"/);
+  assert.match(page, /label="Next chapter"/);
   assert.match(page, /Next chapter ›/);
   assert.doesNotMatch(prefsSrc, /window|localStorage/);
   const pageHead = page.slice(0, page.indexOf("function readSheet"));

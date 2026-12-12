@@ -44,25 +44,51 @@ function loadFile(kind: "hebrew" | "greek", id: string): Promise<Record<string, 
   return loadJson(name, `/lexicon/strongs-hebrew/${name}.json`);
 }
 
-export async function lookupStrong(id: string): Promise<StrongEntry | null> {
+export type StrongLookup =
+  | { status: "found"; entry: StrongEntry }
+  | { status: "missing" }
+  | { status: "failed" };
+
+function entryFrom(key: string, row: Raw): StrongEntry {
+  return {
+    id: key,
+    word: row.w ?? "",
+    translit: row.x ?? "",
+    pron: row.p ?? "",
+    def: row.d ?? "",
+    kjv: row.k ?? "",
+    derivation: row.r ?? "",
+  };
+}
+
+/** Drop a failed chunk so the next lookup fetches it again. */
+export function clearStrongLoad(id: string): void {
   const key = id.trim().toUpperCase();
-  if (!/^[HG]\d+$/.test(key)) return null;
+  if (key.startsWith("G")) {
+    files.delete("greek");
+    return;
+  }
+  const name = strongHebrewChunk(key);
+  if (name) files.delete(name);
+}
+
+/** Found, missing, and failed stay distinct. `lookupStrong` still returns null for the last two. */
+export async function lookupStrongResult(id: string): Promise<StrongLookup> {
+  const key = id.trim().toUpperCase();
+  if (!/^[HG]\d+$/.test(key)) return { status: "missing" };
   try {
     const book = await loadFile(key.startsWith("G") ? "greek" : "hebrew", key);
     const row = book[key];
-    if (!row) return null;
-    return {
-      id: key,
-      word: row.w ?? "",
-      translit: row.x ?? "",
-      pron: row.p ?? "",
-      def: row.d ?? "",
-      kjv: row.k ?? "",
-      derivation: row.r ?? "",
-    };
+    if (!row) return { status: "missing" };
+    return { status: "found", entry: entryFrom(key, row) };
   } catch {
-    return null;
+    return { status: "failed" };
   }
+}
+
+export async function lookupStrong(id: string): Promise<StrongEntry | null> {
+  const result = await lookupStrongResult(id);
+  return result.status === "found" ? result.entry : null;
 }
 
 export type StrongBook = Record<string, Record<string, string[]>>;
