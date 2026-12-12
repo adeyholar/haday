@@ -12,7 +12,7 @@ const { signupBlockedMissingTurnstile, SIGNUP_UNAVAILABLE_MESSAGE } = await jiti
 );
 
 function read(rel) {
-  return readFileSync(new URL(rel, root), "utf8");
+  return readFileSync(new URL(rel, root), "utf8").replace(/\r\n/g, "\n");
 }
 
 test("the Azure image build passes the public Turnstile site key", () => {
@@ -23,7 +23,9 @@ test("the Azure image build passes the public Turnstile site key", () => {
   assert.ok(guardAt > 0 && guardAt < buildAt, "an empty site key must fail the job before the image is built");
   const buildArgsAt = workflow.indexOf("build-args:", buildAt);
   assert.ok(buildArgsAt > buildAt);
-  const buildArgs = workflow.slice(buildArgsAt, workflow.indexOf("\n\n", buildArgsAt));
+  const argsEnd = workflow.indexOf("\n\n", buildArgsAt);
+  assert.ok(argsEnd > buildArgsAt, "end of build-args block not found");
+  const buildArgs = workflow.slice(buildArgsAt, argsEnd);
   assert.match(buildArgs, /^[ \t]*VITE_TURNSTILE_SITE_KEY=\$\{\{\s*vars\.VITE_TURNSTILE_SITE_KEY\s*\}\}\s*$/m);
   assert.match(buildArgs, /VITE_TRANSLATION_LAB=true/);
   assert.doesNotMatch(buildArgs, /secrets\.VITE_TURNSTILE_SITE_KEY/);
@@ -61,4 +63,21 @@ test("sign-up stays closed when auth is on, Turnstile is required, and the site 
   const status = read("src/lib/auth/google-status.ts");
   assert.match(status, /turnstileRequired:\s*turnstileSecret\(\)\s*!==\s*""/);
   assert.doesNotMatch(status, /TURNSTILE_SECRET_KEY/);
+});
+
+test("the Azure image build passes every ARG the Dockerfile declares", () => {
+  const dockerfile = read("Dockerfile");
+  const workflow = read(".github/workflows/main_haday.yml");
+  const buildAt = workflow.indexOf("docker/build-push-action");
+  const argsAt = workflow.indexOf("build-args:", buildAt);
+  assert.ok(argsAt > buildAt, "build-args not found after docker/build-push-action");
+  const argsEnd = workflow.indexOf("\n\n", argsAt);
+  assert.ok(argsEnd > argsAt, "end of build-args block not found");
+  const block = workflow.slice(argsAt, argsEnd);
+  const passed = new Set([...block.matchAll(/^\s*([A-Za-z0-9_]+)=/gm)].map((m) => m[1]));
+  const declared = [...dockerfile.matchAll(/^\s*ARG\s+([A-Za-z0-9_]+)/gm)].map((m) => m[1]);
+  assert.ok(declared.length > 0, "no ARG found in the Dockerfile");
+  for (const name of declared) {
+    assert.ok(passed.has(name), `${name} is declared in the Dockerfile but main_haday.yml does not pass it`);
+  }
 });
