@@ -274,6 +274,6 @@ Screenshots are from a local production build with auth disabled. No account was
 - Quiz and Drill are buttons that only choose the mode. Start quiz or Start drill is the link that leaves the page.
 - The Special sets heading is small caps, left aligned, and sits on a card band in Dark mode.
 - The Play hub's "How this room works" link has a chevron.
-- Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`.
+- Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`. The framed-text check now expects that class on the guide panel.
 
 Do not merge. The Chairman approves the merge.
