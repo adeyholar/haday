@@ -188,6 +188,8 @@ Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
 
 Branch: `cursor/step2c-drill-translation-lab-ec36`
 
+Code commit: `4ae7be5` (`4ae7be5b6193b3fc4fe8ce64dfc8b0cf627ea637`).
+
 Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a or 2b. Merge those first, then rebase this branch.
 
 Nothing was merged. Nothing was deployed. No verse text, gloss, or grading was changed.
