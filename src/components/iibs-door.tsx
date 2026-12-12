@@ -7,8 +7,6 @@ import { vocabLessons, type IibsVocabLevel } from "@/lib/iibs-vocab";
 import { IIBS_LEVELS } from "@/lib/path";
 import { LEVEL_LEAVE, LEVEL_WHICH, LEVEL_WHICH_LINE } from "@/lib/path-names";
 import { isIibsWeekLevel } from "@/lib/iibs-weeks";
-import { IndependentPronounLinks } from "@/components/independent-pronouns";
-import { VerbLabCard } from "@/components/verb-lab/verb-lab-card";
 import type { IibsGameProgress } from "@/lib/iibs-game";
 
 export function useIibsRoom() {
@@ -96,10 +94,6 @@ export function LevelHall({
           );
         })}
       </div>
-      <div className="mt-3">
-        <VerbLabCard from="learn" path="scripture" />
-      </div>
-      <IndependentPronounLinks />
     </>
   );
 }
@@ -174,9 +168,6 @@ export function LevelRoom({
             <span className="mt-2 font-display text-xl font-bold">Listen</span>
             <span className="text-sm text-muted">This level, on the road</span>
           </Link>
-          <div className="sm:col-span-2">
-            <VerbLabCard from="learn" path="scripture" />
-          </div>
           <Link
             to="/iibs/wlc"
             className="flex min-h-24 flex-col justify-center rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
@@ -195,8 +186,6 @@ export function LevelRoom({
           </Link>
         </div>
       ) : null}
-      {lesson === null ? <IndependentPronounLinks /> : null}
-
       {lists && lesson === null ? (
         <ol className="mt-4 grid gap-2">
           {lists.map((row, index) => {

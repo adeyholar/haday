@@ -15,13 +15,14 @@ const redirects = await jiti.import(new URL("../src/lib/verb-lab/redirects.ts", 
 const game = await jiti.import(new URL("../src/lib/game.ts", import.meta.url).pathname);
 const data = await jiti.import(new URL("../src/lib/verb-lab/data.ts", import.meta.url).pathname);
 
-const HUBS = [
-  "src/components/path-hub.tsx",
+const LEARN_HUBS = ["src/components/path-hub.tsx", "src/routes/iibs/learn.tsx"];
+const CARD_GONE = [
   "src/components/term-door.tsx",
   "src/components/iibs-door.tsx",
-  "src/components/nav-menu.tsx",
-  "src/routes/iibs/learn.tsx",
+  "src/routes/iibs/study/$level.tsx",
+  "src/routes/iibs/vocab/$level.tsx",
 ];
+const HUBS = [...LEARN_HUBS, ...CARD_GONE, "src/components/nav-menu.tsx"];
 
 test("every open square has a chart", () => {
   assert.deepEqual(registry.auditOpenSquares(), []);
@@ -106,7 +107,10 @@ test("old verb urls redirect, and the hubs register one Verb Lab card", () => {
   ];
   for (const file of HUBS) {
     const text = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-    if (file !== "src/components/nav-menu.tsx") assert.match(text, /VerbLabCard/);
+    if (LEARN_HUBS.includes(file)) assert.match(text, /VerbLabCard/, file);
+    if (CARD_GONE.includes(file) || file === "src/components/nav-menu.tsx") {
+      assert.equal(text.includes("VerbLabCard"), false, file);
+    }
     for (const link of oldLinks) {
       const linked = text.includes(`to="${link}"`) || text.includes(`to: "${link}"`);
       assert.equal(linked, false, `${file} still links ${link}`);
@@ -373,7 +377,7 @@ test("the Semester 2 home card returns home, and the quiz waits for an answer", 
   assert.deepEqual(redirects.hubBackTarget("grammar", "play"), { to: "/hub/play", label: "Play" });
   assert.deepEqual(redirects.hubBackTarget("grammar", "learn"), { to: "/hub/learn", label: "Learn" });
   const home = readFileSync(new URL("../src/components/term-door.tsx", import.meta.url), "utf8");
-  assert.match(home, /VerbLabCard from="home"/);
+  assert.equal(home.includes("VerbLabCard"), false);
   assert.equal(home.includes('from="play"'), false);
   const quiz = readFileSync(new URL("../src/components/verb-lab/verb-lab-practice.tsx", import.meta.url), "utf8");
   assert.match(quiz, /disabled=\{picked == null\}/);

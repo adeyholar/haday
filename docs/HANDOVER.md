@@ -183,3 +183,31 @@ Open http://localhost:8080/listen/lab and choose the Grammar path and Semester 1
 ## Next step
 
 Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
+
+## Step 2b
+
+Branch: `cursor/step2b-repeated-cards-ec36`
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include step 2a. Merge 2a first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed.
+
+### What this branch does
+
+Repeated cards come off the hubs.
+
+- The Verb Lab card stays on Grammar Learn and on Scripture Learn (`/iibs/learn`). It is gone from Grammar Practice and Play, the Semester 1 home, both Scripture level screens, Scripture Practice, and Scripture Play.
+- Six quiz and drill cards become three cards under "Special sets": Independent pronouns, Pronominal suffixes, and Qal imperfect suffixes. Each card has a Quiz link and a Drill link with the same `set` value as before. The selected segment is deep green with a check and `aria-pressed`.
+- Those three cards stay on Semester 1 Practice, Semester 2 Practice, and Scripture Practice (`/iibs/study/$level`). They are removed from the other lesson, study, game, and level pages, including `/iibs` and the Scripture week page.
+- No second "Drill unknowns" control was on the word card. The word card still says "Drill this lemma" or "Drill the lemmas this passage needs". The reading bar still says "Drill unknowns" once per path. Those were left as they are.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 812 tests, 807 pass, 0 fail, 5 skipped
+
+That is 1 test above the 811 at `1081538` (806 pass, 5 skipped). The new check is in `scripts/independent-pronouns.test.mjs`. Older hub assertions in the verb-lab, paradigm, term2-room, pronominal-suffix, and imperfect-suffix scripts were updated because they locked the removed cards.
+
+Do not merge. The Chairman approves the merge.

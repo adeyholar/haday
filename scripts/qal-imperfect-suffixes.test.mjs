@@ -98,12 +98,16 @@ test("the imperfect suffix drill keeps its own place, and either door may open i
   assert.equal(pronounSittingPath("/quiz", { set: "yiqtol" }), false);
 });
 
-test("imperfect suffix quiz and drill sit on every module", () => {
+test("imperfect suffix quiz and drill share the special-set card", () => {
   const links = readFileSync(new URL("src/components/independent-pronouns.tsx", root), "utf8");
-  assert.equal(links.match(/set: "yiqtol"/g).length, 2);
+  assert.match(links, /set: "yiqtol"/);
+  assert.match(links, /Qal imperfect suffixes/);
+  assert.match(links, /to="\/quiz"/);
+  assert.match(links, /to="\/drill"/);
   const hub = readFileSync(new URL("src/components/path-hub.tsx", root), "utf8");
-  assert.equal(hub.match(/yiqtol: "quiz"/g).length, 2);
-  assert.equal(hub.match(/yiqtol: "drill"/g).length, 2);
+  assert.match(hub, /IndependentPronounLinks/);
+  assert.equal(hub.includes('yiqtol: "quiz"'), false);
+  assert.equal(hub.includes('yiqtol: "drill"'), false);
   const quiz = readFileSync(new URL("src/routes/quiz.tsx", root), "utf8");
   const drill = readFileSync(new URL("src/routes/drill.tsx", root), "utf8");
   assert.match(quiz, /set === "yiqtol"/);

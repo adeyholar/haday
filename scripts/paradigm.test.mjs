@@ -491,7 +491,8 @@ test("practice lives in study and the test stays graded", () => {
   assert.match(gameFn, /with the accent and the meteg/);
   assert.match(gameFn, /Meteg is ignored/);
   const door = readFileSync(new URL("../src/components/term-door.tsx", import.meta.url), "utf8");
-  assert.match(door, /VerbLabCard/);
+  assert.equal(door.includes("VerbLabCard"), false);
+  assert.match(hub, /kind === "learn"/);
   assert.match(hub, /VerbLabCard/);
   assert.equal(hub.includes("Qal perfect practice"), false);
   assert.equal(hub.includes("Qal perfect test"), false);
