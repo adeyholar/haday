@@ -357,7 +357,7 @@ Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when
 - The outline box is gone. A blocked arrow is `text-ink/40` on the ink glyph, which follows each lamp. This reverses the earlier "no reduced opacity" note, by the Curator's decision. A working arrow stays full ink.
 - A failed lexicon load says "The lexicon didn't load." with a deep-green Try again button. The BDB header is inside the ready branch, so it stays hidden while the load has failed. A missing entry still says "No lexicon entry for …".
 - On a phone-width screen the word card starts below the toolbar (`top: 7.25rem`) and ends above the dock, so its top is not clipped.
-- Dark mode only: `html[data-lamp="dark"] .manuscript-light` uses aged vellum `#e8d7b8` for the sheet, the radial highlight, and the inset ring. Hebrew, verse numbers, and unknown words keep their literal browns. Light and Dim sheets are unchanged. Measured contrast is recorded on the pull request.
+- Dark mode only: `html[data-lamp="dark"] .manuscript-light` uses aged vellum `#e8d7b8` for the sheet, the radial highlight, and the inset ring. Hebrew stays `#2a2118` and verse numbers stay `#6d5644`. Unknown words are forced back to `#705848`, because the dark lamp otherwise paints them `#b5a48c`, which is 1.72:1 on this tan. Light and Dim sheets are unchanged. Measured contrast is recorded on the pull request.
 
 After these fixes, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 815 tests, 810 pass, 0 fail, 5 skipped. That is 3 above the 812 baseline on main `2082e72`.
 

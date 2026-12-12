@@ -81,5 +81,8 @@ test("blocked reading arrows are a faded ink glyph, and the tip sits outside the
   assert.match(page, /label="Previous chapter"/);
   assert.match(page, /This is the first chapter/);
   assert.match(page, /This is the last chapter/);
-  assert.match(read("src/styles.css"), /html\[data-lamp="dark"\] \.manuscript-light/);
+  const css = read("src/styles.css");
+  assert.match(css, /html\[data-lamp="dark"\] \.manuscript-light/);
+  assert.match(css, /html\[data-lamp="dark"\] \.manuscript-light \.ms-word\.ms-unknown/);
+  assert.match(css, /color: #705848/);
 });

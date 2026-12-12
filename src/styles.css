@@ -543,6 +543,11 @@ html[data-lamp="dark"] .manuscript-light {
     inset 0 0 0 7px rgba(92, 58, 24, 0.5),
     0 18px 36px -22px rgba(48, 32, 12, 0.55);
 }
+/* The dark lamp paints unknown words cream. On this tan sheet they stay the literal brown. */
+html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown,
+html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown .ms-word-face {
+  color: #705848;
+}
 .manuscript-dim {
   color: #f3e7d4;
   background-color: #1b1612;
