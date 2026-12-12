@@ -62,3 +62,17 @@ test("sign-up stays closed when auth is on, Turnstile is required, and the site 
   assert.match(status, /turnstileRequired:\s*turnstileSecret\(\)\s*!==\s*""/);
   assert.doesNotMatch(status, /TURNSTILE_SECRET_KEY/);
 });
+
+test("the Azure image build passes every ARG the Dockerfile declares", () => {
+  const dockerfile = read("Dockerfile");
+  const workflow = read(".github/workflows/main_haday.yml");
+  const buildAt = workflow.indexOf("docker/build-push-action");
+  const argsAt = workflow.indexOf("build-args:", buildAt);
+  const block = workflow.slice(argsAt, workflow.indexOf("\n\n", argsAt));
+  const passed = new Set([...block.matchAll(/^\s*([A-Z0-9_]+)=/gm)].map((m) => m[1]));
+  const declared = [...dockerfile.matchAll(/^ARG\s+([A-Z0-9_]+)/gm)].map((m) => m[1]);
+  assert.ok(declared.length > 0, "no ARG found in the Dockerfile");
+  for (const name of declared) {
+    assert.ok(passed.has(name), `${name} is declared in the Dockerfile but main_haday.yml does not pass it`);
+  }
+});
