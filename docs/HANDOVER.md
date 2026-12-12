@@ -188,6 +188,8 @@ Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
 
 Branch: `cursor/step2a-copy-batch-ec36`
 
+Code commit: `253ee4f` (`253ee4f82e15247061d0565f46c4a8b96e04ed87`).
+
 Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped).
 
 Nothing was merged. Nothing was deployed. No database, auth rule, or road-list data was changed.
