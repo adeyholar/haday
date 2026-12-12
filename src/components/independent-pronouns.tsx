@@ -24,8 +24,8 @@ const SETS: { set: SetId; title: string; line: string }[] = [
 
 function segmentClass(on: boolean): string {
   return on
-    ? "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
-    : "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink bg-parchment px-3 text-sm font-semibold text-ink";
+    ? "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-[#2f4a42] px-3 text-sm font-semibold text-[#f6f1e8]"
+    : "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-[#1c1814] bg-[#f6f1e8] px-3 text-sm font-semibold text-[#1c1814]";
 }
 
 function ModeSwitch({ set }: { set: SetId }) {
@@ -44,7 +44,7 @@ function ModeSwitch({ set }: { set: SetId }) {
         <Link
           to="/quiz"
           search={{ set }}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-primary text-sm font-semibold text-primary-foreground"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-[#2f4a42] text-sm font-semibold text-[#f6f1e8]"
         >
           Start quiz
         </Link>
@@ -52,7 +52,7 @@ function ModeSwitch({ set }: { set: SetId }) {
         <Link
           to="/drill"
           search={{ set }}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-primary text-sm font-semibold text-primary-foreground"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-[#2f4a42] text-sm font-semibold text-[#f6f1e8]"
         >
           Start drill
         </Link>

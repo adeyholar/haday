@@ -275,5 +275,6 @@ Screenshots are from a local production build with auth disabled. No account was
 - The Special sets heading is small caps, left aligned, and sits on a card band in Dark mode.
 - The Play hub's "How this room works" link has a chevron.
 - Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`. The framed-text check now expects that class on the guide panel.
+- The Quiz and Drill toggles, and the Start link, use the literal deep green `#2f4a42`, parchment `#f6f1e8`, and ink brown `#1c1814`. Dark mode's primary token is sage, so the tokens would have flipped the selected state.
 
 Do not merge. The Chairman approves the merge.
