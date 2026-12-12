@@ -9,7 +9,7 @@ import { loginVerificationNote, verificationSendResult } from "@/lib/auth/confir
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import { XSignInButton } from "@/components/x-sign-in-button";
 import { TurnstileWidget } from "@/components/turnstile-widget";
-import { turnstileSiteKey } from "@/lib/turnstile-site";
+import { SIGNUP_UNAVAILABLE_MESSAGE, signupBlockedMissingTurnstile, turnstileSiteKey } from "@/lib/turnstile-site";
 import { Button } from "@/components/ui/button";
 import { BrandLockup } from "@/components/brand-lockup";
 import { Panel } from "@/components/panel";
@@ -91,6 +91,7 @@ function Login() {
         : null;
   const [busy, setBusy] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileRequired, setTurnstileRequired] = useState(false);
   const [error, setError] = useState<string | null>(linkError ? verifyErrorMessage(linkError) : null);
   const [resetSent, setResetSent] = useState(false);
   const [awaitingVerify, setAwaitingVerify] = useState(false);
@@ -104,6 +105,7 @@ function Login() {
         if (cancel) return;
         setGoogleOffered(result.google === true);
         setXOffered(result.x === true);
+        setTurnstileRequired(result.turnstileRequired === true);
       })
       .catch(() => {
         if (!cancel) {
@@ -116,6 +118,11 @@ function Login() {
     };
   }, []);
   const offer = loginSocialOffer(googleOffered, xOffered);
+  const signupUnavailable = signupBlockedMissingTurnstile({
+    authEnabled,
+    turnstileRequired,
+    siteKey: turnstileSiteKey(),
+  });
 
   if (isPending) {
     return (
@@ -204,6 +211,9 @@ function Login() {
         }
         if (!placed) {
           throw new Error(heard === "other" ? PATH_CHOICE : HEARD_NEED);
+        }
+        if (signupUnavailable) {
+          throw new Error(SIGNUP_UNAVAILABLE_MESSAGE);
         }
         if (turnstileSiteKey() && !turnstileToken) {
           throw new Error("Complete the check, then create the account.");
@@ -570,9 +580,19 @@ function Login() {
                   </span>
                 </label>
               )}
-              {mode === "up" ? <TurnstileWidget onToken={setTurnstileToken} /> : null}
+              {mode === "up" && signupUnavailable ? (
+                <p className="text-sm text-danger" role="alert">
+                  {SIGNUP_UNAVAILABLE_MESSAGE}
+                </p>
+              ) : mode === "up" ? (
+                <TurnstileWidget onToken={setTurnstileToken} />
+              ) : null}
               {error && <p className="text-sm text-danger">{error}</p>}
-              <Button type="submit" className="mt-1 w-full" disabled={busy || (mode === "up" && (!agreed || !placed))}>
+              <Button
+                type="submit"
+                className="mt-1 w-full"
+                disabled={busy || (mode === "up" && (!agreed || !placed || signupUnavailable))}
+              >
                 {busy ? "Working…" : mode === "up" ? "Create account" : "Sign in"}
               </Button>
               {mode === "in" && (

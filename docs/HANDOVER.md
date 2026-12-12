@@ -1,5 +1,56 @@
 # Handover
 
+## Email sign-up and the Turnstile site key
+
+Branch: `cursor/turnstile-site-key-build-4c9f`
+
+Code commit: `e2754dd` (`e2754dd3a3cd3122ccc1356f3701e058a1905ae1`). This note follows that commit.
+
+Nothing was merged. Nothing was pushed to main. No Azure setting was changed. The Turnstile secret was not read, printed, or changed.
+
+### What was broken
+
+On https://hebrewmentor.haday.app, email sign-up returns 400 from POST /api/auth/sign-up/email with the text "Complete the check, then create the account." That line is `SIGNUP_CHECK_MESSAGE` in `src/lib/auth/signup-guard.ts`. The server runs the Cloudflare Turnstile check whenever `TURNSTILE_SECRET_KEY` is set. A request with no token fails that check.
+
+The browser never sends a token. `TurnstileWidget` renders nothing when `VITE_TURNSTILE_SITE_KEY` is empty, and the built page has an empty key. The Dockerfile already declares `ARG VITE_TURNSTILE_SITE_KEY` and `ENV VITE_TURNSTILE_SITE_KEY`. `.github/workflows/main_haday.yml` was passing only `VITE_TRANSLATION_LAB=true` into `docker/build-push-action` `build-args`, so the image was built with a blank site key. The site key is public. The secret stays a runtime setting on the server and is not a build arg.
+
+### What this branch does
+
+- The image build now also passes `VITE_TURNSTILE_SITE_KEY=${{ vars.VITE_TURNSTILE_SITE_KEY }}`. That is a GitHub Actions repository variable, not a secret.
+- Before the Docker build, the workflow stops the job if that variable is empty. The message names the variable and where to add it. A deploy can no longer ship with sign-up silently broken.
+- On the sign-up form, when accounts are on, the server says Turnstile is required, and this build has no site key, the form shows "Sign-up is temporarily unavailable. Please try again later." Create account stays disabled. Sign in does not show that line. When the server check is off, an empty site key still leaves sign-up open. That is the local setup in `.env.example`, where both the secret and the site key are unset and the check stays off. The page learns "required" as a boolean from the existing login status call. The secret is not sent to the browser.
+
+### Files
+
+- `.github/workflows/main_haday.yml` — the empty-key guard, and the site key build arg
+- `src/lib/turnstile-site.ts` — the message, and when the form must close
+- `src/lib/auth/google-status.ts` — `turnstileRequired` is true only when the secret is non-empty
+- `src/routes/login.tsx` — the message on Create account
+- `scripts/turnstile-build.test.mjs` — the checks below
+- `docs/HANDOVER.md` — this section
+
+### Test choice
+
+The repo runs `node --test scripts/*.test.mjs`. It does not render React. The regression test reads `main_haday.yml` and fails if `VITE_TURNSTILE_SITE_KEY=${{ vars.VITE_TURNSTILE_SITE_KEY }}` is missing from the Docker `build-args`. The same script also checks the decision the form uses: auth on, Turnstile required, and a blank site key must close sign-up. A present site key, a check that is off, or auth that is off must leave it open.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on the tree at `e2754dd` (this note does not change that code):
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/turnstile-build.test.mjs` — 2 pass, 0 fail
+- `npx eslint src/lib/turnstile-site.ts src/lib/auth/google-status.ts src/routes/login.tsx scripts/turnstile-build.test.mjs --max-warnings 0` — exit 0
+- `node --test scripts/*.test.mjs` — 811 tests, 806 pass, 0 fail, 5 skipped
+- `npm run build` — exit 0. Vite and Nitro finished. `db:migrate` printed `DATABASE_URL not set — skipping` and exited 0
+
+A local production build with no site key, served with a non-empty Turnstile secret, showed the unavailable sentence on Create account. The Create account button stayed disabled after a path was chosen and the age box was ticked. Sign in did not show the sentence. The same build with no secret left Create account enabled and did not show the sentence. No account was created. The secret used for that check was a local stand-in, not the live secret, and it is not written here.
+
+### Manual step before merge
+
+Add the repository variable `VITE_TURNSTILE_SITE_KEY` (Settings > Secrets and variables > Actions > Variables) with the public site key that matches the Turnstile secret the server already uses. Do not put that key in a secret, and do not change the server secret. Merging to main runs `.github/workflows/main_haday.yml`. If the variable is still empty, that job fails before the image is built, and the live site stays on the current image.
+
+Do not merge until that variable is set and the owner says yes.
+
 ## Demo accounts for a design reviewer
 
 Branch: `cursor/admin-create-demo-account`

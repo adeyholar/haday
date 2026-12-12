@@ -18,6 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Require the public Turnstile site key
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+        run: |
+          if [ -z "$VITE_TURNSTILE_SITE_KEY" ]; then
+            echo "Email sign-up cannot deploy: VITE_TURNSTILE_SITE_KEY is empty. Add the repository variable VITE_TURNSTILE_SITE_KEY (Settings > Secrets and variables > Actions > Variables) with the public site key that matches the Turnstile secret on the server."
+            exit 1
+          fi
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 
@@ -37,6 +46,7 @@ jobs:
           file: ./Dockerfile
           build-args: |
             VITE_TRANSLATION_LAB=true
+            VITE_TURNSTILE_SITE_KEY=${{ vars.VITE_TURNSTILE_SITE_KEY }}
 
   deploy:
     runs-on: ubuntu-latest
