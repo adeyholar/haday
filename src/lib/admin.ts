@@ -1,10 +1,25 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import { createServerFn } from "@tanstack/react-start";
-import { getSql } from "@/lib/db";
+import { getSql, type Sql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import { ADMIN_EMAILS, grantsOwner, isOwnerEmail, ownerAllowList } from "@/lib/admin-access";
 import { isLegacyBrokerProvider } from "@/lib/auth/google";
 import { sendPasswordResetMail, mailerConfigured, mailerVia } from "@/lib/mail";
+import {
+  DEMO_ALREADY_REASON,
+  DEMO_CAP_REASON,
+  DEMO_EMAIL_DOMAIN,
+  DEMO_NAME_PREFIX,
+  DEMO_RATE_REASON,
+  allowDemoCreation,
+  claimDemoRequest,
+  demoCapReached,
+  demoTermStored,
+  forgetDemoRequest,
+  generateDemoPassword,
+  parseDemoAccountInput,
+  releaseDemoCreation,
+} from "@/lib/demo-account";
 
 export { ADMIN_EMAILS };
 
@@ -35,6 +50,10 @@ function isProtectedAccount(email: string): boolean {
 
 export async function assertAdmin(userId: string): Promise<void> {
   const sql = await getSql();
+  await assertAdminSql(sql, userId);
+}
+
+async function assertAdminSql(sql: Sql, userId: string): Promise<void> {
   const me = await sql<{ email: string }>`
     select email from "user" where id = ${userId}
   `;
@@ -314,29 +333,154 @@ export const revokeAllPasswordResets = createServerFn({ method: "POST" })
 
 export type RemoveUserResult = { ok: true } | { ok: false; reason: string };
 
+export async function removeRosterAccount(sql: Sql, actorId: string, userId: string): Promise<RemoveUserResult> {
+  await assertAdminSql(sql, actorId);
+  const id = (userId ?? "").trim();
+  if (!id) return { ok: false, reason: "Need a classmate to remove." };
+  if (id === actorId) {
+    return { ok: false, reason: "You cannot remove your own account from the roster." };
+  }
+  const rows = await sql<{ id: string; email: string; name: string }>`
+    select id, email, name from "user" where id = ${id} limit 1
+  `;
+  const person = rows[0];
+  if (!person) return { ok: false, reason: "No such account." };
+  if (isProtectedAccount(person.email)) {
+    return { ok: false, reason: "Cannot remove another course owner." };
+  }
+  await sql`delete from study_progress where user_id = ${id}`;
+  await sql`delete from hand_style where user_id = ${id}`;
+  await sql`delete from feature_ideas where user_id = ${id}`;
+  await sql`delete from learner_path where user_id = ${id}`;
+  await sql`delete from verification where value = ${id}`;
+  await sql`delete from "user" where id = ${id}`;
+  return { ok: true };
+}
+
 export const removeUser = createServerFn({ method: "POST" })
   .validator((input: { userId: string }) => input)
   .middleware([authMiddleware])
   .handler(async ({ context, data }): Promise<RemoveUserResult> => {
     await assertAdmin(context.userId);
-    const id = (data.userId ?? "").trim();
-    if (!id) return { ok: false, reason: "Need a classmate to remove." };
-    if (id === context.userId) {
-      return { ok: false, reason: "You cannot remove your own account from the roster." };
-    }
     const sql = await getSql();
-    const rows = await sql<{ id: string; email: string; name: string }>`
-      select id, email, name from "user" where id = ${id} limit 1
+    return removeRosterAccount(sql, context.userId, data.userId);
+  });
+
+export type DemoAccountResult =
+  | { ok: true; email: string; name: string; password: string; path: "bbh" | "iibs"; term: 1 | 2 }
+  | { ok: false; reason: string };
+
+type DemoCredential = {
+  sql: Sql;
+  userId: string;
+  hashPassword: (password: string) => Promise<string>;
+  createUser: (user: { name: string; email: string; emailVerified: true }) => Promise<{ id: string } | null>;
+  linkAccount: (account: {
+    userId: string;
+    providerId: "credential";
+    accountId: string;
+    password: string;
+  }) => Promise<{ id?: string } | null>;
+};
+
+const DEMO_CREATE_FAIL = "Could not create that demo account. Try again.";
+
+async function countDemoAccounts(sql: Sql): Promise<number> {
+  const rows = await sql<{ n: number | string }>`
+    select count(*)::int as n from "user" where lower(email) like 'demo-%@demo.haday.app'
+  `;
+  return Number(rows[0]?.n ?? 0);
+}
+
+async function discardDemoUser(sql: Sql, userId: string): Promise<void> {
+  try {
+    await sql`delete from learner_path where user_id = ${userId}`;
+  } catch {
+    /* The path table may be missing when creation failed first. */
+  }
+  await sql`delete from "user" where id = ${userId}`;
+}
+
+/** Owner-only. Creates one verified demo login without the sign-up hooks. */
+export async function createDemoAccountFor(
+  deps: DemoCredential,
+  input: unknown,
+  now = Date.now(),
+): Promise<DemoAccountResult> {
+  await assertAdminSql(deps.sql, deps.userId);
+  const parsed = parseDemoAccountInput(input);
+  if (!parsed.ok) return parsed;
+  const count = await countDemoAccounts(deps.sql);
+  if (demoCapReached(count)) return { ok: false, reason: DEMO_CAP_REASON };
+
+  const { label, path, term, requestId } = parsed.value;
+  if (claimDemoRequest(deps.userId, requestId, now) === "used") {
+    return { ok: false, reason: DEMO_ALREADY_REASON };
+  }
+  if (!allowDemoCreation(deps.userId, now)) {
+    forgetDemoRequest(deps.userId, requestId);
+    return { ok: false, reason: DEMO_RATE_REASON };
+  }
+
+  const password = generateDemoPassword(randomInt);
+  const email = `demo-${randomBytes(4).toString("hex")}@${DEMO_EMAIL_DOMAIN}`;
+  const name = `${DEMO_NAME_PREFIX}${label}`;
+  let createdId = "";
+  try {
+    const hash = await deps.hashPassword(password);
+    const user = await deps.createUser({ name, email, emailVerified: true });
+    if (!user?.id) throw new Error("create");
+    createdId = user.id;
+    const linked = await deps.linkAccount({
+      userId: user.id,
+      providerId: "credential",
+      accountId: user.id,
+      password: hash,
+    });
+    if (!linked) throw new Error("link");
+    const stored = demoTermStored(path, term);
+    await deps.sql`
+      insert into learner_path (user_id, path, term)
+      values (${user.id}, ${path}, ${stored})
+      on conflict (user_id) do update set
+        path = ${path},
+        term = ${stored},
+        updated_at = now()
     `;
-    const person = rows[0];
-    if (!person) return { ok: false, reason: "No such account." };
-    if (isProtectedAccount(person.email)) {
-      return { ok: false, reason: "Cannot remove another course owner." };
+    return { ok: true, email, name, password, path, term };
+  } catch {
+    if (createdId) {
+      try {
+        await discardDemoUser(deps.sql, createdId);
+      } catch {
+        /* Keep the plain reason. The password stays out of it. */
+      }
     }
-    await sql`delete from study_progress where user_id = ${id}`;
-    await sql`delete from hand_style where user_id = ${id}`;
-    await sql`delete from feature_ideas where user_id = ${id}`;
-    await sql`delete from verification where value = ${id}`;
-    await sql`delete from "user" where id = ${id}`;
-    return { ok: true };
+    forgetDemoRequest(deps.userId, requestId);
+    releaseDemoCreation(deps.userId, now);
+    return { ok: false, reason: DEMO_CREATE_FAIL };
+  }
+}
+
+export const createDemoAccount = createServerFn({ method: "POST" })
+  .validator((input: { label?: string; path: "bbh" | "iibs"; term: 1 | 2; requestId: string }) => input)
+  .middleware([authMiddleware])
+  .handler(async ({ context, data }): Promise<DemoAccountResult> => {
+    await assertAdmin(context.userId);
+    // learner-path.ts imports assertAdmin from this file.
+    const { ensureLearnerPath } = await import("@/lib/learner-path");
+    await ensureLearnerPath();
+    const { auth } = await import("@/lib/auth/server");
+    const ctx = await auth.$context;
+    const sql = await getSql();
+    return createDemoAccountFor(
+      {
+        sql,
+        userId: context.userId,
+        hashPassword: (password) => ctx.password.hash(password),
+        createUser: (user) => ctx.internalAdapter.createUser(user),
+        linkAccount: (account) => ctx.internalAdapter.linkAccount(account),
+      },
+      data,
+    );
   });
