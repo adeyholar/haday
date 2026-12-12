@@ -178,7 +178,7 @@ export function PathHub({ kind }: { kind: HubKind }) {
   const room = (term === 2 ? TERM2 : TERM1)[kind];
   const labCard: Card | null =
     kind === "listen" && showTranslationLabListenCard(term, translationLabEnabled())
-      ? { to: "/listen/lab", title: "Translation Lab", line: "Translate Genesis 1:3 word by word." }
+      ? { to: "/listen/lab", title: "Translation Lab", line: "Translate Genesis verse by verse." }
       : null;
   const cards = labCard ? [...room.cards, labCard] : room.cards;
   return (

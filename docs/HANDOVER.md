@@ -183,3 +183,30 @@ Open http://localhost:8080/listen/lab and choose the Grammar path and Semester 1
 ## Next step
 
 Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
+
+## Step 2c
+
+Branch: `cursor/step2c-drill-translation-lab-ec36`
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a or 2b. Merge those first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed. No verse text, gloss, or grading was changed.
+
+### What this branch does
+
+- An empty Drill page, Grammar and Scripture, sits on a parchment panel and says "Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here."
+- "Open Genesis 1" and "Choose a chapter" show only when the open term is Semester 1 and the student is not in the hall. Scripture goes to `/iibs/wlc`. Grammar goes to `/listen/read`. Semester 2 does not get those buttons. Grammar still has "Study set". Scripture still has "Back to the reading" when a return path is set.
+- Semester 2 outside the hall may open exactly `/listen/lab`. The hall still sends that path to `/bbh`. `/listen/read` stays closed for Semester 2.
+- The Listen hub shows the Translation Lab card in Semester 2 when the flag is on. The line is "Translate Genesis verse by verse."
+- The lab lists 194 verses in 29 chapter groups. Only the open chapter is expanded until its heading opens the others. There is no Continue button. The six-step row still marks the current step. The inner `<main>` elements are `<div>` elements. No fourth Scripture tab and no Learn link on the lab page.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 815 tests, 810 pass, 0 fail, 5 skipped
+
+That is 4 tests above the 811 at `1081538` (806 pass, 5 skipped).
+
+Do not merge. The Chairman approves the merge.

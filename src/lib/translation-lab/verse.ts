@@ -107,6 +107,17 @@ export function labVerseByRef(ref: string): LabVerse | undefined {
   return LAB_VERSES.find((item) => item.ref === ref);
 }
 
+/** Verses grouped by chapter, in catalog order. */
+export function labChapterGroups(verses: readonly LabVerse[] = LAB_VERSES): { chapter: number; verses: LabVerse[] }[] {
+  const groups = new Map<number, LabVerse[]>();
+  for (const verse of verses) {
+    const rows = groups.get(verse.chapter);
+    if (rows) rows.push(verse);
+    else groups.set(verse.chapter, [verse]);
+  }
+  return [...groups.keys()].sort((a, b) => a - b).map((chapter) => ({ chapter, verses: groups.get(chapter) ?? [] }));
+}
+
 export function nfcHebrew(text: string): string {
   return text.normalize("NFC");
 }
