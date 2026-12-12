@@ -84,7 +84,7 @@ test("special sets stay on Scripture Practice and the practice hubs", () => {
   assert.match(pron.units[0].quiz.map((q) => q.he).join(" "), /הֵנָּה/);
 });
 
-test("each special set shares one Quiz link and one Drill link", () => {
+test("each special set toggles Quiz or Drill and starts with a link", () => {
   const src = readFileSync(new URL("src/components/independent-pronouns.tsx", root), "utf8");
   assert.match(src, /Special sets/);
   assert.match(src, /Independent pronouns/);
@@ -93,13 +93,18 @@ test("each special set shares one Quiz link and one Drill link", () => {
   for (const set of ["pronouns", "suffixes", "yiqtol"]) {
     assert.match(src, new RegExp(`set: "${set}"`));
   }
-  assert.match(src, /to="\/quiz"/);
-  assert.match(src, /to="\/drill"/);
-  assert.match(src, /search=\{\{ set \}\}/);
+  assert.match(src, /type="button"/);
   assert.match(src, /aria-pressed=\{mode === "quiz"\}/);
   assert.match(src, /aria-pressed=\{mode === "drill"\}/);
-  assert.match(src, /bg-primary text-primary-foreground/);
-  assert.match(src, /✓/);
+  assert.match(src, /setMode\("drill"\)/);
+  assert.match(src, /to="\/quiz"/);
+  assert.match(src, /to="\/drill"/);
+  assert.match(src, /Start quiz/);
+  assert.match(src, /Start drill/);
+  assert.match(src, /✓ Quiz/);
+  assert.match(src, /✓ Drill/);
+  const quizLink = src.slice(src.indexOf('to="/quiz"'), src.indexOf("Start quiz"));
+  assert.equal(quizLink.includes("aria-pressed"), false);
   const desk = readFileSync(new URL("src/components/wlc-desk.tsx", root), "utf8");
   assert.match(desk, /Drill this lemma/);
   assert.match(desk, /Drill the lemmas this passage needs/);

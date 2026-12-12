@@ -269,4 +269,11 @@ Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skippe
 
 Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
+### Fixes
+
+- Quiz and Drill are buttons that only choose the mode. Start quiz or Start drill is the link that leaves the page.
+- The Special sets heading is small caps, left aligned, and sits on a card band in Dark mode.
+- The Play hub's "How this room works" link has a chevron.
+- Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`.
+
 Do not merge. The Chairman approves the merge.

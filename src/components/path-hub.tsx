@@ -185,7 +185,7 @@ export function PathHub({ kind }: { kind: HubKind }) {
               <Link
                 to="/drill"
                 search={{ set: "final" }}
-                className="block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
+                className="dim-cream-card block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
               >
                 <span className="block font-display text-2xl font-bold">{card.title}</span>
                 <span className="mt-1 block text-sm text-muted">{card.line}</span>
@@ -194,7 +194,7 @@ export function PathHub({ kind }: { kind: HubKind }) {
               <Link
                 to="/listen/road"
                 search={{ set: "final" }}
-                className="block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
+                className="dim-cream-card block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
               >
                 <span className="block font-display text-2xl font-bold">{card.title}</span>
                 <span className="mt-1 block text-sm text-muted">{card.line}</span>
@@ -204,7 +204,7 @@ export function PathHub({ kind }: { kind: HubKind }) {
                 to={card.to}
                 params={card.params}
                 hash={card.hash}
-                className="block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
+                className="dim-cream-card block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
               >
                 <span className="block font-display text-2xl font-bold">{card.title}</span>
                 <span className="mt-1 block text-sm text-muted">{card.line}</span>
@@ -219,9 +219,10 @@ export function PathHub({ kind }: { kind: HubKind }) {
           </Fragment>
         ))}
       </ul>
-      <Panel className="mt-4 text-sm">
-        <Link to="/guide" className="inline-flex min-h-11 items-center font-semibold text-primary">
+      <Panel className="dim-cream-card mt-4 text-sm">
+        <Link to="/guide" className="inline-flex min-h-11 w-full items-center justify-between font-semibold text-primary">
           How this room works
+          {kind === "play" ? <span aria-hidden="true">▸</span> : null}
         </Link>
       </Panel>
     </>

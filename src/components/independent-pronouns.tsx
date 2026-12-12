@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 type SetId = "pronouns" | "suffixes" | "yiqtol";
+type Mode = "quiz" | "drill";
 
 const SETS: { set: SetId; title: string; line: string }[] = [
   {
@@ -23,46 +24,51 @@ const SETS: { set: SetId; title: string; line: string }[] = [
 
 function segmentClass(on: boolean): string {
   return on
-    ? "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary text-primary-foreground px-3 text-sm font-semibold"
-    : "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink/40 bg-surface px-3 text-sm font-semibold text-ink";
+    ? "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
+    : "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink bg-parchment px-3 text-sm font-semibold text-ink";
 }
 
 function ModeSwitch({ set }: { set: SetId }) {
-  const [mode, setMode] = useState<"quiz" | "drill">("quiz");
+  const [mode, setMode] = useState<Mode>("quiz");
   return (
-    <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Quiz or drill">
-      <Link
-        to="/quiz"
-        search={{ set }}
-        aria-pressed={mode === "quiz"}
-        onClick={() => setMode("quiz")}
-        className={segmentClass(mode === "quiz")}
-      >
-        {mode === "quiz" ? <span aria-hidden="true">✓ </span> : null}
-        Quiz
-      </Link>
-      <Link
-        to="/drill"
-        search={{ set }}
-        aria-pressed={mode === "drill"}
-        onClick={() => setMode("drill")}
-        className={segmentClass(mode === "drill")}
-      >
-        {mode === "drill" ? <span aria-hidden="true">✓ </span> : null}
-        Drill
-      </Link>
+    <div className="mt-3">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Quiz or drill">
+        <button type="button" aria-pressed={mode === "quiz"} onClick={() => setMode("quiz")} className={segmentClass(mode === "quiz")}>
+          {mode === "quiz" ? "✓ Quiz" : "Quiz"}
+        </button>
+        <button type="button" aria-pressed={mode === "drill"} onClick={() => setMode("drill")} className={segmentClass(mode === "drill")}>
+          {mode === "drill" ? "✓ Drill" : "Drill"}
+        </button>
+      </div>
+      {mode === "quiz" ? (
+        <Link
+          to="/quiz"
+          search={{ set }}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          Start quiz
+        </Link>
+      ) : (
+        <Link
+          to="/drill"
+          search={{ set }}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          Start drill
+        </Link>
+      )}
     </div>
   );
 }
 
-/** Three special sets. Quiz and Drill share the set id. Shown on Practice and Scripture Practice. */
+/** Three special sets. The toggles stay on the page. Start follows the chosen mode. */
 export function IndependentPronounLinks() {
   return (
-    <section className="mt-4">
-      <h2 className="font-display text-2xl font-bold text-ink">Special sets</h2>
+    <section className="mt-4 text-left">
+      <h2 className="special-sets-label text-left text-xs font-semibold uppercase tracking-[0.16em] text-ink">Special sets</h2>
       <ul className="mt-2 grid gap-2">
         {SETS.map((item) => (
-          <li key={item.set} className="rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]">
+          <li key={item.set} className="dim-cream-card rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]">
             <span className="block font-display text-2xl font-bold">{item.title}</span>
             <span className="mt-1 block text-sm text-muted">{item.line}</span>
             <ModeSwitch set={item.set} />
