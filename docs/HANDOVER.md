@@ -1,5 +1,57 @@
 # Handover
 
+## Demo accounts for a design reviewer
+
+Branch: `cursor/admin-create-demo-account`
+
+Code commit: `925630a` (`925630ab0e587b7d2586e8bf254fbbac881dafc4`). This note follows that commit.
+
+Nothing was merged. Nothing was deployed. No live account was created. No Azure setting, GitHub secret, workflow, environment variable, or database schema was changed.
+
+### What this branch does
+
+The course owner can open /admin and press Create demo account. The server makes one student login the reviewer can use without a confirmation email and without the sign-up check. The email and password are shown once on that page. A Demo badge marks the row. Remove on that row deletes the account, including its path.
+
+### Files
+
+- `src/lib/demo-account.ts` — label, email, and password rules, the hourly limit, and the single-use request id
+- `src/lib/admin.ts` — `createDemoAccount`, and `removeUser` also deletes the `learner_path` row
+- `src/routes/admin.tsx` — the Demo account panel, the once-only card, and the Demo badge
+- `scripts/demo-account.test.mjs` — the checks below
+- `docs/HANDOVER.md` — this section
+
+### Decisions
+
+- No migration. Demo rows use the existing user, account, and learner_path tables.
+- The email domain is the fake `demo.haday.app`. A real mailbox is not required.
+- The account is not created through POST /api/auth/sign-up/email. That path runs the Turnstile check, the mailbox check, and the confirmation mail, and those are the parts that are broken on the live site. The owner action writes the user through Better Auth's own adapter and marks the email already confirmed.
+- At most 5 new demo accounts per owner per hour, in memory on that server. At most 10 demo accounts in the database. A repeated request id does not make a second account.
+- Grammar Path can be Semester 1 or Semester 2. Scripture Path does not use a semester.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, after `npm ci`, on the tree at `925630a` (this note does not change that code):
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 809 tests, 804 pass, 0 fail, 5 skipped
+- `node scripts/audit-lemmas.mjs` — exit 0 (`lemma audit { a: 4, b: 2762, c: 0, d: 12993, e: 0, f: 760, g: 6572, h: 0 }`)
+- `npx eslint` on the file list in `.github/workflows/checks.yml`, with `--max-warnings 0` — exit 0
+- `npx eslint src/lib/demo-account.ts src/lib/admin.ts src/routes/admin.tsx scripts/demo-account.test.mjs --max-warnings 0` — exit 0
+
+The new script's 10 tests are inside that 809. They cover the password shape, demo email detection, the hourly limit, the cap of 10, a repeated request id, the owner guard, sign-in on local PGLite, and that the password is not what is stored.
+
+### Leaderboard
+
+/leaderboard lists every account for any signed-in classmate. Names only, no emails. A demo named "Demo · Reviewer" shows as "Demo ·." The Grammar Path page (/bbh) shows the same list's top five as Class board. This pull request does not change that screen. /admin and /admin/use stay owner-only. /admin/use lists a name only after that account has saved study progress.
+
+### Not verified
+
+A browser walk-through on the local preview was not done. Opening /admin and signing in as the reviewer needs a confirmed owner session. Confirming one would need the verification link, and mail to a real inbox was not sent. Sign-in was checked on local PGLite through Better Auth instead.
+
+### Next step
+
+Chairman says merge. Merging to main auto-deploys via `.github/workflows/main_haday.yml`.
+
 The Translation Lab stays live. This branch adds the 39 Tutor-approved Genesis 26–29 items. Do not merge it. Merge waits until Derek (DevOps) replies `merge`.
 
 Branch: `cursor/translation-lab-genesis-26-29-dcde`
