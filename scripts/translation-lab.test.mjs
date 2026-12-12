@@ -101,7 +101,7 @@ test("the lab groups 194 verses into 29 chapters and has no continue button", ()
   assert.match(open, /setExtraOpen/);
   assert.match(open, /‹ Back/);
   assert.match(open, /to="\/hub\/listen"/);
-  assert.match(open, /bg-primary px-2 py-1 text-primary-foreground/);
+  assert.match(open, /bg-\[#2f4a42\] px-2 py-1 text-\[#f6f1e8\]/);
   assert.match(open, /aria-current=\{current \? "step" : undefined\}/);
   assert.equal(open.includes("Continue: Genesis"), false);
   assert.equal(open.includes('to="/listen"'), false);

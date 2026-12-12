@@ -50,7 +50,7 @@ function StepRow({ step }: { step: LabStep }) {
         return (
           <li
             key={name}
-            className={current ? "rounded-[var(--radius-sm)] bg-primary px-2 py-1 text-primary-foreground" : "px-2 py-1 text-ink"}
+            className={current ? "rounded-[var(--radius-sm)] bg-[#2f4a42] px-2 py-1 text-[#f6f1e8]" : "px-2 py-1 text-ink"}
             aria-current={current ? "step" : undefined}
           >
             {name}
