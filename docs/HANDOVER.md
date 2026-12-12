@@ -188,6 +188,8 @@ Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
 
 Branch: `cursor/step2d-genesis-labels-ec36`
 
+Code commit: `0ce013c` (`0ce013ce31a769c0e17394f50c12cf6a211e5d3d`).
+
 Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a, 2b, or 2c. Merge those first, then rebase this branch.
 
 Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when an entry is missing and when the load fails.
