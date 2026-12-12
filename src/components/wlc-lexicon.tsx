@@ -50,13 +50,13 @@ function StrongBlock({ id, aug }: { id: string; aug: string | null }) {
                 ) : null}
               </>
             ) : null}
+            {/* L2 fills this slot from the Brown-Driver-Briggs chunks. No outside link. Hidden while the load has failed. */}
+            <div className="wlc-bdb-slot mt-3 border-t border-border pt-2" data-bdb-slot={label}>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">BDB</p>
+            </div>
           </>
         )}
       </LexiconStatus>
-      {/* L2 fills this slot from the Brown-Driver-Briggs chunks. No outside link. */}
-      <div className="wlc-bdb-slot mt-3 border-t border-border pt-2" data-bdb-slot={label}>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">BDB</p>
-      </div>
     </article>
   );
 }

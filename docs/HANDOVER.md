@@ -348,7 +348,18 @@ Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when
 
 - The lexicon card shows a small spinner with the screen-reader text "Opening the lexicon". After about 4 seconds it adds "Still looking…". After about 10 seconds, or when the load fails, it shows Try again. Try again clears the cached failed chunk and fetches again. A word with no entry still says "No lexicon entry for …".
 - The failed load is its own result, separate from a missing entry.
-- A previous arrow at the first verse or first chapter is an outline with an ink glyph, `aria-disabled`, and stays focusable. The tip "This is the first verse" or "This is the first chapter" opens on hover and on keyboard focus. The next arrow uses the same treatment at the end of the range. The word-card drill links are unchanged.
+- A previous arrow at the first verse or first chapter is a faded ink glyph, `aria-disabled`, and stays focusable. The tip "This is the first verse" or "This is the first chapter" opens on hover and on keyboard focus. The next arrow uses the same treatment at the end of the range. The word-card drill links are unchanged.
+
+### Fixes
+
+- The chapter tip is portaled to `document.body` with a fixed position from the button's rectangle, so the toolbar's overflow row cannot clip it. Each tip is linked with `aria-describedby`.
+- Verse arrows blocked because the chapter has no timings say "Verse-by-verse steps aren't ready for this chapter yet." End-of-range tips stay "This is the first verse", "This is the last verse", and "This is the last chapter".
+- The outline box is gone. A blocked arrow is `text-ink/40` on the ink glyph, which follows each lamp. This reverses the earlier "no reduced opacity" note, by the Curator's decision. A working arrow stays full ink.
+- A failed lexicon load says "The lexicon didn't load." with a deep-green Try again button. The BDB header is inside the ready branch, so it stays hidden while the load has failed. A missing entry still says "No lexicon entry for …".
+- On a phone-width screen the word card starts below the toolbar (`top: 7.25rem`) and ends above the dock, so its top is not clipped.
+- Dark mode only: `html[data-lamp="dark"] .manuscript-light` uses aged vellum `#e8d7b8` for the sheet, the radial highlight, and the inset ring. Hebrew, verse numbers, and unknown words keep their literal browns. Light and Dim sheets are unchanged. Measured contrast is recorded on the pull request.
+
+After these fixes, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 815 tests, 810 pass, 0 fail, 5 skipped. That is 3 above the 812 baseline on main `2082e72`.
 
 ### Tests actually run
 

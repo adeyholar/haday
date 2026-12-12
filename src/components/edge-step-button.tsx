@@ -1,4 +1,7 @@
-/** Previous and next controls that stay visible, and focusable, at the end of a range. */
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+
+/** Previous and next controls. A blocked arrow is a faded ink glyph, and its tip is drawn on the body so a scrolling row cannot clip it. */
 export function EdgeStepButton({
   label,
   glyph,
@@ -14,16 +17,44 @@ export function EdgeStepButton({
   onStep: () => void;
   className?: string;
 }) {
+  const tipId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [box, setBox] = useState<{ left: number; top: number } | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  function place() {
+    const rect = buttonRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setBox({ left: rect.left + rect.width / 2, top: rect.top });
+  }
+
+  function show() {
+    if (!blocked) return;
+    place();
+  }
+
+  function hide() {
+    setBox(null);
+  }
+
   return (
-    <span className={`group relative inline-flex ${className}`}>
+    <span className={`inline-flex ${className}`}>
       <button
+        ref={buttonRef}
         type="button"
-        className={`inline-flex size-11 items-center justify-center text-sm font-semibold text-ink ${
-          blocked ? "rounded-[var(--radius-md)] border border-ink/40" : ""
-        }`}
+        className={`inline-flex size-11 items-center justify-center text-sm font-semibold ${blocked ? "text-ink/40" : "text-ink"}`}
         aria-label={label}
         aria-disabled={blocked}
+        aria-describedby={blocked ? tipId : undefined}
         tabIndex={0}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
         onClick={() => {
           if (blocked) return;
           onStep();
@@ -31,14 +62,23 @@ export function EdgeStepButton({
       >
         {glyph}
       </button>
-      {blocked ? (
-        <span
-          role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-[var(--radius-sm)] bg-ink px-2 py-1 text-xs font-semibold text-parchment group-hover:block group-focus-within:block"
-        >
-          {blockedTip}
-        </span>
-      ) : null}
+      {blocked && mounted
+        ? createPortal(
+            <span
+              id={tipId}
+              role="tooltip"
+              className={
+                box
+                  ? "pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-[var(--radius-sm)] bg-ink px-2 py-1 text-xs font-semibold text-parchment"
+                  : "sr-only"
+              }
+              style={box ? { left: box.left, top: box.top - 8 } : undefined}
+            >
+              {blockedTip}
+            </span>,
+            document.body,
+          )
+        : null}
     </span>
   );
 }

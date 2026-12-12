@@ -60,16 +60,19 @@ export function LexiconStatus({
   }
   if (phase === "failed") {
     return (
-      <button
-        type="button"
-        className="mt-2 min-h-11 font-semibold text-primary"
-        onClick={() => {
-          clearStrongLoad(id);
-          setAttempt((current) => current + 1);
-        }}
-      >
-        Try again
-      </button>
+      <div>
+        <p className="mt-2 text-sm text-ink">The lexicon didn't load.</p>
+        <button
+          type="button"
+          className="mt-2 min-h-11 rounded-[var(--radius-md)] bg-primary px-4 font-semibold text-primary-foreground"
+          onClick={() => {
+            clearStrongLoad(id);
+            setAttempt((current) => current + 1);
+          }}
+        >
+          Try again
+        </button>
+      </div>
     );
   }
   if (phase === "missing") return <p className="mt-2 text-sm text-muted">No lexicon entry for {label}.</p>;

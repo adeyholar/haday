@@ -354,7 +354,7 @@ export function WlcPlayer({
               label="Previous verse"
               glyph="‹"
               blocked={!hasStarts || atStart}
-              blockedTip="This is the first verse"
+              blockedTip={!hasStarts ? "Verse-by-verse steps aren't ready for this chapter yet." : "This is the first verse"}
               onStep={() => stepVerse(-1)}
             />
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)] items-center gap-1">
@@ -396,7 +396,7 @@ export function WlcPlayer({
               label="Next verse"
               glyph="›"
               blocked={!hasStarts || atEnd}
-              blockedTip="This is the last verse"
+              blockedTip={!hasStarts ? "Verse-by-verse steps aren't ready for this chapter yet." : "This is the last verse"}
               onStep={() => stepVerse(1)}
             />
           </div>
