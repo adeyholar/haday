@@ -355,8 +355,10 @@ Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when
 On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
 
 - `npm run typecheck` — exit 0
-- `node --test scripts/*.test.mjs` — 814 tests, 809 pass, 0 fail, 5 skipped
+- `node --test scripts/*.test.mjs` — 815 tests, 810 pass, 0 fail, 5 skipped
 
-That is 3 tests above the 811 at `1081538` (806 pass, 5 skipped). The new checks are in `scripts/step2d-genesis.test.mjs`.
+Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 3 tests above that baseline. The new checks are in `scripts/step2d-genesis.test.mjs`.
+
+Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
 Do not merge. The Chairman approves the merge.
