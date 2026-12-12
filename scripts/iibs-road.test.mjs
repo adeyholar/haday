@@ -36,5 +36,6 @@ test("the road voice speaks an IIBS gloss, not another course's clip", () => {
   const page = readFileSync(new URL("../src/routes/iibs/road.tsx", import.meta.url).pathname, "utf8");
   assert.doesNotMatch(page, /iibsRoadList\("all"\)/);
   assert.match(page, /iibsRoadList\(room\.level\)/);
-  assert.match(page, /Scripture Path · audio/);
+  assert.match(page, /Listen on the road/);
+  assert.match(page, /listening words/);
 });
