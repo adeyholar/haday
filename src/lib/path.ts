@@ -169,6 +169,7 @@ export function secondTermBlock(pathname: string, term: GrammarTerm, hall = fals
   if (term === 2 && !hall && TERM2_VERBS.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) {
     return null;
   }
+  if (term === 2 && !hall && pathname === "/listen/lab") return null;
   return "/bbh";
 }
 

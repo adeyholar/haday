@@ -27,6 +27,7 @@ import {
   chunkWords,
   LAB_PARTICLES,
   LAB_VERSES,
+  labChapterGroups,
   labVerseByRef,
   lookOrderLines,
   shownWord,
@@ -106,16 +107,18 @@ function FlowingSentence({ verse }: { verse: LabVerse }) {
 export function OpenLab({ path }: { path: LabPath }) {
   const [ref, setRef] = useState(LAB_VERSES[0]?.ref ?? "");
   const [step, setStep] = useState<LabStep>("read");
+  const [chaptersOpen, setChaptersOpen] = useState(false);
   const verse = labVerseByRef(ref);
+  const chapters = labChapterGroups();
   if (!verse) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+      <div className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
         <p className="text-sm text-muted">This verse is not in the lab.</p>
-      </main>
+      </div>
     );
   }
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+    <div className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
       <Panel>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Translation lab</p>
         <h1 className="mt-1 font-display text-3xl font-bold text-ink">
@@ -133,22 +136,49 @@ export function OpenLab({ path }: { path: LabPath }) {
             </Link>
           )}
         </p>
-        <nav className="mt-4 flex flex-wrap gap-2" aria-label="Verses">
-          {LAB_VERSES.map((item) => {
-            const pressed = item.ref === verse.ref;
+        <nav className="mt-4" aria-label="Verses">
+          {chapters.map((group) => {
+            const open = group.chapter === verse.chapter;
+            const expanded = open || chaptersOpen;
+            const label = `Genesis ${group.chapter}`;
             return (
-              <button
-                key={item.ref}
-                type="button"
-                aria-pressed={pressed}
-                className={`min-h-11 rounded-[var(--radius-md)] px-3 text-sm font-semibold ${pressed ? "bg-primary text-primary-foreground" : "bg-surface text-ink shadow-[var(--shadow-border)]"}`}
-                onClick={() => {
-                  setRef(item.ref);
-                  setStep("read");
-                }}
-              >
-                {item.chapter}:{item.verse}
-              </button>
+              <div key={group.chapter} className="mt-3">
+                <h2 className="text-sm font-semibold text-ink">
+                  {open ? (
+                    <button
+                      type="button"
+                      className="min-h-11 font-semibold"
+                      aria-expanded={chaptersOpen}
+                      onClick={() => setChaptersOpen((value) => !value)}
+                    >
+                      {label}
+                    </button>
+                  ) : (
+                    label
+                  )}
+                </h2>
+                {expanded ? (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {group.verses.map((item) => {
+                      const pressed = item.ref === verse.ref;
+                      return (
+                        <button
+                          key={item.ref}
+                          type="button"
+                          aria-pressed={pressed}
+                          className={`min-h-11 rounded-[var(--radius-md)] px-3 text-sm font-semibold ${pressed ? "bg-primary text-primary-foreground" : "bg-surface text-ink shadow-[var(--shadow-border)]"}`}
+                          onClick={() => {
+                            setRef(item.ref);
+                            setStep("read");
+                          }}
+                        >
+                          {item.chapter}:{item.verse}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
             );
           })}
         </nav>
@@ -161,7 +191,7 @@ export function OpenLab({ path }: { path: LabPath }) {
         </ol>
       </Panel>
       <LabSession key={verse.ref} path={path} verse={verse} onStep={setStep} />
-    </main>
+    </div>
   );
 }
 

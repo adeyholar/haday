@@ -9,9 +9,9 @@ const loadOpenLab =
 
 function ClosedLab() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10" data-lab-open="0">
+    <div className="mx-auto w-full max-w-2xl px-5 py-10" data-lab-open="0">
       <p className="text-sm text-muted">This lab is closed.</p>
-    </main>
+    </div>
   );
 }
 
@@ -29,9 +29,9 @@ function LiveLab({ path }: { path: LabPath }) {
   }, []);
   if (!Comp) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-5 py-10" data-lab-open="1">
+      <div className="mx-auto w-full max-w-2xl px-5 py-10" data-lab-open="1">
         <p className="text-sm text-muted">Opening the lab.</p>
-      </main>
+      </div>
     );
   }
   return <Comp path={path} />;

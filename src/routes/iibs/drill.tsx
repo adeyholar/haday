@@ -1,6 +1,9 @@
 import { useMemo } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ScriptureTabs } from "@/components/iibs-door";
+import { Panel } from "@/components/panel";
+import { showGenesisDrillLinks, useTermHall } from "@/lib/drill-empty";
+import { useOpenTerm } from "@/lib/use-open-term";
 import { PassageQuiz } from "@/components/passage-quiz";
 import { findStudyItem } from "@/lib/tanakh-pool";
 import { iibsPathItems } from "@/lib/iibs-weeks";
@@ -29,6 +32,8 @@ function itemsFor(ids: readonly string[]): VocabItem[] {
 }
 
 function ScripturePassageDrill() {
+  const term = useOpenTerm();
+  const hall = useTermHall();
   const { from } = Route.useSearch();
   const sittings = useStudy((s) => s.game.passageSittings);
   const iibsSittings = useMemo(
@@ -51,17 +56,33 @@ function ScripturePassageDrill() {
     <>
       <ScriptureTabs active="lab" />
       {!placeKey || !pool.length ? (
-        <p className="text-sm text-ink">
-          Open a chapter and choose a lemma, or Drill unknowns. This sitting stays on the Scripture Path.
-          {back ? (
-            <>
-              {" "}
-              <a href={back} className="font-semibold text-primary">
-                Back to the reading
-              </a>
-            </>
+        <Panel>
+          <p className="text-sm text-ink">
+            Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here.
+          </p>
+          {showGenesisDrillLinks(term, hall) ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                to="/iibs/wlc/$book/$ch"
+                params={{ book: "Gen", ch: "1" }}
+                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary px-4 text-sm font-semibold text-primary-foreground"
+              >
+                Open Genesis 1
+              </Link>
+              <Link
+                to="/iibs/wlc"
+                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink/40 px-4 text-sm font-semibold text-ink"
+              >
+                Choose a chapter
+              </Link>
+            </div>
           ) : null}
-        </p>
+          {back ? (
+            <a href={back} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary">
+              Back to the reading
+            </a>
+          ) : null}
+        </Panel>
       ) : (
         <PassageQuiz
           key={placeKey}

@@ -16,6 +16,8 @@ import { findStudyItem } from "@/lib/tanakh-pool";
 import { iibsPathItems } from "@/lib/iibs-weeks";
 import { loadPassagePack, passageDrillKey } from "@/lib/reading-loop/passage";
 import { cn } from "@/lib/cn";
+import { showGenesisDrillLinks, useTermHall } from "@/lib/drill-empty";
+import { useOpenTerm } from "@/lib/use-open-term";
 
 type DrillSearch = { set?: "final" | "passage" | "pronouns" | "suffixes" | "yiqtol"; from?: string };
 
@@ -28,6 +30,8 @@ export const Route = createFileRoute("/drill")({
 });
 
 function DrillPage() {
+  const term = useOpenTerm();
+  const hall = useTermHall();
   const { set, from } = Route.useSearch();
   const navigate = Route.useNavigate();
   const passage = set === "passage";
@@ -82,7 +86,26 @@ function DrillPage() {
     return (
       <Panel>
         <StudyMenu />
-        <p className="mt-4 text-sm text-ink">Open a chapter and choose Drill unknowns. This sitting keeps its own place.</p>
+        <p className="mt-4 text-sm text-ink">
+          Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here.
+        </p>
+        {showGenesisDrillLinks(term, hall) ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              to="/listen/read/$book/$ch"
+              params={{ book: "Gen", ch: "1" }}
+              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary px-4 text-sm font-semibold text-primary-foreground"
+            >
+              Open Genesis 1
+            </Link>
+            <Link
+              to="/listen/read"
+              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink/40 px-4 text-sm font-semibold text-ink"
+            >
+              Choose a chapter
+            </Link>
+          </div>
+        ) : null}
         <Link to="/drill" search={{ from }} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary">
           Study set
         </Link>
