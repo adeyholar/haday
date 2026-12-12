@@ -89,7 +89,7 @@ const TERM1: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
       { to: "/match", title: "Match", line: "Pair the Hebrew with the English." },
       { to: "/weak", title: "Weak words", line: "Words you miss will gather here." },
       { to: "/cards", title: "Cards", line: "Turn a card. Say it before you look." },
-      { to: "/keep", title: "Zakhor", line: "A short keep for today." },
+      { to: "/keep", title: "Daily keep (Zakhor)", line: "A short keep for today." },
     ],
   },
   play: {
@@ -131,7 +131,7 @@ const TERM1: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
 const TERM2: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
   learn: {
     title: "Learn",
-    line: "Semester 2. The same five tabs.",
+    line: "Semester 2: derived stems. Start with this week's chapter.",
     cards: [
       { to: "/study/term2", title: "Lessons", line: "This semester, chapter by chapter." },
       { to: "/browse", title: "Lexicon", line: "This chapter’s lemmas." },

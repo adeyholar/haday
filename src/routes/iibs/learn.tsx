@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useIibsRoom } from "@/components/iibs-door";
 import { Panel } from "@/components/panel";
 import { VerbLabCard } from "@/components/verb-lab/verb-lab-card";
+import { scriptureLearnLessonsLine } from "@/lib/iibs-weeks";
 
 export const Route = createFileRoute("/iibs/learn")({
   component: ScriptureLearn,
 });
 
 function ScriptureLearn() {
+  const room = useIibsRoom();
   return (
     <>
       <Panel className="mb-4">
@@ -21,7 +24,7 @@ function ScriptureLearn() {
         <li>
           <Link to="/iibs" className="block rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]">
             <span className="block font-display text-2xl font-bold">Lessons</span>
-            <span className="mt-1 block text-sm text-muted">Thirty lessons in the level you are in.</span>
+            <span className="mt-1 block text-sm text-muted">{scriptureLearnLessonsLine(room.level)}</span>
           </Link>
         </li>
         <li>

@@ -1,4 +1,4 @@
-# HaDay → HebRabbAI plan
+# HaDay → HebRabbAi plan
 
 Four slices. Each one ships to classmates on its own. Do them **in order** unless Crown picks a later one first.
 

@@ -96,7 +96,7 @@ function Home() {
           {firstName ? `${firstName}, learn the words that open the text.` : "Learn the words that open the text."}
         </h1>
         <p className="mt-3 max-w-prose text-muted">
-          Game mode is a gated chapter path. Study mode is the free toolbox — drill, write, quiz, match, lex, alef.{" "}
+          Learn the words that open the text. Your next step is below.{" "}
           <Link to="/guide" className="font-semibold text-primary">
             How to use HaDay
           </Link>
@@ -236,7 +236,7 @@ function Home() {
         <Repeat className="mt-0.5 size-6 shrink-0 text-primary" />
         <span>
           <span className="block font-display text-2xl font-bold">
-            Zakhor · Daily keep
+            Daily keep (Zakhor)
             {keepDone ? " · done today" : keep.waiting ? ` · ${keep.waiting} waiting` : ""}
           </span>
           <span className="mt-1 block text-sm text-muted">
@@ -401,7 +401,7 @@ function Home() {
           </Link>
           <Link to="/keep" className="flex-1">
             <Button className="w-full" size="lg">
-              Zakhor · Daily keep
+              Daily keep (Zakhor)
             </Button>
           </Link>
           <Link to="/drill" className="flex-1">

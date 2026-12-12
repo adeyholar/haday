@@ -28,17 +28,22 @@ export type RoadSet = {
 export function RoadDeck({
   menu,
   kicker,
+  heading,
   blurb,
   sets,
   setId,
   onSet,
+  setLabelAsText = false,
 }: {
   menu?: ReactNode;
   kicker: string;
-  blurb: (set: RoadSet) => string;
+  heading?: string;
+  blurb: (set: RoadSet) => ReactNode;
   sets: RoadSet[];
   setId: string;
   onSet: (id: string) => void;
+  /** Plain level name. /iibs/road has one set and cannot switch. */
+  setLabelAsText?: boolean;
 }) {
   const set = sets.find((item) => item.id === setId) ?? sets[0];
   const list = set?.items ?? [];
@@ -219,7 +224,11 @@ export function RoadDeck({
     <>
       <Panel className="mb-4">
         {menu}
-        <p className={`${menu ? "mt-4" : ""} text-xs font-semibold uppercase tracking-[0.16em] text-primary`}>{kicker}</p>
+        {heading ? (
+          <h1 className={`${menu ? "mt-4" : ""} font-display text-3xl font-bold text-ink`}>{heading}</h1>
+        ) : (
+          <p className={`${menu ? "mt-4" : ""} text-xs font-semibold uppercase tracking-[0.16em] text-primary`}>{kicker}</p>
+        )}
         <p className="mt-3 text-muted">{blurb(set)}</p>
       </Panel>
 
@@ -281,21 +290,25 @@ export function RoadDeck({
         )}
       </div>
 
-      <div className={cn("mt-4 grid gap-1.5", sets.length > 6 ? "grid-cols-5" : "grid-cols-3")}>
-        {sets.map((candidate) => (
-          <button
-            key={candidate.id}
-            type="button"
-            onClick={() => onSet(candidate.id)}
-            className={cn(
-              "min-h-11 rounded-[var(--radius-md)] text-sm font-semibold",
-              set.id === candidate.id ? "bg-primary text-primary-foreground" : "bg-card text-ink shadow-[var(--shadow-border)]",
-            )}
-          >
-            {candidate.label}
-          </button>
-        ))}
-      </div>
+      {setLabelAsText ? (
+        <p className="mt-4 text-sm font-semibold text-ink">Level {set.label}</p>
+      ) : (
+        <div className={cn("mt-4 grid gap-1.5", sets.length > 6 ? "grid-cols-5" : "grid-cols-3")}>
+          {sets.map((candidate) => (
+            <button
+              key={candidate.id}
+              type="button"
+              onClick={() => onSet(candidate.id)}
+              className={cn(
+                "min-h-11 rounded-[var(--radius-md)] text-sm font-semibold",
+                set.id === candidate.id ? "bg-primary text-primary-foreground" : "bg-card text-ink shadow-[var(--shadow-border)]",
+              )}
+            >
+              {candidate.label}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -375,20 +375,27 @@ export function ParseLabSession({ door, search }: { door: Door; search: ParseLab
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button
               type="button"
+              aria-pressed={mode === "guided"}
               onClick={() => setMode("guided")}
-              className={cn("min-h-14 rounded-[var(--radius-md)] px-3 text-sm font-semibold", mode === "guided" ? "bg-ink text-parchment" : "bg-surface text-ink")}
+              className={cn(
+                "min-h-14 rounded-[var(--radius-md)] px-3 text-sm font-semibold",
+                mode === "guided" ? "bg-primary text-primary-foreground" : "border border-ink/40 bg-surface text-ink",
+              )}
             >
+              {mode === "guided" ? <span aria-hidden="true">✓ </span> : null}
               Guided
               <span className="mt-1 block text-xs font-normal opacity-80">The lab marks each noun and verb.</span>
             </button>
             <button
               type="button"
+              aria-pressed={mode === "independent"}
               onClick={() => setMode("independent")}
               className={cn(
                 "min-h-14 rounded-[var(--radius-md)] px-3 text-sm font-semibold",
-                mode === "independent" ? "bg-ink text-parchment" : "bg-surface text-ink",
+                mode === "independent" ? "bg-primary text-primary-foreground" : "border border-ink/40 bg-surface text-ink",
               )}
             >
+              {mode === "independent" ? <span aria-hidden="true">✓ </span> : null}
               Independent
               <span className="mt-1 block text-xs font-normal opacity-80">You find the nouns and verbs first.</span>
             </button>
