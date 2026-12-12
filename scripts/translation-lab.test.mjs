@@ -84,6 +84,7 @@ test("Semester 2 may open the lab page and not the reader", () => {
   assert.equal(secondTermBlock("/listen/read/Gen/1", 2), "/bbh");
   assert.equal(secondTermBlock("/listen/read", 2), "/bbh");
   assert.equal(secondTermBlock("/listen", 2), "/bbh");
+  assert.equal(secondTermBlock("/hub/listen", 2), null);
 });
 
 test("the lab groups 194 verses into 29 chapters and has no continue button", () => {
@@ -95,7 +96,15 @@ test("the lab groups 194 verses into 29 chapters and has no continue button", ()
   const open = readFileSync(join(root, "src/components/translation-lab-open.tsx"), "utf8");
   assert.match(open, /labChapterGroups/);
   assert.match(open, /Genesis \$\{group\.chapter\}/);
+  assert.match(open, /aria-expanded=\{expanded\}/);
+  assert.match(open, /aria-controls=\{listId\}/);
+  assert.match(open, /setExtraOpen/);
+  assert.match(open, /‹ Back/);
+  assert.match(open, /to="\/hub\/listen"/);
+  assert.match(open, /bg-primary px-2 py-1 text-primary-foreground/);
+  assert.match(open, /aria-current=\{current \? "step" : undefined\}/);
   assert.equal(open.includes("Continue: Genesis"), false);
+  assert.equal(open.includes('to="/listen"'), false);
   assert.equal(open.includes("<main"), false);
   const page = readFileSync(join(root, "src/components/translation-lab.tsx"), "utf8");
   assert.equal(page.includes("<main"), false);

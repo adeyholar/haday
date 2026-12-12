@@ -56,6 +56,16 @@ function ScripturePassageDrill() {
     <>
       <ScriptureTabs active="lab" />
       {!placeKey || !pool.length ? (
+        <>
+        {back ? (
+          <a href={back} className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+            ‹ Reading Lab
+          </a>
+        ) : (
+          <Link to="/iibs/wlc" className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+            ‹ Reading Lab
+          </Link>
+        )}
         <Panel>
           <p className="text-sm text-ink">
             Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here.
@@ -77,12 +87,8 @@ function ScripturePassageDrill() {
               </Link>
             </div>
           ) : null}
-          {back ? (
-            <a href={back} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary">
-              Back to the reading
-            </a>
-          ) : null}
         </Panel>
+        </>
       ) : (
         <PassageQuiz
           key={placeKey}

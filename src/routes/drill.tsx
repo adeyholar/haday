@@ -84,6 +84,10 @@ function DrillPage() {
 
   if (passage && !pack) {
     return (
+      <>
+      <Link to="/hub/practice" className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+        ‹ Practice
+      </Link>
       <Panel>
         <StudyMenu />
         <p className="mt-4 text-sm text-ink">
@@ -107,9 +111,10 @@ function DrillPage() {
           </div>
         ) : null}
         <Link to="/drill" search={{ from }} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary">
-          Study set
+          Open the study set
         </Link>
       </Panel>
+      </>
     );
   }
 

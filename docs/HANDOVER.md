@@ -315,4 +315,11 @@ Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skippe
 
 Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
+### Fixes
+
+- The lab's only back link is "‹ Back" at the top left. The Grammar lab goes to /hub/listen. The Scripture lab goes to /iibs.
+- Each chapter heading is its own disclosure. The open verse's chapter starts expanded. No lab position is saved (the verse is React state only), so the Continue button stays out.
+- The current step has a deep-green fill and sits inside the work card.
+- An empty Grammar Drill page links "‹ Practice" to /hub/practice, and the old Study set link is "Open the study set". An empty Scripture Drill page links "‹ Reading Lab" to the reading when `back` is set, otherwise /iibs/wlc. That replaces "Back to the reading".
+
 Do not merge. The Chairman approves the merge.

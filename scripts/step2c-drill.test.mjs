@@ -33,10 +33,13 @@ test("both drill empty states use the term and hall check", () => {
   }
   assert.match(grammar, /to="\/listen\/read\/\$book\/\$ch"/);
   assert.match(grammar, /to="\/listen\/read"/);
-  assert.match(grammar, /Study set/);
+  assert.match(grammar, /Open the study set/);
+  assert.match(grammar, /‹ Practice/);
+  assert.match(grammar, /to="\/hub\/practice"/);
   assert.equal(grammar.includes("/iibs/wlc"), false);
   assert.match(scripture, /to="\/iibs\/wlc\/\$book\/\$ch"/);
   assert.match(scripture, /to="\/iibs\/wlc"/);
-  assert.match(scripture, /Back to the reading/);
+  assert.match(scripture, /‹ Reading Lab/);
+  assert.equal(scripture.includes("Back to the reading"), false);
   assert.equal(scripture.includes("/listen/read"), false);
 });
