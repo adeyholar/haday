@@ -27,8 +27,8 @@ test("Play is a round control and the speed is one chip", () => {
   assert.match(group, /nextReadRate/);
   assert.doesNotMatch(group, /READ_RATES\.map/);
   assert.doesNotMatch(src, /Previous chapter|Next chapter/);
-  assert.match(src, /aria-label="Previous verse"/);
-  assert.match(src, /aria-label="Next verse"/);
+  assert.match(src, /label="Previous verse"/);
+  assert.match(src, /label="Next verse"/);
   assert.match(src, /aria-label="Seek recording"/);
   assert.match(src, /onPlay=\{\(\) => setPlaying\(true\)\}/);
   assert.match(src, /onPause=\{\(\) => setPlaying\(false\)\}/);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { EdgeStepButton } from "@/components/edge-step-button";
 import { chapterFromAlign, fetchBookAlign } from "@/lib/reading";
 import { chapterAudioSrc, type BookId } from "@/lib/tanakh-canon";
 import { followSpot, type FollowSpot } from "@/lib/wlc-follow";
@@ -349,15 +350,13 @@ export function WlcPlayer({
             </span>
           </div>
           <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-1 py-0.5" role="group" aria-label="Play and reading speed">
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center text-sm font-semibold text-ink disabled:text-muted"
-              aria-label="Previous verse"
-              disabled={!hasStarts || atStart}
-              onClick={() => stepVerse(-1)}
-            >
-              ‹
-            </button>
+            <EdgeStepButton
+              label="Previous verse"
+              glyph="‹"
+              blocked={!hasStarts || atStart}
+              blockedTip="This is the first verse"
+              onStep={() => stepVerse(-1)}
+            />
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)] items-center gap-1">
               <button
                 type="button"
@@ -393,15 +392,13 @@ export function WlcPlayer({
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center text-sm font-semibold text-ink disabled:text-muted"
-              aria-label="Next verse"
-              disabled={!hasStarts || atEnd}
-              onClick={() => stepVerse(1)}
-            >
-              ›
-            </button>
+            <EdgeStepButton
+              label="Next verse"
+              glyph="›"
+              blocked={!hasStarts || atEnd}
+              blockedTip="This is the last verse"
+              onStep={() => stepVerse(1)}
+            />
           </div>
         </div>
       </div>
