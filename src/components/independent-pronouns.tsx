@@ -1,57 +1,74 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 
-/** Independent pronouns, the Qal perfect suffix chart, and the Qal imperfect before a suffix, on every module. */
-export function IndependentPronounLinks() {
+type SetId = "pronouns" | "suffixes" | "yiqtol";
+
+const SETS: { set: SetId; title: string; line: string }[] = [
+  {
+    set: "pronouns",
+    title: "Independent pronouns",
+    line: "Quiz the persons: I, you, he, she, we, they.",
+  },
+  {
+    set: "suffixes",
+    title: "Pronominal suffixes",
+    line: "Qal perfect 3ms. He killed him, her, you, me, them, us.",
+  },
+  {
+    set: "yiqtol",
+    title: "Qal imperfect suffixes",
+    line: "The stem before a pronominal suffix. Holem becomes sheva.",
+  },
+];
+
+function segmentClass(on: boolean): string {
+  return on
+    ? "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-primary text-primary-foreground px-3 text-sm font-semibold"
+    : "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-ink/40 bg-surface px-3 text-sm font-semibold text-ink";
+}
+
+function ModeSwitch({ set }: { set: SetId }) {
+  const [mode, setMode] = useState<"quiz" | "drill">("quiz");
   return (
-    <div className="mt-4 grid grid-cols-2 gap-2">
+    <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Quiz or drill">
       <Link
         to="/quiz"
-        search={{ set: "pronouns" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
+        search={{ set }}
+        aria-pressed={mode === "quiz"}
+        onClick={() => setMode("quiz")}
+        className={segmentClass(mode === "quiz")}
       >
-        <span className="block font-display text-xl font-bold">Pronoun quiz</span>
-        <span className="mt-1 block text-sm text-muted">Independent pronouns. Person, not just “you.”</span>
+        {mode === "quiz" ? <span aria-hidden="true">✓ </span> : null}
+        Quiz
       </Link>
       <Link
         to="/drill"
-        search={{ set: "pronouns" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
+        search={{ set }}
+        aria-pressed={mode === "drill"}
+        onClick={() => setMode("drill")}
+        className={segmentClass(mode === "drill")}
       >
-        <span className="block font-display text-xl font-bold">Pronoun drill</span>
-        <span className="mt-1 block text-sm text-muted">The same eleven forms, every way.</span>
-      </Link>
-      <Link
-        to="/quiz"
-        search={{ set: "suffixes" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
-      >
-        <span className="block font-display text-xl font-bold">Suffix quiz</span>
-        <span className="mt-1 block text-sm text-muted">Qal perfect 3ms. Person, not just “you.”</span>
-      </Link>
-      <Link
-        to="/drill"
-        search={{ set: "suffixes" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
-      >
-        <span className="block font-display text-xl font-bold">Suffix drill</span>
-        <span className="mt-1 block text-sm text-muted">He killed him, her, you, me, them, us.</span>
-      </Link>
-      <Link
-        to="/quiz"
-        search={{ set: "yiqtol" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
-      >
-        <span className="block font-display text-xl font-bold">Imperfect quiz</span>
-        <span className="mt-1 block text-sm text-muted">Qal imperfect before a suffix. Holem becomes sheva.</span>
-      </Link>
-      <Link
-        to="/drill"
-        search={{ set: "yiqtol" }}
-        className="block rounded-[var(--radius-lg)] bg-card p-4 text-ink shadow-[var(--shadow-border)]"
-      >
-        <span className="block font-display text-xl font-bold">Imperfect drill</span>
-        <span className="mt-1 block text-sm text-muted">3fp and 2fp take no suffix.</span>
+        {mode === "drill" ? <span aria-hidden="true">✓ </span> : null}
+        Drill
       </Link>
     </div>
+  );
+}
+
+/** Three special sets. Quiz and Drill share the set id. Shown on Practice and Scripture Practice. */
+export function IndependentPronounLinks() {
+  return (
+    <section className="mt-4">
+      <h2 className="font-display text-2xl font-bold text-ink">Special sets</h2>
+      <ul className="mt-2 grid gap-2">
+        {SETS.map((item) => (
+          <li key={item.set} className="rounded-[var(--radius-xl)] bg-card p-4 text-ink shadow-[var(--shadow-border)]">
+            <span className="block font-display text-2xl font-bold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.line}</span>
+            <ModeSwitch set={item.set} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

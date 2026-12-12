@@ -54,8 +54,8 @@ test("the pronoun drill keeps its own place", () => {
   assert.equal(hydrateDrillRuns({ "pronouns:nope": place })["pronouns:nope"], undefined);
 });
 
-test("quiz and drill are on every module", () => {
-  const files = [
+test("special sets stay on Scripture Practice and the practice hubs", () => {
+  const removed = [
     "src/routes/lessons/index.tsx",
     "src/routes/lessons/$track/index.tsx",
     "src/routes/lessons/$track/$unit.tsx",
@@ -65,21 +65,42 @@ test("quiz and drill are on every module", () => {
     "src/routes/study/index.tsx",
     "src/routes/study/term2/index.tsx",
     "src/routes/study/term2/$chapter.tsx",
-    "src/routes/iibs/study/$level.tsx",
     "src/routes/iibs/study/$level/$week.tsx",
     "src/components/iibs-door.tsx",
   ];
-  for (const file of files) {
+  for (const file of removed) {
     const src = readFileSync(new URL(file, root), "utf8");
-    assert.match(src, /IndependentPronounLinks/, file);
+    assert.equal(src.includes("IndependentPronounLinks"), false, file);
   }
+  const scripture = readFileSync(new URL("src/routes/iibs/study/$level.tsx", root), "utf8");
+  assert.match(scripture, /IndependentPronounLinks/);
+  assert.equal(scripture.includes("VerbLabCard"), false);
   const hub = readFileSync(new URL("src/components/path-hub.tsx", root), "utf8");
-  assert.match(hub, /pronouns: "quiz"/);
-  assert.match(hub, /pronouns: "drill"/);
-  assert.equal(hub.match(/pronouns: "quiz"/g).length, 2);
-  const door = readFileSync(new URL("src/components/iibs-door.tsx", root), "utf8");
-  assert.equal(door.match(/<IndependentPronounLinks/g).length, 2);
+  assert.match(hub, /IndependentPronounLinks/);
+  assert.equal(hub.includes('pronouns: "quiz"'), false);
+  assert.equal(hub.includes('pronouns: "drill"'), false);
   const pron = GRAMMAR_TRACKS.find((track) => track.id === "pron");
   assert.match(pron.units[0].quiz.map((q) => q.he).join(" "), /אַתְּ/);
   assert.match(pron.units[0].quiz.map((q) => q.he).join(" "), /הֵנָּה/);
+});
+
+test("each special set shares one Quiz link and one Drill link", () => {
+  const src = readFileSync(new URL("src/components/independent-pronouns.tsx", root), "utf8");
+  assert.match(src, /Special sets/);
+  assert.match(src, /Independent pronouns/);
+  assert.match(src, /Pronominal suffixes/);
+  assert.match(src, /Qal imperfect suffixes/);
+  for (const set of ["pronouns", "suffixes", "yiqtol"]) {
+    assert.match(src, new RegExp(`set: "${set}"`));
+  }
+  assert.match(src, /to="\/quiz"/);
+  assert.match(src, /to="\/drill"/);
+  assert.match(src, /search=\{\{ set \}\}/);
+  assert.match(src, /aria-pressed=\{mode === "quiz"\}/);
+  assert.match(src, /aria-pressed=\{mode === "drill"\}/);
+  assert.match(src, /bg-primary text-primary-foreground/);
+  assert.match(src, /✓/);
+  const desk = readFileSync(new URL("src/components/wlc-desk.tsx", root), "utf8");
+  assert.match(desk, /Drill this lemma/);
+  assert.match(desk, /Drill the lemmas this passage needs/);
 });
