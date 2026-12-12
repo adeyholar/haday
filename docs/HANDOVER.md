@@ -204,8 +204,9 @@ Labels and short copy on the signed-in screens.
 - `/iibs` still says Thirty lessons and that level's word count. `/iibs/road` says the listening-word count, then a visible note: the level count, and that repeats are removed for listening. Both numbers come from the lists. The page heading is "Listen on the road". The single set is plain text, "Level" plus the current level, because that page cannot switch levels. The road decks on the Grammar Path are unchanged.
 - Scripture Learn builds "{N} lessons in Level {X}" from `iibsWeekCount` and the open level. With no level yet, the earlier sentence stays.
 - Parsing Lab Guided and Independent: the selected mode is deep green with a check and `aria-pressed`. The other mode keeps the surface fill and gains a 1px ink border.
-- Semester 2 Learn says "Semester 2: derived stems. Start with this week's chapter."
-- Semester 1 home intro says "Learn the words that open the text. Your next step is below." The How to use HaDay link stays.
+- Semester 2 Learn says "Semester 2: derived stems. Start with the next chapter."
+- Semester 1 home intro says only "Your next step is below." The heading keeps "learn the words that open the text." The How to use HaDay link stays.
+- The road heading is "Listen on the road · Level" plus the open level. The loose level line is gone. The empty "This level" card is gone; the link stays as plain text. The blurb says the list loops until you stop, and only that level's words play.
 - Visible labels say "Daily keep (Zakhor)" and the guide tool says "Lexicon". The Hebrew kicker on /keep is unchanged.
 - `docs/ROADMAP.md` title now says HebRabbAi. `scripts/brand-spelling.test.mjs` fails if the old capital-I spelling appears in `src/` or `docs/`, and it skips route ids, slugs, and migration files.
 

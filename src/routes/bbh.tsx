@@ -96,7 +96,7 @@ function Home() {
           {firstName ? `${firstName}, learn the words that open the text.` : "Learn the words that open the text."}
         </h1>
         <p className="mt-3 max-w-prose text-muted">
-          Learn the words that open the text. Your next step is below.{" "}
+          Your next step is below.{" "}
           <Link to="/guide" className="font-semibold text-primary">
             How to use HaDay
           </Link>

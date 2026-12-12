@@ -131,7 +131,7 @@ const TERM1: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
 const TERM2: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
   learn: {
     title: "Learn",
-    line: "Semester 2: derived stems. Start with this week's chapter.",
+    line: "Semester 2: derived stems. Start with the next chapter.",
     cards: [
       { to: "/study/term2", title: "Lessons", line: "This semester, chapter by chapter." },
       { to: "/browse", title: "Lexicon", line: "This chapter’s lemmas." },

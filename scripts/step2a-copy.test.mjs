@@ -71,11 +71,14 @@ test("Level A labels use the vocab count and the listening count", () => {
   assert.match(road, /in the level; repeats removed for listening/);
   assert.match(road, /current\.items\.length/);
   assert.match(road, /vocabLessons/);
-  assert.match(road, /Listen on the road/);
+  assert.match(road, /Listen on the road · Level \$\{room\.level\}/);
+  assert.match(road, /The list loops until you stop\. Only \$\{current\.title\} words play\./);
+  assert.equal(road.includes("This level repeats"), false);
   assert.match(road, /setLabelAsText/);
+  assert.match(road, /to="\/iibs"[\s\S]*This level/);
+  assert.equal(/<Panel[^>]*>\s*<Link to="\/iibs"/.test(road), false);
   const deck = read("src/components/road-deck.tsx");
-  assert.match(deck, /setLabelAsText/);
-  assert.match(deck, /Level \{set\.label\}/);
+  assert.match(deck, /setLabelAsText \? null/);
 });
 
 test("the Scripture Learn line comes from the week count and the open level", () => {
@@ -103,10 +106,11 @@ test("parse mode buttons mark the selected mode", () => {
 
 test("hub and home copy matches the quick-win batch", () => {
   const hub = read("src/components/path-hub.tsx");
-  assert.match(hub, /Semester 2: derived stems\. Start with this week's chapter\./);
+  assert.match(hub, /Semester 2: derived stems\. Start with the next chapter\./);
   assert.match(hub, /title: "Daily keep \(Zakhor\)"/);
   const home = read("src/routes/bbh.tsx");
-  assert.match(home, /Learn the words that open the text\. Your next step is below\./);
+  assert.match(home, /Your next step is below\./);
+  assert.equal(home.includes("Learn the words that open the text. Your next step is below."), false);
   assert.match(home, /How to use HaDay/);
   assert.equal(home.includes("Zakhor · Daily keep"), false);
   assert.match(home, /Daily keep \(Zakhor\)/);

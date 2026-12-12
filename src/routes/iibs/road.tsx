@@ -38,13 +38,11 @@ function IibsRoadPage() {
 
   return (
     <>
-      <Panel className="mb-3 text-sm">
-        <Link to="/iibs" className="inline-flex min-h-11 items-center font-semibold text-primary">
-          This level
-        </Link>
-      </Panel>
+      <Link to="/iibs" className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+        This level
+      </Link>
       <RoadDeck
-        heading="Listen on the road"
+        heading={`Listen on the road · Level ${room.level}`}
         kicker="Listen on the road"
         setLabelAsText
         sets={sets}
@@ -54,7 +52,7 @@ function IibsRoadPage() {
           <>
             {`${current.title} · ${current.items.length} listening words. `}
             <span className="text-xs text-ink">{`${levelWords} in the level; repeats removed for listening. `}</span>
-            Hebrew, then the plural when there is one, then the meaning. This level repeats. Other levels stay outside.
+            {`Hebrew, then the plural when there is one, then the meaning. The list loops until you stop. Only ${current.title} words play.`}
           </>
         )}
       />

@@ -290,9 +290,7 @@ export function RoadDeck({
         )}
       </div>
 
-      {setLabelAsText ? (
-        <p className="mt-4 text-sm font-semibold text-ink">Level {set.label}</p>
-      ) : (
+      {setLabelAsText ? null : (
         <div className={cn("mt-4 grid gap-1.5", sets.length > 6 ? "grid-cols-5" : "grid-cols-3")}>
           {sets.map((candidate) => (
             <button
