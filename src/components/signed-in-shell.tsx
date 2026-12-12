@@ -128,7 +128,7 @@ function shellTabs(room: "scripture" | "grammar" | "home-only", pathname: string
 function moreItems(admin: boolean, iibsSide: boolean): NavItem[] {
   const items: NavItem[] = [
     { to: "/account", label: "Account", hint: "Sign-in methods", icon: KeyRound },
-    { to: "/ideas", label: "Suggest a feature", hint: "Class inventory", icon: Lightbulb },
+    { to: "/ideas", label: "Suggest a feature", icon: Lightbulb },
   ];
   if (!iibsSide) {
     items.push({ to: "/leaderboard", label: "Leaderboard", hint: "Class standings", icon: Medal });

@@ -128,7 +128,7 @@ function GuidePage() {
       </Panel>
 
       <Panel className="mb-3">
-        <h2 className="font-display text-2xl font-bold text-ink">Zakhor · Daily keep</h2>
+        <h2 className="font-display text-2xl font-bold text-ink">Daily keep (Zakhor)</h2>
         <p className="mt-2 text-sm text-muted">
           Not a dump of every mastered word. About twelve cards from the whole course: what is due, what you miss, and
           old lemmas that have been sitting cold. Hebrew and English faces mix. Finish it once a day.
@@ -239,7 +239,7 @@ function GuidePage() {
           <Tool name="Write" to="/write" body="Type or hand-write the Hebrew. Memorize mode hides the lemma first. After a miss you can save that scribble as your handwriting." />
           <Tool name="Quiz" to="/quiz" body="Multiple choice or type the English gloss. Same class words, sitting near what you can still miss." />
           <Tool name="Match" to="/match" body="Select the pair: Hebrew tile to English tile. Misses come back. Boards use the class lemmas." />
-          <Tool name="Lex" to="/browse" body="Browse the week’s lemmas with verses." />
+          <Tool name="Lexicon" to="/browse" body="Browse the week’s lemmas with verses." />
           <Tool name="Alef" to="/alphabet" body="The lesson for the letters: See → Follow the moving stroke → My hand → Quiz → Exam. Study Write is the test. Passing copies become your grader." />
         </dl>
         <p className="mt-4 text-sm text-muted">

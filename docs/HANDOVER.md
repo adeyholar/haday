@@ -183,3 +183,43 @@ Open http://localhost:8080/listen/lab and choose the Grammar path and Semester 1
 ## Next step
 
 Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
+
+## Step 2a
+
+Branch: `cursor/step2a-copy-batch-ec36`
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped).
+
+Nothing was merged. Nothing was deployed. No database, auth rule, or road-list data was changed.
+
+### What this branch does
+
+Labels and short copy on the signed-in screens.
+
+- The More menu item Suggest a feature no longer shows the line Class inventory.
+- The Semester 2 exam page links Back to Chapter N, using that exam's own chapter, to `/study/term2/$chapter`. The locked view still shows the Chapter N−1 exam button. The shared room link is unchanged.
+- The Verb Lab card says "Start here: the seven stems" on a fresh account. With progress and nothing due, it says "Continue:" and the English stem name for this path. If the stem cannot be read, it keeps "Next: Continue where you stopped". Due forms keep "Next: N forms due".
+- `/iibs` still says Thirty lessons and that level's word count. `/iibs/road` says the listening-word count, then a visible note: the level count, and that repeats are removed for listening. Both numbers come from the lists. The page heading is "Listen on the road". The single set is plain text, "Level" plus the current level, because that page cannot switch levels. The road decks on the Grammar Path are unchanged.
+- Scripture Learn builds "{N} lessons in Level {X}" from `iibsWeekCount` and the open level. With no level yet, the earlier sentence stays.
+- Parsing Lab Guided and Independent: the selected mode is deep green with a check and `aria-pressed`. The other mode keeps the surface fill and gains a 1px ink border.
+- Semester 2 Learn says "Semester 2: derived stems. Start with this week's chapter."
+- Semester 1 home intro says "Learn the words that open the text. Your next step is below." The How to use HaDay link stays.
+- Visible labels say "Daily keep (Zakhor)" and the guide tool says "Lexicon". The Hebrew kicker on /keep is unchanged.
+- `docs/ROADMAP.md` title now says HebRabbAi. `scripts/brand-spelling.test.mjs` fails if the old capital-I spelling appears in `src/` or `docs/`, and it skips route ids, slugs, and migration files.
+
+### Decisions
+
+- The listening note is visible text, not a hover-only tip.
+- The exam back link is local to the exam page so other pages keep the room link.
+- Stem names use the English face only.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 823 tests, 818 pass, 0 fail, 5 skipped
+
+That is 12 tests above the 811 at `1081538` (806 pass, 5 skipped). The new checks are `scripts/brand-spelling.test.mjs` and `scripts/step2a-copy.test.mjs`.
+
+Do not merge. The Chairman approves the merge.

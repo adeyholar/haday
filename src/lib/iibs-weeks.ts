@@ -18,6 +18,12 @@ export function iibsWeekCount(level: IibsVocabLevel): number {
   return levelWords(level).length ? IIBS_WEEKS : 0;
 }
 
+/** Lessons line on Scripture Learn. No level yet keeps the earlier sentence. */
+export function scriptureLearnLessonsLine(level: IibsVocabLevel | null): string {
+  if (!level) return "Thirty lessons in the level you are in.";
+  return `${iibsWeekCount(level)} lessons in Level ${level}`;
+}
+
 export function iibsWeekItems(level: IibsVocabLevel, week: number): VocabItem[] {
   const all = levelWords(level);
   if (week < 1 || week > IIBS_WEEKS || !all.length) return [];
