@@ -4,12 +4,6 @@ import { Panel } from "@/components/panel";
 import { RoadDeck, type RoadSet } from "@/components/road-deck";
 import { useIibsRoom } from "@/components/iibs-door";
 import { iibsRoadList } from "@/lib/iibs-road";
-import { vocabLessons } from "@/lib/iibs-vocab";
-
-function levelWordCount(level: string): number {
-  const lessons = vocabLessons(level);
-  return lessons ? lessons.reduce((sum, row) => sum + row.length, 0) : 0;
-}
 
 export const Route = createFileRoute("/iibs/road")({
   component: IibsRoadPage,
@@ -34,7 +28,6 @@ function IibsRoadPage() {
 
   const set = sets[0];
   if (!set || !room.level) return <Navigate to="/iibs" />;
-  const levelWords = levelWordCount(room.level);
 
   return (
     <RoadDeck
@@ -46,11 +39,7 @@ function IibsRoadPage() {
       onSet={() => {}}
       blurb={(current) => (
         <>
-          <span className="block text-base text-ink">
-            {`${current.title} · ${current.items.length} listening words.`}
-            <br />
-            {`${levelWords} in the level; repeats removed for listening.`}
-          </span>
+          <span className="block text-base text-ink">{`${current.title} · ${current.items.length} listening words.`}</span>
           <span className="mt-2 block">{`Hebrew, then the plural when there is one, then the meaning. The list loops until you stop. Only ${current.title} words play.`}</span>
         </>
       )}

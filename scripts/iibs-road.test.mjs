@@ -12,8 +12,9 @@ test("each IIBS level is its own road list, and All is every level once", () => 
   for (const level of IIBS_ROAD_LEVELS) {
     const list = iibsRoadList(level);
     assert.ok(list.length > 10, level);
-    const keys = new Set(list.map((item) => item.hebrew));
-    assert.equal(keys.size, list.length, `${level} keeps each word once`);
+    const pointed = (hebrew) => hebrew.normalize("NFC").replace(/[\u0591-\u05AF]/g, "").trim();
+    const keys = new Set(list.map((item) => `${pointed(item.hebrew)}\n${item.gloss}`));
+    assert.equal(keys.size, list.length, `${level} keeps each pointed form and gloss once`);
     assert.ok(list.every((item) => item.plainEnglish && item.id.startsWith("iibs-")));
     counts[level] = list.length;
     sum += list.length;
