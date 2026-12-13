@@ -101,15 +101,17 @@ test("the suffix drill keeps its own place, and either door may open it", () => 
   assert.equal(pronounSittingPath("/quiz", { set: "suffixes" }), false);
 });
 
-test("suffix quiz and drill sit on every module", () => {
+test("suffix quiz and drill share the special-set card", () => {
   const links = readFileSync(new URL("src/components/independent-pronouns.tsx", root), "utf8");
-  assert.equal(links.match(/set: "suffixes"/g).length, 2);
-  assert.match(links, /Suffix quiz/);
-  assert.match(links, /Suffix drill/);
+  assert.match(links, /set: "suffixes"/);
+  assert.match(links, /Pronominal suffixes/);
+  assert.match(links, /to="\/quiz"/);
+  assert.match(links, /to="\/drill"/);
   const hub = readFileSync(new URL("src/components/path-hub.tsx", root), "utf8");
-  assert.equal(hub.match(/suffixes: "quiz"/g).length, 2);
-  assert.equal(hub.match(/suffixes: "drill"/g).length, 2);
-  assert.equal(hub.match(/pronouns: "quiz"/g).length, 2);
+  assert.match(hub, /IndependentPronounLinks/);
+  assert.equal(hub.includes('suffixes: "quiz"'), false);
+  assert.equal(hub.includes('suffixes: "drill"'), false);
+  assert.equal(hub.includes('pronouns: "quiz"'), false);
   const quiz = readFileSync(new URL("src/routes/quiz.tsx", root), "utf8");
   const drill = readFileSync(new URL("src/routes/drill.tsx", root), "utf8");
   assert.match(quiz, /pronominalSuffixItems/);

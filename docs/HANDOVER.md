@@ -239,4 +239,51 @@ Screenshots are from a local production build with auth disabled. No account was
 
 - The road count breaks after "listening words." The level-count sentence starts on the next line, still at body size.
 
+## Step 2b
+
+Branch: `cursor/step2b-repeated-cards-ec36`
+
+Code commit: `1ee3801` (`1ee3801f1d62c7d101f630904ec23e0f31c0a0af`).
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include step 2a. Merge 2a first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed.
+
+### What this branch does
+
+Repeated cards come off the hubs.
+
+- The Verb Lab card stays on Grammar Learn and on Scripture Learn (`/iibs/learn`). It is gone from Grammar Practice and Play, the Semester 1 home, both Scripture level screens, Scripture Practice, and Scripture Play.
+- Six quiz and drill cards become three cards under "Special sets": Independent pronouns, Pronominal suffixes, and Qal imperfect suffixes. Each card has a Quiz link and a Drill link with the same `set` value as before. The selected segment is deep green with a check and `aria-pressed`.
+- Those three cards stay on Semester 1 Practice, Semester 2 Practice, and Scripture Practice (`/iibs/study/$level`). They are removed from the other lesson, study, game, and level pages, including `/iibs` and the Scripture week page.
+- No second "Drill unknowns" control was on the word card. The word card still says "Drill this lemma" or "Drill the lemmas this passage needs". The reading bar still says "Drill unknowns" once per path. Those were left as they are.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 813 tests, 808 pass, 0 fail, 5 skipped
+
+Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 1 test above that baseline. The new check is in `scripts/independent-pronouns.test.mjs`. Older hub assertions in the verb-lab, paradigm, term2-room, pronominal-suffix, and imperfect-suffix scripts were updated because they locked the removed cards.
+
+Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
+
+### Fixes
+
+- Quiz and Drill are buttons that only choose the mode. Start quiz or Start drill is the link that leaves the page.
+- The Special sets heading is small caps, left aligned, and sits on a card band in Dark mode.
+- The Play hub's "How this room works" link has a chevron.
+- Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`. The framed-text check now expects that class on the guide panel.
+- The Quiz and Drill toggles, and the Start link, use the literal deep green `#2f4a42`, parchment `#f6f1e8`, and ink brown `#1c1814`. Dark mode's primary token is sage, so the tokens would have flipped the selected state.
+
+### Fix round 2
+
+- The Quiz and Drill toggles and the Start link carry `.dark-seg-on` and `.dark-seg-off`. The colour rules stay on #285. This branch does not copy them.
+- On Semester 2 hubs, "How this room works" is a slim row with a ▸ chevron, the same mark the Play hub already shows.
+
+### Fix round 3
+
+- The test no longer asserts that `styles.css` lacks `.dark-seg-on`. That rule lands from #285 on rebase.
+
 Do not merge. The Chairman approves the merge.

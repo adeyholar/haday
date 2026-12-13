@@ -18,7 +18,6 @@ import {
 import { statsFor, useStudy } from "@/lib/store";
 import { enterTermWeek } from "@/lib/term-week";
 import { TERM2_LESSONS } from "@/lib/term2-lessons";
-import { VerbLabCard } from "@/components/verb-lab/verb-lab-card";
 import { itemsForWeek, studySetMeta } from "@/lib/vocab";
 import { term2Vocab, weekForTerm2Chapter } from "@/lib/vocab-s2";
 import { weakPool } from "@/lib/weak-pool";
@@ -205,10 +204,6 @@ export function SecondTerm({ onLeave }: { onLeave: () => void }) {
           ) : null}
         </div>
       </div>
-
-      <section className="mt-4">
-        <VerbLabCard from="home" path="grammar" />
-      </section>
 
       <section className="mt-4 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
         <h2 className="font-display text-xl font-bold text-ink">Lessons</h2>

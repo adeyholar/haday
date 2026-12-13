@@ -1024,6 +1024,16 @@ mark.en-hit {
 }
 
 /* Screen lamp. Light is the paper. Dim is the same room, turned down. Dark is for night study. */
+/* Dim cream on the step 2 hub cards only. The --color-card token stays khaki. */
+html[data-lamp="dim"] .dim-cream-card {
+  background-color: #f6f1e4;
+}
+html[data-lamp="dark"] .special-sets-label {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+}
 html[data-lamp="dim"] {
   --color-bg: #cfc6b6;
   --color-surface: #c4baa8;
