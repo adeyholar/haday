@@ -36,6 +36,9 @@ test("both drill empty states use the term and hall check", () => {
   assert.match(grammar, /Open the study set/);
   assert.match(grammar, /‹ Practice/);
   assert.match(grammar, /to="\/hub\/practice"/);
+  const empty = grammar.slice(grammar.indexOf("if (passage && !pack)"), grammar.indexOf("<DrillSitting"));
+  assert.equal(empty.includes("StudyMenu"), false);
+  assert.match(grammar, /<StudyMenu \/>/);
   assert.equal(grammar.includes("/iibs/wlc"), false);
   assert.match(scripture, /to="\/iibs\/wlc\/\$book\/\$ch"/);
   assert.match(scripture, /to="\/iibs\/wlc"/);

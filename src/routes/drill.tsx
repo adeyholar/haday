@@ -89,8 +89,7 @@ function DrillPage() {
         ‹ Practice
       </Link>
       <Panel>
-        <StudyMenu />
-        <p className="mt-4 text-sm text-ink">
+        <p className="text-sm text-ink">
           Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here.
         </p>
         {showGenesisDrillLinks(term, hall) ? (

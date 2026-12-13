@@ -322,4 +322,10 @@ Screenshots are from a local production build with auth disabled. No account was
 - The current step has a deep-green fill (`#2f4a42`, parchment text) and sits inside the work card. The colour is literal so Dark mode does not turn it sage.
 - An empty Grammar Drill page links "‹ Practice" to /hub/practice, and the old Study set link is "Open the study set". An empty Scripture Drill page links "‹ Reading Lab" to the reading when `back` is set, otherwise /iibs/wlc. That replaces "Back to the reading".
 
+### Fix round 2
+
+- Each chapter heading shows ▸ when closed and ▾ when open, with a parchment hover and a deep-green focus outline. Each heading keeps its own aria-expanded and aria-controls.
+- The empty Grammar Drill no longer renders StudyMenu. The top-left "‹ Practice" link stays. StudyMenu remains on a sitting that has words.
+- The current step and "Mark the chunks" carry `.dark-seg-on`. The colour rules stay on #285.
+
 Do not merge. The Chairman approves the merge.

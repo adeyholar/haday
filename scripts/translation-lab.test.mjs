@@ -98,6 +98,10 @@ test("the lab groups 194 verses into 29 chapters and has no continue button", ()
   assert.match(open, /Genesis \$\{group\.chapter\}/);
   assert.match(open, /aria-expanded=\{expanded\}/);
   assert.match(open, /aria-controls=\{listId\}/);
+  assert.match(open, /expanded \? "▾" : "▸"/);
+  assert.match(open, /hover:bg-\[#f6f1e8\]/);
+  assert.match(open, /focus-visible:outline-\[#2f4a42\]/);
+  assert.match(open, /dark-seg-on/);
   assert.match(open, /setExtraOpen/);
   assert.match(open, /‹ Back/);
   assert.match(open, /to="\/hub\/listen"/);

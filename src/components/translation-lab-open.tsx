@@ -50,7 +50,7 @@ function StepRow({ step }: { step: LabStep }) {
         return (
           <li
             key={name}
-            className={current ? "rounded-[var(--radius-sm)] bg-[#2f4a42] px-2 py-1 text-[#f6f1e8]" : "px-2 py-1 text-ink"}
+            className={current ? "dark-seg-on rounded-[var(--radius-sm)] bg-[#2f4a42] px-2 py-1 text-[#f6f1e8]" : "px-2 py-1 text-ink"}
             aria-current={current ? "step" : undefined}
           >
             {name}
@@ -170,7 +170,7 @@ export function OpenLab({ path }: { path: LabPath }) {
                 <h2 className="text-sm font-semibold text-ink">
                   <button
                     type="button"
-                    className="min-h-11 font-semibold"
+                    className="flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-md)] px-2 font-semibold text-ink hover:bg-[#f6f1e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4a42]"
                     aria-expanded={expanded}
                     aria-controls={listId}
                     onClick={() => {
@@ -185,6 +185,7 @@ export function OpenLab({ path }: { path: LabPath }) {
                       );
                     }}
                   >
+                    <span aria-hidden="true">{expanded ? "▾" : "▸"}</span>
                     {label}
                   </button>
                 </h2>
@@ -359,7 +360,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
             />
           ) : null}
           <ReadNotes verse={verse} step="read" englishTapped={englishTap !== null} />
-          <Button type="button" className="mt-4" onClick={() => setStep("chunk")}>
+          <Button type="button" className="dark-seg-on mt-4" onClick={() => setStep("chunk")}>
             Mark the chunks
           </Button>
         </Panel>
