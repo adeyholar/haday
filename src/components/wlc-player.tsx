@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { EdgeStepButton } from "@/components/edge-step-button";
 import { chapterFromAlign, fetchBookAlign } from "@/lib/reading";
 import { chapterAudioSrc, type BookId } from "@/lib/tanakh-canon";
 import { followSpot, type FollowSpot } from "@/lib/wlc-follow";
@@ -159,6 +160,16 @@ export function WlcPlayer({
     const src = srcRef.current || chapterAudioSrc(book, chapter);
     if (!src) return;
     el.src = src;
+  }
+
+  function retryRecording() {
+    const el = audioRef.current;
+    if (!el) return;
+    el.pause();
+    el.removeAttribute("src");
+    attachSrc(el);
+    el.load();
+    setMissing(false);
   }
 
   function seekTo(el: HTMLAudioElement, time: number): boolean {
@@ -349,15 +360,13 @@ export function WlcPlayer({
             </span>
           </div>
           <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-1 py-0.5" role="group" aria-label="Play and reading speed">
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center text-sm font-semibold text-ink disabled:text-muted"
-              aria-label="Previous verse"
-              disabled={!hasStarts || atStart}
-              onClick={() => stepVerse(-1)}
-            >
-              ‹
-            </button>
+            <EdgeStepButton
+              label="Previous verse"
+              glyph="‹"
+              blocked={!hasStarts || atStart}
+              blockedTip={!hasStarts ? "Verse-by-verse steps aren't ready for this chapter yet." : "This is the first verse"}
+              onStep={() => stepVerse(-1)}
+            />
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)] items-center gap-1">
               <button
                 type="button"
@@ -393,19 +402,28 @@ export function WlcPlayer({
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center text-sm font-semibold text-ink disabled:text-muted"
-              aria-label="Next verse"
-              disabled={!hasStarts || atEnd}
-              onClick={() => stepVerse(1)}
-            >
-              ›
-            </button>
+            <EdgeStepButton
+              label="Next verse"
+              glyph="›"
+              blocked={!hasStarts || atEnd}
+              blockedTip={!hasStarts ? "Verse-by-verse steps aren't ready for this chapter yet." : "This is the last verse"}
+              onStep={() => stepVerse(1)}
+            />
           </div>
+          {missing ? (
+            <div className="flex items-center justify-between gap-2 px-1 py-1" aria-live="polite">
+              <p className="text-sm text-ink">The recording did not load.</p>
+              <button
+                type="button"
+                className="min-h-11 rounded-[var(--radius-md)] bg-[#2f4a42] px-3 text-sm font-semibold text-[#f6f1e8]"
+                onClick={retryRecording}
+              >
+                Try again
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
-      {missing ? <span className="px-3 pb-1 text-sm text-muted">The recording did not load.</span> : null}
       <audio
         ref={audioRef}
         preload="metadata"

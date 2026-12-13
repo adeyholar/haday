@@ -204,52 +204,54 @@ function WordCard({
         </div>
       </dl>
       <MorphLines code={word.morph} />
-      {lemma && loop && drillIds.length ? (
-        scripture ? (
+      <div className="mt-3 flex flex-col items-start">
+        {lemma && loop && drillIds.length ? (
+          scripture ? (
+            <Link
+              to="/iibs/drill"
+              search={{ from: loop.back }}
+              onClick={() =>
+                savePassagePack({
+                  scope: "iibs",
+                  ref: loop.ref,
+                  label: loop.ref,
+                  ids: [...drillIds],
+                  back: loop.back,
+                })
+              }
+              className="inline-flex min-h-11 items-center font-semibold text-primary"
+            >
+              {drillIds.length === 1 ? "Drill this lemma" : `Drill the lemmas this passage needs · ${drillIds.length}`}
+            </Link>
+          ) : (
+            <Link
+              to="/drill"
+              search={{ set: "passage", from: loop.back }}
+              onClick={() =>
+                savePassagePack({
+                  scope: loop.scope,
+                  ref: loop.ref,
+                  label: lemma.gloss,
+                  ids: [...drillIds],
+                  back: loop.back,
+                })
+              }
+              className="inline-flex min-h-11 items-center font-semibold text-primary"
+            >
+              Drill this lemma
+            </Link>
+          )
+        ) : null}
+        {parse ? (
           <Link
-            to="/iibs/drill"
-            search={{ from: loop.back }}
-            onClick={() =>
-              savePassagePack({
-                scope: "iibs",
-                ref: loop.ref,
-                label: loop.ref,
-                ids: [...drillIds],
-                back: loop.back,
-              })
-            }
-            className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary"
+            to="/iibs/parse-lab"
+            search={{ book: parse.book, ch: parse.chapter, v: parse.verse, n: 1, mode: "guided" }}
+            className="inline-flex min-h-11 items-center font-semibold text-primary"
           >
-            {drillIds.length === 1 ? "Drill this lemma" : `Drill the lemmas this passage needs · ${drillIds.length}`}
+            Parse this verse
           </Link>
-        ) : (
-          <Link
-            to="/drill"
-            search={{ set: "passage", from: loop.back }}
-            onClick={() =>
-              savePassagePack({
-                scope: loop.scope,
-                ref: loop.ref,
-                label: lemma.gloss,
-                ids: [...drillIds],
-                back: loop.back,
-              })
-            }
-            className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary"
-          >
-            Drill this lemma
-          </Link>
-        )
-      ) : null}
-      {parse ? (
-        <Link
-          to="/iibs/parse-lab"
-          search={{ book: parse.book, ch: parse.chapter, v: parse.verse, n: 1, mode: "guided" }}
-          className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary"
-        >
-          Parse this verse
-        </Link>
-      ) : null}
+        ) : null}
+      </div>
       {word.morph_note ? <p className="mt-3 text-sm text-muted">{word.morph_note}</p> : null}
       {word.review ? (
         <p className="mt-3 text-sm text-primary">
@@ -402,7 +404,8 @@ export function WlcReading({
     const word = frame.current?.querySelector<HTMLElement>(".ms-picked");
     if (!word) return;
     const rect = word.getBoundingClientRect();
-    const room = window.innerHeight - cardHeight - 12;
+    const cardTop = card.current?.getBoundingClientRect().top;
+    const room = (cardTop && cardTop > 0 ? cardTop : window.innerHeight - cardHeight) - 12;
     if (rect.bottom > room) window.scrollBy({ top: rect.bottom - room, behavior: "smooth" });
   }, [picked, cardHeight]);
 

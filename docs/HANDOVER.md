@@ -334,4 +334,52 @@ Screenshots are from a local production build with auth disabled. No account was
 
 - Each chapter row has the hook `.lab-chapter-row`. In Dark, hover is a transparent underline, and keyboard focus uses the gold outline `#c9a45c`. Light and Dim keep the parchment hover and the deep-green outline.
 
+## Step 2d
+
+Branch: `cursor/step2d-genesis-labels-ec36`
+
+Code commit: `0ce013c` (`0ce013ce31a769c0e17394f50c12cf6a211e5d3d`).
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a, 2b, or 2c. Merge those first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed. `lookupStrong` still returns null when an entry is missing and when the load fails.
+
+### What this branch does
+
+- The lexicon card shows a small spinner with the screen-reader text "Opening the lexicon". After about 4 seconds it adds "Still looking…". After about 10 seconds, or when the load fails, it shows Try again. Try again clears the cached failed chunk and fetches again. A word with no entry still says "No lexicon entry for …".
+- The failed load is its own result, separate from a missing entry.
+- A previous arrow at the first verse or first chapter is a faded ink glyph, `aria-disabled`, and stays focusable. The tip "This is the first verse" or "This is the first chapter" opens on hover and on keyboard focus. The next arrow uses the same treatment at the end of the range. The word-card drill links are unchanged.
+
+### Fixes
+
+- The chapter tip is portaled to `document.body` with a fixed position from the button's rectangle, so the toolbar's overflow row cannot clip it. Each tip is linked with `aria-describedby`.
+- Verse arrows blocked because the chapter has no timings say "Verse-by-verse steps aren't ready for this chapter yet." End-of-range tips stay "This is the first verse", "This is the last verse", and "This is the last chapter".
+- The outline box is gone. A blocked arrow is `text-ink/40` on the ink glyph, which follows each lamp. This reverses the earlier "no reduced opacity" note, by the Curator's decision. A working arrow stays full ink.
+- A failed lexicon load says "The lexicon didn't load." with a deep-green Try again button. The BDB header is inside the ready branch, so it stays hidden while the load has failed. A missing entry still says "No lexicon entry for …".
+- On a phone-width screen the word card starts below the toolbar (`top: 7.25rem`) and ends above the dock, so its top is not clipped.
+- Dark mode only: `html[data-lamp="dark"] .manuscript-light` uses aged vellum `#e8d7b8` for the sheet, the radial highlight, and the inset ring. Hebrew stays `#2a2118` and verse numbers stay `#6d5644`. Unknown words are forced back to `#705848`, because the dark lamp otherwise paints them `#b5a48c`, which is 1.72:1 on this tan. Light and Dim sheets are unchanged. Measured contrast is recorded on the pull request.
+
+After these fixes, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 815 tests, 810 pass, 0 fail, 5 skipped. That is 3 above the 812 baseline on main `2082e72`.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 815 tests, 810 pass, 0 fail, 5 skipped
+
+Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 3 tests above that baseline. The new checks are in `scripts/step2d-genesis.test.mjs`.
+
+Rebased again onto main `1172166` after #285, #286, and #287. On 13 Dec 2026, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 832 tests, 827 pass, 0 fail, 5 skipped.
+
+Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
+
+### Fix round 2
+
+- The phone word card stays anchored at the bottom. The base rule has no top, and its height is capped so the verse stays visible above a short card. The scroll uses the card's real top, so the picked word clears the dock as well as the card. The wide-screen sheet cap is unchanged.
+- Lexicon Try again uses deep green `#2f4a42` and parchment `#f6f1e8`, plus the `.dark-seg-on` hook. The colour rule stays on #285.
+- "Drill the lemmas this passage needs" and "Parse this verse" are separate links, stacked.
+- "The recording did not load." sits in the player bar, in a polite live region, with Try again. Try again reloads the same audio source.
+- The Dark reading panel is `#e2d0b0`. Verse numbers are `#5e4a3a`. Unknown words are `#604c3c`, lighter than the body ink `#2a2118`. The bottom-left shading stop is 0.1. Measured contrast is in the pull request.
+
 Do not merge. The Chairman approves the merge.
