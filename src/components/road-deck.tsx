@@ -246,7 +246,7 @@ export function RoadDeck({
           <SkipBack className="size-6" />
           <span className="sr-only">Previous</span>
         </Button>
-        <Button type="button" size="lg" className="min-h-16" onClick={() => (playing ? halt() : startFrom(iRef.current, true))}>
+        <Button type="button" size="lg" className="min-h-16 dark-seg-on" onClick={() => (playing ? halt() : startFrom(iRef.current, true))}>
           {playing ? <Pause className="size-7" /> : <Play className="size-7" />}
           <span className="ms-2">{playing ? "Pause" : "Play"}</span>
         </Button>
@@ -265,8 +265,10 @@ export function RoadDeck({
               type="button"
               onClick={() => chooseMusic(track.id)}
               className={cn(
-                "min-h-11 rounded-[var(--radius-md)] text-sm font-semibold",
-                music === track.id ? "bg-primary text-primary-foreground" : "bg-parchment text-ink",
+                "min-h-11 rounded-[var(--radius-md)] border text-sm font-semibold",
+                music === track.id
+                  ? "border-transparent bg-primary text-primary-foreground dark-seg-on"
+                  : "border-ink bg-parchment text-ink dark-seg-off",
               )}
             >
               {track.label}

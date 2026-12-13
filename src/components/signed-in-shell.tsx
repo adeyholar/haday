@@ -396,7 +396,7 @@ export function SignedInShell({ children }: { children: ReactNode }) {
               to="/ask"
               aria-label="Ask HaDay"
               title="Ask HaDay"
-              className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground"
+              className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground dark-seg-off"
             >
               <CircleHelp className="size-5" />
             </Link>

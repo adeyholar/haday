@@ -369,7 +369,7 @@ export function WlcPlayer({
               </button>
               <button
                 type="button"
-                className="col-start-1 row-start-1 inline-flex h-11 min-w-11 justify-self-end items-center justify-center rounded-[var(--radius-sm)] px-2 text-sm font-semibold tabular-nums text-ink"
+                className="dark-seg-off col-start-1 row-start-1 inline-flex h-11 min-w-11 justify-self-end items-center justify-center rounded-[var(--radius-sm)] px-2 text-sm font-semibold tabular-nums text-ink"
                 aria-label={`Reading speed, ${rateLabel}`}
                 onClick={() => rememberRate(nextReadRate(rate))}
               >

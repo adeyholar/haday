@@ -74,11 +74,28 @@ test("Level A labels use the vocab count and the listening count", () => {
   assert.match(road, /Listen on the road · Level \$\{room\.level\}/);
   assert.match(road, /The list loops until you stop\. Only \$\{current\.title\} words play\./);
   assert.equal(road.includes("This level repeats"), false);
+  assert.equal(road.includes("This level"), false);
+  assert.equal(road.includes("<Link"), false);
+  assert.match(road, /block text-base text-ink/);
   assert.match(road, /setLabelAsText/);
-  assert.match(road, /to="\/iibs"[\s\S]*This level/);
   assert.equal(/<Panel[^>]*>\s*<Link to="\/iibs"/.test(road), false);
   const deck = read("src/components/road-deck.tsx");
   assert.match(deck, /setLabelAsText \? null/);
+  assert.match(deck, /border-ink bg-parchment text-ink dark-seg-off/);
+  assert.match(deck, /dark-seg-on/);
+  const css = read("src/styles.css");
+  const shared = css.slice(css.indexOf(".seg-tab-on"));
+  assert.match(shared, /html\[data-lamp="dark"\] \.dark-seg-on/);
+  assert.match(shared, /html\[data-lamp="dark"\] \.dark-seg-off/);
+  assert.match(shared, /#f6f1e8/);
+  assert.match(shared, /#2f4a42/);
+  assert.match(shared, /#c9a45c/);
+  assert.equal(shared.includes("var(--color-parchment)"), false);
+  assert.equal(shared.includes("text-parchment"), false);
+  assert.match(read("src/components/iibs-door.tsx"), /seg-tab-on/);
+  assert.match(read("src/components/signed-in-shell.tsx"), /dark-seg-off/);
+  assert.match(read("src/components/wlc-player.tsx"), /dark-seg-off/);
+  assert.match(read("src/components/reading-loop-bar.tsx"), /dark-seg-off/);
 });
 
 test("the Scripture Learn line comes from the week count and the open level", () => {

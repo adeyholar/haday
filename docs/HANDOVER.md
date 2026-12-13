@@ -227,4 +227,12 @@ Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skippe
 
 Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
+### Fix round 2
+
+- The shared Dark control rules live on this branch only, on the named hooks `.seg-tab-on`, `.dark-seg-on`, and `.dark-seg-off`. Parchment in those rules is the literal `#f6f1e8`. Gold is `#c9a45c`. Later pull requests add the hooks to their own controls and do not copy the rules.
+- The selected Scripture tab (Levels, Reading, Reading Lab) uses `.seg-tab-on` in every lamp.
+- The header help button, the reading speed chip, Drill unknowns, the road Play button, and the music chips use the Dark hooks. Unselected music chips have a 1px ink-brown border in Light and Dim.
+- The "This level" link is removed. It only returned to the level list, and that page does not describe this level's words or the loop, so it is not "About this level".
+- The listening count is body text on its own line.
+
 Do not merge. The Chairman approves the merge.

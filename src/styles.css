@@ -1063,3 +1063,21 @@ html[data-lamp="dark"] {
   color-scheme: dark;
 }
 
+/* Selected Scripture tab. Deep green and the literal parchment in every lamp. */
+.seg-tab-on {
+  background-color: #2f4a42;
+  color: #f6f1e8;
+}
+
+/* Shared Dark controls. Parchment here is #f6f1e8. The Dark parchment token is too dark to read. */
+html[data-lamp="dark"] .dark-seg-on {
+  background-color: #2f4a42;
+  color: #f6f1e8;
+  border: 1px solid #c9a45c;
+}
+html[data-lamp="dark"] .dark-seg-off {
+  background-color: transparent;
+  color: #f6f1e8;
+  border: 1px solid #f6f1e8;
+}
+

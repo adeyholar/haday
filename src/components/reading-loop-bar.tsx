@@ -68,7 +68,7 @@ export function ReadingLoopBar({
                   back,
                 })
               }
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
+              className="dark-seg-off inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
             >
               Drill unknowns · {report.unknown.length}
             </Link>
@@ -85,7 +85,7 @@ export function ReadingLoopBar({
                   back,
                 })
               }
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
+              className="dark-seg-off inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-primary px-3 text-sm font-semibold text-primary-foreground"
             >
               Drill unknowns · {report.unknown.length}
             </Link>
