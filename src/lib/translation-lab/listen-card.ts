@@ -1,7 +1,7 @@
 /**
  * Whether the Listen menu may offer /listen/lab.
- * Semester 2 sends that route back to the Grammar home, so the card stays off that menu.
+ * Both semesters may show the card. The flag still has to be on.
  */
-export function showTranslationLabListenCard(term: 1 | 2, labOn: boolean): boolean {
-  return term === 1 && labOn;
+export function showTranslationLabListenCard(_term: 1 | 2, labOn: boolean): boolean {
+  return labOn;
 }

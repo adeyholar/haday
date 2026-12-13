@@ -27,6 +27,7 @@ import {
   chunkWords,
   LAB_PARTICLES,
   LAB_VERSES,
+  labChapterGroups,
   labVerseByRef,
   lookOrderLines,
   shownWord,
@@ -40,6 +41,25 @@ import {
 
 const ROLES: LabRole[] = ["subject", "verb", "object", "particle", "other"];
 const STEPS: LabStep[] = ["read", "chunk", "say", "assemble", "smooth", "look"];
+
+function StepRow({ step }: { step: LabStep }) {
+  return (
+    <ol className="mb-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide">
+      {STEPS.map((name) => {
+        const current = name === step;
+        return (
+          <li
+            key={name}
+            className={current ? "dark-seg-on rounded-[var(--radius-sm)] bg-[#2f4a42] px-2 py-1 text-[#f6f1e8]" : "px-2 py-1 text-ink"}
+            aria-current={current ? "step" : undefined}
+          >
+            {name}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 const NAME = "יהוה";
 
 type DraftMark = { id: string; roles: (LabRole | undefined)[]; particles: string[] };
@@ -106,62 +126,95 @@ function FlowingSentence({ verse }: { verse: LabVerse }) {
 export function OpenLab({ path }: { path: LabPath }) {
   const [ref, setRef] = useState(LAB_VERSES[0]?.ref ?? "");
   const [step, setStep] = useState<LabStep>("read");
+  const [closedChapters, setClosedChapters] = useState<number[]>([]);
+  const [extraOpen, setExtraOpen] = useState<number[]>([]);
   const verse = labVerseByRef(ref);
+  const chapters = labChapterGroups();
+  useEffect(() => {
+    if (!verse) return;
+    setClosedChapters((list) => (list.includes(verse.chapter) ? list.filter((chapter) => chapter !== verse.chapter) : list));
+  }, [verse]);
   if (!verse) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+      <div className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
         <p className="text-sm text-muted">This verse is not in the lab.</p>
-      </main>
+      </div>
     );
   }
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+    <div className="mx-auto w-full max-w-2xl px-5 py-8" data-lab-open="1">
+      {path === "bbh" ? (
+        <Link to="/hub/listen" className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+          ‹ Back
+        </Link>
+      ) : (
+        <Link to="/iibs" className="mb-3 inline-flex min-h-11 items-center font-semibold text-primary">
+          ‹ Back
+        </Link>
+      )}
       <Panel>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Translation lab</p>
         <h1 className="mt-1 font-display text-3xl font-bold text-ink">
           Genesis {verse.chapter}:{verse.verse}
         </h1>
         <p className="mt-2 text-sm text-muted">
-          {path === "bbh" ? "Grammar Path. The gloss stays hidden until you tap." : "English stays hidden until you tap."}{" "}
-          {path === "bbh" ? (
-            <Link to="/listen" className="font-semibold text-primary">
-              Back
-            </Link>
-          ) : (
-            <Link to="/iibs" className="font-semibold text-primary">
-              Back
-            </Link>
-          )}
+          {path === "bbh" ? "Grammar Path. The gloss stays hidden until you tap." : "English stays hidden until you tap."}
         </p>
-        <nav className="mt-4 flex flex-wrap gap-2" aria-label="Verses">
-          {LAB_VERSES.map((item) => {
-            const pressed = item.ref === verse.ref;
+        <nav className="mt-4" aria-label="Verses">
+          {chapters.map((group) => {
+            const expanded = group.chapter === verse.chapter ? !closedChapters.includes(group.chapter) : extraOpen.includes(group.chapter);
+            const label = `Genesis ${group.chapter}`;
+            const listId = `lab-chapter-${group.chapter}`;
             return (
-              <button
-                key={item.ref}
-                type="button"
-                aria-pressed={pressed}
-                className={`min-h-11 rounded-[var(--radius-md)] px-3 text-sm font-semibold ${pressed ? "bg-primary text-primary-foreground" : "bg-surface text-ink shadow-[var(--shadow-border)]"}`}
-                onClick={() => {
-                  setRef(item.ref);
-                  setStep("read");
-                }}
-              >
-                {item.chapter}:{item.verse}
-              </button>
+              <div key={group.chapter} className="mt-3">
+                <h2 className="text-sm font-semibold text-ink">
+                  <button
+                    type="button"
+                    className="lab-chapter-row flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-md)] px-2 font-semibold text-ink hover:bg-[#f6f1e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4a42]"
+                    aria-expanded={expanded}
+                    aria-controls={listId}
+                    onClick={() => {
+                      if (group.chapter === verse.chapter) {
+                        setClosedChapters((list) =>
+                          list.includes(group.chapter) ? list.filter((chapter) => chapter !== group.chapter) : [...list, group.chapter],
+                        );
+                        return;
+                      }
+                      setExtraOpen((list) =>
+                        list.includes(group.chapter) ? list.filter((chapter) => chapter !== group.chapter) : [...list, group.chapter],
+                      );
+                    }}
+                  >
+                    <span aria-hidden="true">{expanded ? "▾" : "▸"}</span>
+                    {label}
+                  </button>
+                </h2>
+                <div id={listId} hidden={!expanded} className="mt-2 flex flex-wrap gap-2">
+                    {group.verses.map((item) => {
+                      const pressed = item.ref === verse.ref;
+                      return (
+                        <button
+                          key={item.ref}
+                          type="button"
+                          aria-pressed={pressed}
+                          className={`min-h-11 rounded-[var(--radius-md)] px-3 text-sm font-semibold ${pressed ? "bg-primary text-primary-foreground" : "bg-surface text-ink shadow-[var(--shadow-border)]"}`}
+                          onClick={() => {
+                            setRef(item.ref);
+                            setStep("read");
+                          }}
+                        >
+                          {item.chapter}:{item.verse}
+                        </button>
+                      );
+                    })}
+                  </div>
+              </div>
             );
           })}
         </nav>
-        <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
-          {STEPS.map((name) => (
-            <li key={name} className={name === step ? "text-primary" : undefined} aria-current={name === step ? "step" : undefined}>
-              {name}
-            </li>
-          ))}
-        </ol>
       </Panel>
       <LabSession key={verse.ref} path={path} verse={verse} onStep={setStep} />
-    </main>
+    </div>
   );
 }
 
@@ -280,6 +333,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
     <>
       {step === "read" ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           <p className="he-verse text-3xl leading-relaxed text-ink" dir="rtl" lang="he">
             {verseHebrew(verse)}
           </p>
@@ -306,7 +360,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
             />
           ) : null}
           <ReadNotes verse={verse} step="read" englishTapped={englishTap !== null} />
-          <Button type="button" className="mt-4" onClick={() => setStep("chunk")}>
+          <Button type="button" className="dark-seg-on mt-4" onClick={() => setStep("chunk")}>
             Mark the chunks
           </Button>
         </Panel>
@@ -314,6 +368,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
 
       {step === "chunk" ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           <p className="text-sm text-muted">
             Mark each word. A maqqef group stays together. Mark{" "}
             {LAB_PARTICLES.map((particle, index) => (
@@ -387,6 +442,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
 
       {step === "say" && sayChunk ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           <p className="he-verse text-3xl text-ink" dir="rtl" lang="he">
             <He>{chunkShown(sayChunk, verse)}</He>
           </p>
@@ -422,6 +478,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
 
       {step === "assemble" ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           <p className="text-sm text-muted">Put the tiles in Hebrew order.</p>
           {path === "iibs" ? (
             <button
@@ -467,6 +524,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
 
       {step === "smooth" ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           <p className="text-sm text-muted">Put the smooth wordings in Hebrew order.</p>
           {path === "iibs" ? (
             <button
@@ -523,6 +581,7 @@ function LabSession({ path, verse, onStep }: { path: LabPath; verse: LabVerse; o
 
       {step === "look" ? (
         <Panel className="mt-4">
+          <StepRow step={step} />
           {path === "iibs" ? (
             <button
               type="button"

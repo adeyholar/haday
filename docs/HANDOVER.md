@@ -286,4 +286,52 @@ Screenshots are from a local production build with auth disabled. No account was
 
 - The test no longer asserts that `styles.css` lacks `.dark-seg-on`. That rule lands from #285 on rebase.
 
+## Step 2c
+
+Branch: `cursor/step2c-drill-translation-lab-ec36`
+
+Code commit: `4ae7be5` (`4ae7be5b6193b3fc4fe8ce64dfc8b0cf627ea637`).
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped). This branch does not include steps 2a or 2b. Merge those first, then rebase this branch.
+
+Nothing was merged. Nothing was deployed. No verse text, gloss, or grading was changed.
+
+### What this branch does
+
+- An empty Drill page, Grammar and Scripture, sits on a parchment panel and says "Nothing to drill yet. Tap a word you don't know in the Reading Lab and it will wait for you here."
+- "Open Genesis 1" and "Choose a chapter" show only when the open term is Semester 1 and the student is not in the hall. Scripture goes to `/iibs/wlc`. Grammar goes to `/listen/read`. Semester 2 does not get those buttons. Grammar still has "Study set". Scripture still has "Back to the reading" when a return path is set.
+- Semester 2 outside the hall may open exactly `/listen/lab`. The hall still sends that path to `/bbh`. `/listen/read` stays closed for Semester 2.
+- The Listen hub shows the Translation Lab card in Semester 2 when the flag is on. The line is "Translate Genesis verse by verse."
+- The lab lists 194 verses in 29 chapter groups. Only the open chapter is expanded until its heading opens the others. There is no Continue button. The six-step row still marks the current step. The inner `<main>` elements are `<div>` elements. No fourth Scripture tab and no Learn link on the lab page.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 816 tests, 811 pass, 0 fail, 5 skipped
+
+Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 4 tests above that baseline.
+
+Rebased again onto main `c8fefc8` after #285 and #286. On 13 Dec 2026, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 829 tests, 824 pass, 0 fail, 5 skipped.
+
+Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
+
+### Fixes
+
+- The lab's only back link is "‹ Back" at the top left. The Grammar lab goes to /hub/listen. The Scripture lab goes to /iibs.
+- Each chapter heading is its own disclosure. The open verse's chapter starts expanded. No lab position is saved (the verse is React state only), so the Continue button stays out.
+- The current step has a deep-green fill (`#2f4a42`, parchment text) and sits inside the work card. The colour is literal so Dark mode does not turn it sage.
+- An empty Grammar Drill page links "‹ Practice" to /hub/practice, and the old Study set link is "Open the study set". An empty Scripture Drill page links "‹ Reading Lab" to the reading when `back` is set, otherwise /iibs/wlc. That replaces "Back to the reading".
+
+### Fix round 2
+
+- Each chapter heading shows ▸ when closed and ▾ when open, with a parchment hover and a deep-green focus outline. Each heading keeps its own aria-expanded and aria-controls.
+- The empty Grammar Drill no longer renders StudyMenu. The top-left "‹ Practice" link stays. StudyMenu remains on a sitting that has words.
+- The current step and "Mark the chunks" carry `.dark-seg-on`. The colour rules stay on #285.
+
+### Fix round 3
+
+- Each chapter row has the hook `.lab-chapter-row`. In Dark, hover is a transparent underline, and keyboard focus uses the gold outline `#c9a45c`. Light and Dim keep the parchment hover and the deep-green outline.
+
 Do not merge. The Chairman approves the merge.

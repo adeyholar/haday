@@ -1091,3 +1091,12 @@ html[data-lamp="dark"] .dark-seg-off {
   border: 1px solid #f6f1e8;
 }
 
+/* Dark chapter rows. Cream hover and the deep-green outline disappear against this lamp. */
+html[data-lamp="dark"] .lab-chapter-row:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+html[data-lamp="dark"] .lab-chapter-row:focus-visible {
+  outline-color: #c9a45c;
+}
+

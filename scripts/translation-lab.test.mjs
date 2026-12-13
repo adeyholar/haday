@@ -12,8 +12,9 @@ const jiti = createJiti(import.meta.url, { alias: { "@": join(root, "src") } });
 const { translationLabFlagOn } = await jiti.import(join(root, "src/lib/translation-lab/flag.ts"));
 const { showTranslationLabListenCard } = await jiti.import(join(root, "src/lib/translation-lab/listen-card.ts"));
 const { LAB_CREDITS, ADONAI_NOTE } = await jiti.import(join(root, "src/lib/translation-lab/credits.ts"));
-const { GEN_1_3, LAB_VERSES, LAB_PARTICLES, chunkHebrew, verseHebrew, maqafGroups, hasDivineName, shownWord, lookOrderLines } =
+const { GEN_1_3, LAB_VERSES, LAB_PARTICLES, chunkHebrew, verseHebrew, maqafGroups, hasDivineName, shownWord, lookOrderLines, labChapterGroups } =
   await jiti.import(join(root, "src/lib/translation-lab/verse.ts"));
+const { secondTermBlock } = await jiti.import(join(root, "src/lib/path.ts"));
 const {
   gradeChunks,
   gradeSay,
@@ -68,12 +69,54 @@ test("the lab flag is off unless the build turns it on", () => {
 test("the listen menu shows the lab card only while the flag is on", () => {
   assert.equal(showTranslationLabListenCard(1, true), true);
   assert.equal(showTranslationLabListenCard(1, false), false);
-  assert.equal(showTranslationLabListenCard(2, true), false);
+  assert.equal(showTranslationLabListenCard(2, true), true);
+  assert.equal(showTranslationLabListenCard(2, false), false);
   const hub = readFileSync(join(root, "src/components/path-hub.tsx"), "utf8");
   assert.match(hub, /title: "Translation Lab"/);
   assert.match(hub, /to: "\/listen\/lab"/);
-  assert.match(hub, /line: "Translate Genesis 1:3 word by word\."/);
+  assert.match(hub, /line: "Translate Genesis verse by verse\."/);
   assert.match(hub, /showTranslationLabListenCard\(term, translationLabEnabled\(\)\)/);
+});
+
+test("Semester 2 may open the lab page and not the reader", () => {
+  assert.equal(secondTermBlock("/listen/lab", 2), null);
+  assert.equal(secondTermBlock("/listen/lab", 2, true), "/bbh");
+  assert.equal(secondTermBlock("/listen/read/Gen/1", 2), "/bbh");
+  assert.equal(secondTermBlock("/listen/read", 2), "/bbh");
+  assert.equal(secondTermBlock("/listen", 2), "/bbh");
+  assert.equal(secondTermBlock("/hub/listen", 2), null);
+});
+
+test("the lab groups 194 verses into 29 chapters and has no continue button", () => {
+  const groups = labChapterGroups(LAB_VERSES);
+  assert.equal(groups.length, 29);
+  assert.equal(groups.reduce((sum, group) => sum + group.verses.length, 0), 194);
+  assert.equal(groups[0].chapter, 1);
+  assert.equal(groups[28].chapter, 29);
+  const open = readFileSync(join(root, "src/components/translation-lab-open.tsx"), "utf8");
+  assert.match(open, /labChapterGroups/);
+  assert.match(open, /Genesis \$\{group\.chapter\}/);
+  assert.match(open, /aria-expanded=\{expanded\}/);
+  assert.match(open, /aria-controls=\{listId\}/);
+  assert.match(open, /expanded \? "▾" : "▸"/);
+  assert.match(open, /hover:bg-\[#f6f1e8\]/);
+  assert.match(open, /focus-visible:outline-\[#2f4a42\]/);
+  assert.match(open, /lab-chapter-row/);
+  const css = readFileSync(join(root, "src/styles.css"), "utf8");
+  assert.match(css, /html\[data-lamp="dark"\] \.lab-chapter-row:hover \{[^}]*background: transparent;[^}]*text-decoration: underline;/);
+  assert.match(css, /html\[data-lamp="dark"\] \.lab-chapter-row:focus-visible \{[^}]*outline-color: #c9a45c;/);
+  assert.match(open, /dark-seg-on/);
+  assert.match(open, /setExtraOpen/);
+  assert.match(open, /‹ Back/);
+  assert.match(open, /to="\/hub\/listen"/);
+  assert.match(open, /bg-\[#2f4a42\] px-2 py-1 text-\[#f6f1e8\]/);
+  assert.match(open, /aria-current=\{current \? "step" : undefined\}/);
+  assert.equal(open.includes("Continue: Genesis"), false);
+  assert.equal(open.includes('to="/listen"'), false);
+  assert.equal(open.includes("<main"), false);
+  const page = readFileSync(join(root, "src/components/translation-lab.tsx"), "utf8");
+  assert.equal(page.includes("<main"), false);
+  assert.match(page, /data-lab-open/);
 });
 
 test("the manuscript desk and the Scripture reader are untouched", () => {
