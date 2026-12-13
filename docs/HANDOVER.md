@@ -235,4 +235,8 @@ Screenshots are from a local production build with auth disabled. No account was
 - The "This level" link is removed. It only returned to the level list, and that page does not describe this level's words or the loop, so it is not "About this level".
 - The listening count is body text on its own line.
 
+### Fix round 3
+
+- The road count breaks after "listening words." The level-count sentence starts on the next line, still at body size.
+
 Do not merge. The Chairman approves the merge.

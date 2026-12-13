@@ -46,7 +46,11 @@ function IibsRoadPage() {
       onSet={() => {}}
       blurb={(current) => (
         <>
-          <span className="block text-base text-ink">{`${current.title} · ${current.items.length} listening words. ${levelWords} in the level; repeats removed for listening.`}</span>
+          <span className="block text-base text-ink">
+            {`${current.title} · ${current.items.length} listening words.`}
+            <br />
+            {`${levelWords} in the level; repeats removed for listening.`}
+          </span>
           <span className="mt-2 block">{`Hebrew, then the plural when there is one, then the meaning. The list loops until you stop. Only ${current.title} words play.`}</span>
         </>
       )}

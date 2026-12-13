@@ -77,6 +77,7 @@ test("Level A labels use the vocab count and the listening count", () => {
   assert.equal(road.includes("This level"), false);
   assert.equal(road.includes("<Link"), false);
   assert.match(road, /block text-base text-ink/);
+  assert.match(road, /listening words\.`\}\s*<br \/>/);
   assert.match(road, /setLabelAsText/);
   assert.equal(/<Panel[^>]*>\s*<Link to="\/iibs"/.test(road), false);
   const deck = read("src/components/road-deck.tsx");
