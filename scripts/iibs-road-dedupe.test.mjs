@@ -233,3 +233,11 @@ test("Level A cards without their own recording stay on that word", () => {
   assert.equal(cardAt(list, "A", 12, 9).heVoiceId, "ke");
   assert.equal(cardAt(list, "A", 12, 10).heVoiceId, "le");
 });
+
+test("the all road list builds from the spelling index", () => {
+  const start = performance.now();
+  const list = iibsRoadList("all");
+  const ms = performance.now() - start;
+  assert.equal(list.length, 1654);
+  assert.ok(ms < 200, `all list took ${ms.toFixed(1)} ms`);
+});

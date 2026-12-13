@@ -469,14 +469,18 @@ Inflected clips, for the Tutor. These cards go to the device voice because the o
 
 The pull request lists every card whose `heVoiceId` gains or changes, for A–E and "all", with the old id, the new id, and which source plays.
 
+### Spelling index
+
+Each vocabulary word's pointed-spelling key is computed once when the module loads, and a card looks that key up. The cards and the audio ids are the same as the first commit on this branch. On this machine the "all" list went from about 1031 ms to 18 ms. A test fails if that build takes 200 ms or more.
+
 ### Tests actually run
 
 On 13 Dec 2026, in `/agent/repos/haday`, on this branch:
 
 - `npm run typecheck` — exit 0
-- `node --test scripts/*.test.mjs` — 837 tests, 832 pass, 0 fail, 5 skipped
+- `node --test scripts/*.test.mjs` — 838 tests, 833 pass, 0 fail, 5 skipped
 
-The baseline on main `f6d4f12` was 832 tests, 827 pass, 0 fail, 5 skipped. This branch adds 5 tests in `scripts/iibs-road-dedupe.test.mjs`. Level A is locked at 480. `said.heVoiceId` is still `amar`.
+The baseline on main `f6d4f12` was 832 tests, 827 pass, 0 fail, 5 skipped. This branch adds 6 tests in `scripts/iibs-road-dedupe.test.mjs`, including the 200 ms limit on the "all" list. Level A is locked at 480. `said.heVoiceId` is still `amar`. The card snapshot after the spelling index matched the snapshot from `2830056`.
 
 Screenshots are from a local production build with auth disabled (`VITE_AUTH_ENABLED=false`). No account was created. The before shot is this branch's parent, main at `f6d4f12`, and shows 453 with the repeats note. The after shot shows "Level A · 480 listening words." and no repeats note.
 
