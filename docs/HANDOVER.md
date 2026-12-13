@@ -277,4 +277,9 @@ Screenshots are from a local production build with auth disabled. No account was
 - Dim hub and special-set cards use a cream fill, `#f6f1e4`, on `.dim-cream-card` only. The `--color-card` token stays `#ddd4c4`. The framed-text check now expects that class on the guide panel.
 - The Quiz and Drill toggles, and the Start link, use the literal deep green `#2f4a42`, parchment `#f6f1e8`, and ink brown `#1c1814`. Dark mode's primary token is sage, so the tokens would have flipped the selected state.
 
+### Fix round 2
+
+- The Quiz and Drill toggles and the Start link carry `.dark-seg-on` and `.dark-seg-off`. The colour rules stay on #285. This branch does not copy them.
+- On Semester 2 hubs, "How this room works" is a slim row with a ▸ chevron, the same mark the Play hub already shows.
+
 Do not merge. The Chairman approves the merge.

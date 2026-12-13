@@ -219,10 +219,10 @@ export function PathHub({ kind }: { kind: HubKind }) {
           </Fragment>
         ))}
       </ul>
-      <Panel className="dim-cream-card mt-4 text-sm">
+      <Panel className={term === 2 ? "dim-cream-card mt-4 px-4 py-1 text-sm" : "dim-cream-card mt-4 text-sm"}>
         <Link to="/guide" className="inline-flex min-h-11 w-full items-center justify-between font-semibold text-primary">
           How this room works
-          {kind === "play" ? <span aria-hidden="true">▸</span> : null}
+          {kind === "play" || term === 2 ? <span aria-hidden="true">▸</span> : null}
         </Link>
       </Panel>
     </>

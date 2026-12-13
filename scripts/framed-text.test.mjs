@@ -9,7 +9,10 @@ function read(path) {
 test("hub titles and the public return sit in the card panel", () => {
   const hub = read("src/components/path-hub.tsx");
   assert.match(hub, /<Panel className="mb-4">\s*<p className="text-xs font-semibold uppercase tracking-\[0\.16em\] text-primary">Grammar Path<\/p>\s*<h1/);
-  assert.match(hub, /<Panel className="dim-cream-card mt-4 text-sm">\s*<Link to="\/guide"/);
+  assert.match(hub, /dim-cream-card mt-4 text-sm/);
+  assert.match(hub, /dim-cream-card mt-4 px-4 py-1 text-sm/);
+  assert.match(hub, /kind === "play" \|\| term === 2 \? <span aria-hidden="true">▸<\/span>/);
+  assert.match(hub, /<Link to="\/guide"/);
   const learn = read("src/routes/iibs/learn.tsx");
   assert.match(learn, /<Panel className="mb-4">\s*<p className="text-xs font-semibold uppercase tracking-\[0\.16em\] text-primary">Scripture Path<\/p>\s*<h1/);
   for (const file of ["src/routes/legal.tsx", "src/routes/credits.tsx"]) {
