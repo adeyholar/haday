@@ -162,6 +162,16 @@ export function WlcPlayer({
     el.src = src;
   }
 
+  function retryRecording() {
+    const el = audioRef.current;
+    if (!el) return;
+    el.pause();
+    el.removeAttribute("src");
+    attachSrc(el);
+    el.load();
+    setMissing(false);
+  }
+
   function seekTo(el: HTMLAudioElement, time: number): boolean {
     if (!(time > 0)) return true;
     if (el.readyState < 1 || !Number.isFinite(el.duration) || el.duration <= 0) {
@@ -400,9 +410,20 @@ export function WlcPlayer({
               onStep={() => stepVerse(1)}
             />
           </div>
+          {missing ? (
+            <div className="flex items-center justify-between gap-2 px-1 py-1" aria-live="polite">
+              <p className="text-sm text-ink">The recording did not load.</p>
+              <button
+                type="button"
+                className="min-h-11 rounded-[var(--radius-md)] bg-[#2f4a42] px-3 text-sm font-semibold text-[#f6f1e8]"
+                onClick={retryRecording}
+              >
+                Try again
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
-      {missing ? <span className="px-3 pb-1 text-sm text-muted">The recording did not load.</span> : null}
       <audio
         ref={audioRef}
         preload="metadata"

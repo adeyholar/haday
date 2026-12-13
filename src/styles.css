@@ -387,10 +387,9 @@ html {
 .wlc-card {
   position: fixed;
   inset-inline: 0;
-  top: 7.25rem;
   bottom: calc(var(--nav-h) + var(--dock-h, 0px));
   z-index: 40;
-  max-height: none;
+  max-height: min(55dvh, 26rem, calc(100dvh - 7.25rem - var(--nav-h) - var(--dock-h, 0px)));
   margin: 0;
   padding: 0 0.5rem 0.5rem;
   overflow-y: auto;
@@ -531,22 +530,25 @@ html {
 }
 /* Dark lamp only. Aged vellum so the cream sheet does not glare. Ink stays the literal browns, not --color-ink. */
 html[data-lamp="dark"] .manuscript-light {
-  background-color: #e8d7b8;
+  background-color: #e2d0b0;
   background-image:
     linear-gradient(to left, rgba(92, 58, 24, 0.16), transparent 18px),
-    radial-gradient(ellipse at 50% 0%, rgba(196, 164, 112, 0.28), transparent 58%),
-    radial-gradient(ellipse at 0% 100%, rgba(120, 84, 40, 0.2), transparent 42%),
+    radial-gradient(ellipse at 50% 0%, rgba(226, 208, 176, 0.35), transparent 58%),
+    radial-gradient(ellipse at 0% 100%, rgba(120, 84, 40, 0.1), transparent 42%),
     repeating-linear-gradient(0deg, rgba(90, 60, 30, 0.035) 0 1px, transparent 1px 4px);
   box-shadow:
     inset 0 0 0 1px rgba(92, 58, 24, 0.38),
-    inset 0 0 0 6px #e8d7b8,
+    inset 0 0 0 6px #e2d0b0,
     inset 0 0 0 7px rgba(92, 58, 24, 0.5),
     0 18px 36px -22px rgba(48, 32, 12, 0.55);
 }
-/* The dark lamp paints unknown words cream. On this tan sheet they stay the literal brown. */
+html[data-lamp="dark"] .manuscript-light .ms-verse-no {
+  color: #5e4a3a;
+}
+/* The dark lamp paints unknown words cream. On this tan they stay a brown lighter than the body ink. */
 html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown,
 html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown .ms-word-face {
-  color: #705848;
+  color: #604c3c;
 }
 .manuscript-dim {
   color: #f3e7d4;

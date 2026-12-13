@@ -372,4 +372,12 @@ Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skippe
 
 Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
+### Fix round 2
+
+- The phone word card stays anchored at the bottom. The base rule has no top, and its height is capped so the verse stays visible above a short card. The wide-screen sheet cap is unchanged.
+- Lexicon Try again uses deep green `#2f4a42` and parchment `#f6f1e8`, plus the `.dark-seg-on` hook. The colour rule stays on #285.
+- "Drill the lemmas this passage needs" and "Parse this verse" are separate links, stacked.
+- "The recording did not load." sits in the player bar, in a polite live region, with Try again. Try again reloads the same audio source.
+- The Dark reading panel is `#e2d0b0`. Verse numbers are `#5e4a3a`. Unknown words are `#604c3c`, lighter than the body ink `#2a2118`. The bottom-left shading stop is 0.1. Measured contrast is in the pull request.
+
 Do not merge. The Chairman approves the merge.

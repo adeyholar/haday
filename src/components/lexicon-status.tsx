@@ -64,7 +64,7 @@ export function LexiconStatus({
         <p className="mt-2 text-sm text-ink">The lexicon didn't load.</p>
         <button
           type="button"
-          className="mt-2 min-h-11 rounded-[var(--radius-md)] bg-primary px-4 font-semibold text-primary-foreground"
+          className="dark-seg-on mt-2 min-h-11 rounded-[var(--radius-md)] bg-[#2f4a42] px-4 font-semibold text-[#f6f1e8]"
           onClick={() => {
             clearStrongLoad(id);
             setAttempt((current) => current + 1);
