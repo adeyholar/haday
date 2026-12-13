@@ -383,3 +383,101 @@ Screenshots are from a local production build with auth disabled. No account was
 - The Dark reading panel is `#e2d0b0`. Verse numbers are `#5e4a3a`. Unknown words are `#604c3c`, lighter than the body ink `#2a2118`. The bottom-left shading stop is 0.1. Measured contrast is in the pull request.
 
 Do not merge. The Chairman approves the merge.
+
+## Road listening list dedupe
+
+Branch: `cursor/road-dedupe-pointed-6fd1`
+
+Code commit: `2830056` (`283005612a0011537dc08fe7097e72a6abb9a5ec`). This note follows that commit.
+
+Started from `origin/main` at `f6d4f12` (`f6d4f124abca5ef9ff302d012557bde5309094ef`), after step 2 PRs #285, #286, #287, and #288. The kicker assertion in `scripts/iibs-road.test.mjs` already read "Listen on the road" on that main, so it was left as step 2a wrote it.
+
+Nothing was merged. Nothing was deployed. Lesson data, `src/lib/listen.ts`, audio files, the neural manifest, and `vocab-clips.json` were not edited.
+
+### Findings
+
+The road list treated two words as the same when they shared consonants, because the dedupe key and the audio lookup both used `foldFinals(lettersOnly(...))`. Level A had 481 words in the lessons and 453 on the road. Some kept cards played another word's recording.
+
+Pointed form (NFC, cantillation U+0591–U+05AF removed, vowel points kept) plus the road gloss gives one card per different word. The two Baal rows in Level A share a pointed form and one gloss is "Baal"; they become one road card, "owner, lord, husband; Baal". That pair is found from the lesson data. `src/lib/iibs-vocab.ts` is unchanged.
+
+E 28.7 still drops because its gloss is empty after `roadGloss`. B keeps one true repeat (the same pointed form and the same gloss twice). "All" dedupes across levels with one shared set, so it is 1654 rather than the sum of the levels (1658).
+
+A clip id is used only when the recording that would actually play is that card's word. A neural Hebrew clip counts when the vocab pointed form matches. An Open Hebrew Bible lemma clip counts only when its `he` matches under the same spelling rules. An id with neither counts, because it can only play a server clip for its own id or the device voice. `azar` and `sipper` do not count: their Open Hebrew Bible clips say a different word, and they have no neural clip. Dagesh or mappiq may differ only for `attah-now`. Holam and vav code-point order is the same word. Meteg is ignored. No other difference is ignored.
+
+Road card ids `iibs-a-N` are counters, so the extra cards renumber them. The only thing keyed to them is the saved road position (`listen.ts` `POS_KEY`, an index in localStorage). A returning listener may resume a few cards off. That is acceptable.
+
+### Decisions
+
+- Dedupe key is the pointed form plus `roadGloss`. The first row in lesson order is kept. An empty gloss is still dropped.
+- The Baal merge is only on the road card. The gloss is the owner's road gloss, then "; Baal".
+- The same `one()` path applies to B–E and "all".
+- Audio candidates are the full `VOCAB` list, not only `bbhVocab()`, so chapter 20 ids such as `bara` and `or` can match. `hebrewAlts` are not used. " / " spellings and comma spellings are tried, and a trailing hyphen is ignored, so the prefixes keep `be`, `ke`, and `le`.
+- Preference when two ids match: `bbhVocab()` first, then a neural Hebrew clip, then vocab-list order. The two Level A "with" and direct-object cards share `et-with`. The merged Baal card uses `baal`. The Level A "now" card (14.13) keeps `attah-now`.
+- If no candidate's playing clip is the card's own word, `heVoiceId` is undefined and the device voice speaks the card.
+- The road blurb no longer says that repeats were removed. It shows "Level A · {N} listening words." with N from `current.items.length`.
+
+Road note wording needs The Curator · Design Critic review; the note was removed and only the plain count is shown.
+
+### Counts
+
+| List | Before | After |
+| --- | --- | --- |
+| A | 453 | 480 |
+| B | 282 | 299 |
+| C | 293 | 300 |
+| D | 291 | 300 |
+| E | 271 | 279 |
+| all | 1436 | 1654 |
+
+Cards with no id of their own (`heVoiceId` undefined). Before, every assigned id had a neural or Open Hebrew Bible clip in the repo, so the "device voice unless a server clip exists" count was the same as the undefined count.
+
+| List | Undefined before | Undefined after | Device unless a server clip exists, after |
+| --- | --- | --- | --- |
+| A | 208 of 453 | 179 of 480 | 196 of 480 |
+| B | 233 of 282 | 255 of 299 | 269 of 299 |
+| C | 268 of 293 | 271 of 300 | 284 of 300 |
+| D | 272 of 291 | 288 of 300 | 294 of 300 |
+| E | 256 of 271 | 268 of 279 | 275 of 279 |
+| all | 1156 of 1436 | 1257 of 1654 | 1314 of 1654 |
+
+Admin clips stored on the server were not checked. An id with no neural clip and no Open Hebrew Bible clip plays a server clip if one exists, otherwise the device voice.
+
+### Device voice
+
+Level A cards with no recording of their own. Hebrew and gloss are the road card, read from the lesson data.
+
+- A 6.16 they (f.): `heVoiceId` undefined
+- A 13.14 hair: `heVoiceId` undefined
+- A 17.7 he slaughtered for sacrifice: `zabah` (no neural clip and no Open Hebrew Bible clip; server clip if one exists, otherwise device voice)
+- A 20.9 womb: `heVoiceId` undefined
+- A 28.3 inward part, midst: `heVoiceId` undefined
+- A 30.4 keeper: `heVoiceId` undefined
+- A 30.1 help, support: `heVoiceId` undefined (the `azar` clip is the verb, not this noun)
+- A 6.6 animal, living thing: was `hayah-live`, now undefined
+- A 10.14 he counted: was `sefer`, now `saphar` (no repo clip; server clip if one exists, otherwise device voice)
+- A 16.1 maid, handmaid: was `ammah`, now undefined
+- A 24.8 he helped: `heVoiceId` undefined (`azar` does not count)
+
+B–E cards that lose a wrong clip and have none of their own, including B 14.10 "he recounted, he told" (was `sefer`, now undefined):
+
+- B 2.6 Sheol was `saul`; B 3.8 strong was `hazaq`; B 6.9 he was sated was `sheba`; B 8.6 he was hostile was `oyeb`; B 10.6 hither was `hinneh`; B 11.9 peace-offering was `shillem`; B 12.7 he blessed was `barak`; B 14.6 he filled was `male`; B 14.10 he recounted was `sefer`; B 15.7 he made atonement was `kipper`; B 15.9 he sent away was `shalach`; B 16.2 hair was `shaar`; B 16.10 he consecrated was `qodesh`; B 17.1 bride was `kalah`; B 19.1 bed was `matteh`; B 24.3 scarlet was `sheni`; B 24.10 he spied was `regel`; B 25.2 leaf was `olah`; B 28.7 eight was `shemoneh`; B 30.1 oath was `elleh`; B 30.8 he sowed was `zera`
+- C 2.1 knee was `barak`; C 3.6 from was `maal`; C 5.8 he approached was `nagash`; C 7.8 he trod was `derek`; C 13.6 riches was `eser`; C 14.10 he was straight was `yashar`; C 18.8 he put was `shem`; C 18.10 he sang was `sar`; C 19.8 he quarreled was `rab`; C 21.7 he brought news was `basar`; C 22.3 beloved was `david`; C 22.10 he rejoiced was `shesh`; C 27.5 wickedness was `rasha`
+- D 1.8 he let live was `hayah-live`; D 2.4 fullness was `male`; D 4.1 dryness was `hereb`; D 5.3 memory was `zakar-v`; D 6.2 sin was `hata`; D 7.1 fire offering was `ishah`; D 8.1 delight was `haphets`; D 8.3 Asher was `asher`; D 13.1 safety was `batah`; D 15.7 he delayed was `achar`; D 26.1 saying was `amar`; D 28.2 pool was `berakah`; D 29.3 sleep was `shanah`
+- E 1.1 food was `akol`; E 2.3 beard was `zaqen`; E 3.8 he came was `attah`; E 4.8 cloak was `solomon`; E 6.4 plague was `dabar`; E 8.6 he walked about was `halak`; E 8.9 he acted treacherously was `maal`; E 12.4 yoke was `al`; E 18.4 edict was `katab`; E 19.9 he lifted was `natan-nasa`; E 20.4 gatekeeper was `shaar`; E 23.3 rightness was `yashar`
+
+Inflected clips, for the Tutor. These cards go to the device voice because the only matching id has no neural clip and its Open Hebrew Bible clip is an inflected form, not the vocab form: A 22.4 "he stole" (`ganab`) and A 24.4 "he grew, he became great" (`gadal`). `sabal`, `yahal`, and `laham` were not the only candidate of any device-voice card.
+
+The pull request lists every card whose `heVoiceId` gains or changes, for A–E and "all", with the old id, the new id, and which source plays.
+
+### Tests actually run
+
+On 13 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 837 tests, 832 pass, 0 fail, 5 skipped
+
+The baseline on main `f6d4f12` was 832 tests, 827 pass, 0 fail, 5 skipped. This branch adds 5 tests in `scripts/iibs-road-dedupe.test.mjs`. Level A is locked at 480. `said.heVoiceId` is still `amar`.
+
+Screenshots are from a local production build with auth disabled (`VITE_AUTH_ENABLED=false`). No account was created. The before shot is this branch's parent, main at `f6d4f12`, and shows 453 with the repeats note. The after shot shows "Level A · 480 listening words." and no repeats note.
+
+Do not merge. The Chairman approves the merge.
