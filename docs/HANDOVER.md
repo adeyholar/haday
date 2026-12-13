@@ -282,4 +282,8 @@ Screenshots are from a local production build with auth disabled. No account was
 - The Quiz and Drill toggles and the Start link carry `.dark-seg-on` and `.dark-seg-off`. The colour rules stay on #285. This branch does not copy them.
 - On Semester 2 hubs, "How this room works" is a slim row with a ▸ chevron, the same mark the Play hub already shows.
 
+### Fix round 3
+
+- The test no longer asserts that `styles.css` lacks `.dark-seg-on`. That rule lands from #285 on rebase.
+
 Do not merge. The Chairman approves the merge.

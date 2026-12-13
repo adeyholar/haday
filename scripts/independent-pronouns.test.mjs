@@ -105,7 +105,6 @@ test("each special set toggles Quiz or Drill and starts with a link", () => {
   assert.match(src, /✓ Drill/);
   assert.match(src, /dark-seg-on/);
   assert.match(src, /dark-seg-off/);
-  assert.equal(readFileSync(new URL("src/styles.css", root), "utf8").includes(".dark-seg-on"), false);
   const quizLink = src.slice(src.indexOf('to="/quiz"'), src.indexOf("Start quiz"));
   assert.equal(quizLink.includes("aria-pressed"), false);
   const desk = readFileSync(new URL("src/components/wlc-desk.tsx", root), "utf8");
