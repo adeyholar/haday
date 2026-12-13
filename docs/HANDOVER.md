@@ -328,4 +328,8 @@ Screenshots are from a local production build with auth disabled. No account was
 - The empty Grammar Drill no longer renders StudyMenu. The top-left "‹ Practice" link stays. StudyMenu remains on a sitting that has words.
 - The current step and "Mark the chunks" carry `.dark-seg-on`. The colour rules stay on #285.
 
+### Fix round 3
+
+- Each chapter row has the hook `.lab-chapter-row`. In Dark, hover is a transparent underline, and keyboard focus uses the gold outline `#c9a45c`. Light and Dim keep the parchment hover and the deep-green outline.
+
 Do not merge. The Chairman approves the merge.

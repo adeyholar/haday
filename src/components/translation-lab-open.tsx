@@ -170,7 +170,7 @@ export function OpenLab({ path }: { path: LabPath }) {
                 <h2 className="text-sm font-semibold text-ink">
                   <button
                     type="button"
-                    className="flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-md)] px-2 font-semibold text-ink hover:bg-[#f6f1e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4a42]"
+                    className="lab-chapter-row flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-md)] px-2 font-semibold text-ink hover:bg-[#f6f1e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f4a42]"
                     aria-expanded={expanded}
                     aria-controls={listId}
                     onClick={() => {

@@ -101,6 +101,10 @@ test("the lab groups 194 verses into 29 chapters and has no continue button", ()
   assert.match(open, /expanded \? "▾" : "▸"/);
   assert.match(open, /hover:bg-\[#f6f1e8\]/);
   assert.match(open, /focus-visible:outline-\[#2f4a42\]/);
+  assert.match(open, /lab-chapter-row/);
+  const css = readFileSync(join(root, "src/styles.css"), "utf8");
+  assert.match(css, /html\[data-lamp="dark"\] \.lab-chapter-row:hover \{[^}]*background: transparent;[^}]*text-decoration: underline;/);
+  assert.match(css, /html\[data-lamp="dark"\] \.lab-chapter-row:focus-visible \{[^}]*outline-color: #c9a45c;/);
   assert.match(open, /dark-seg-on/);
   assert.match(open, /setExtraOpen/);
   assert.match(open, /‹ Back/);
