@@ -128,7 +128,7 @@ function shellTabs(room: "scripture" | "grammar" | "home-only", pathname: string
 function moreItems(admin: boolean, iibsSide: boolean): NavItem[] {
   const items: NavItem[] = [
     { to: "/account", label: "Account", hint: "Sign-in methods", icon: KeyRound },
-    { to: "/ideas", label: "Suggest a feature", hint: "Class inventory", icon: Lightbulb },
+    { to: "/ideas", label: "Suggest a feature", icon: Lightbulb },
   ];
   if (!iibsSide) {
     items.push({ to: "/leaderboard", label: "Leaderboard", hint: "Class standings", icon: Medal });
@@ -396,7 +396,7 @@ export function SignedInShell({ children }: { children: ReactNode }) {
               to="/ask"
               aria-label="Ask HaDay"
               title="Ask HaDay"
-              className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground"
+              className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground dark-seg-off"
             >
               <CircleHelp className="size-5" />
             </Link>

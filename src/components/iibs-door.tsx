@@ -27,7 +27,7 @@ export function useIibsRoom() {
 export function ScriptureTabs({ active, compact = false }: { active: "levels" | "lab" | "parse"; compact?: boolean }) {
   const face = (on: boolean) =>
     `flex min-h-11 items-center justify-center rounded-[var(--radius-md)] px-2 text-xs font-semibold ${
-      on ? "bg-ink text-parchment" : "text-muted"
+      on ? "seg-tab-on" : "text-muted"
     }`;
   if (compact) {
     return (
@@ -46,7 +46,7 @@ export function ScriptureTabs({ active, compact = false }: { active: "levels" | 
   }
   const wide = (on: boolean) =>
     `flex min-h-11 items-center justify-center rounded-[var(--radius-lg)] px-3 text-sm font-semibold ${
-      on ? "bg-ink text-parchment" : "text-muted"
+      on ? "seg-tab-on" : "text-muted"
     }`;
   return (
     <div className="mb-4 grid grid-cols-3 gap-1 rounded-[var(--radius-xl)] bg-card p-1 shadow-[var(--shadow-border)]" role="tablist" aria-label="Scripture Path">

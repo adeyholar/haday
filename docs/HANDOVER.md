@@ -183,3 +183,60 @@ Open http://localhost:8080/listen/lab and choose the Grammar path and Semester 1
 ## Next step
 
 Leave the pull request open. Derek (DevOps) merges it by replying `merge`.
+
+## Step 2a
+
+Branch: `cursor/step2a-copy-batch-ec36`
+
+Code commit: `253ee4f` (`253ee4f82e15247061d0565f46c4a8b96e04ed87`).
+
+Started from `origin/main` at `1081538` (`10815385458e61a08008d2d0e7baf800a3f22b2a`). PR #284 had not merged, so the baseline is 811 tests (806 pass, 5 skipped).
+
+Nothing was merged. Nothing was deployed. No database, auth rule, or road-list data was changed.
+
+### What this branch does
+
+Labels and short copy on the signed-in screens.
+
+- The More menu item Suggest a feature no longer shows the line Class inventory.
+- The Semester 2 exam page links Back to Chapter N, using that exam's own chapter, to `/study/term2/$chapter`. The locked view still shows the Chapter N−1 exam button. The shared room link is unchanged.
+- The Verb Lab card says "Start here: the seven stems" on a fresh account. With progress and nothing due, it says "Continue:" and the English stem name for this path. If the stem cannot be read, it keeps "Next: Continue where you stopped". Due forms keep "Next: N forms due".
+- `/iibs` still says Thirty lessons and that level's word count. `/iibs/road` says the listening-word count, then a visible note: the level count, and that repeats are removed for listening. Both numbers come from the lists. The page heading is "Listen on the road". The single set is plain text, "Level" plus the current level, because that page cannot switch levels. The road decks on the Grammar Path are unchanged.
+- Scripture Learn builds "{N} lessons in Level {X}" from `iibsWeekCount` and the open level. With no level yet, the earlier sentence stays.
+- Parsing Lab Guided and Independent: the selected mode is deep green with a check and `aria-pressed`. The other mode keeps the surface fill and gains a 1px ink border.
+- Semester 2 Learn says "Semester 2: derived stems. Start with the next chapter."
+- Semester 1 home intro says only "Your next step is below." The heading keeps "learn the words that open the text." The How to use HaDay link stays.
+- The road heading is "Listen on the road · Level" plus the open level. The loose level line is gone. The empty "This level" card is gone; the link stays as plain text. The blurb says the list loops until you stop, and only that level's words play.
+- Visible labels say "Daily keep (Zakhor)" and the guide tool says "Lexicon". The Hebrew kicker on /keep is unchanged.
+- `docs/ROADMAP.md` title now says HebRabbAi. `scripts/brand-spelling.test.mjs` fails if the old capital-I spelling appears in `src/` or `docs/`, and it skips route ids, slugs, and migration files.
+
+### Decisions
+
+- The listening note is visible text, not a hover-only tip.
+- The exam back link is local to the exam page so other pages keep the room link.
+- Stem names use the English face only.
+
+### Tests actually run
+
+On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 824 tests, 819 pass, 0 fail, 5 skipped
+
+Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 12 tests above that baseline. The new checks are `scripts/brand-spelling.test.mjs` and `scripts/step2a-copy.test.mjs`.
+
+Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
+
+### Fix round 2
+
+- The shared Dark control rules live on this branch only, on the named hooks `.seg-tab-on`, `.dark-seg-on`, and `.dark-seg-off`. Parchment in those rules is the literal `#f6f1e8`. Gold is `#c9a45c`. Later pull requests add the hooks to their own controls and do not copy the rules.
+- The selected Scripture tab (Levels, Reading, Reading Lab) uses `.seg-tab-on` in every lamp.
+- The header help button, the reading speed chip, Drill unknowns, the road Play button, and the music chips use the Dark hooks. Unselected music chips have a 1px ink-brown border in Light and Dim.
+- The "This level" link is removed. It only returned to the level list, and that page does not describe this level's words or the loop, so it is not "About this level".
+- The listening count is body text on its own line.
+
+### Fix round 3
+
+- The road count breaks after "listening words." The level-count sentence starts on the next line, still at body size.
+
+Do not merge. The Chairman approves the merge.
