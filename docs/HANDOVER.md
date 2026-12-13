@@ -370,6 +370,8 @@ On 12 Dec 2026, in `/agent/repos/haday`, on this branch:
 
 Rebased onto main `2082e72`. The baseline there is 812 tests (807 pass, 5 skipped). This branch is 3 tests above that baseline. The new checks are in `scripts/step2d-genesis.test.mjs`.
 
+Rebased again onto main `1172166` after #285, #286, and #287. On 13 Dec 2026, `npm run typecheck` exited 0 and `node --test scripts/*.test.mjs` reported 832 tests, 827 pass, 0 fail, 5 skipped.
+
 Screenshots are from a local production build with auth disabled. No account was created. Before shots are main at `2082e72`. The Vercel preview is behind SSO, and this connection got 403, so that preview was not used.
 
 ### Fix round 2
