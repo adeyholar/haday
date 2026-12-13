@@ -103,6 +103,7 @@ test("blocked reading arrows are a faded ink glyph, and the tip sits outside the
   const bar = player.slice(player.indexOf('className="read-dock-sheet"'), player.indexOf("<audio"));
   assert.match(bar, /retryRecording/);
   const desk = read("src/components/wlc-desk.tsx");
+  assert.match(desk, /card\.current\?\.getBoundingClientRect\(\)\.top/);
   assert.match(desk, /flex flex-col items-start/);
   assert.match(desk, /Drill the lemmas this passage needs/);
   assert.match(desk, /Parse this verse/);

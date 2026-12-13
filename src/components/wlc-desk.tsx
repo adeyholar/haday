@@ -404,7 +404,8 @@ export function WlcReading({
     const word = frame.current?.querySelector<HTMLElement>(".ms-picked");
     if (!word) return;
     const rect = word.getBoundingClientRect();
-    const room = window.innerHeight - cardHeight - 12;
+    const cardTop = card.current?.getBoundingClientRect().top;
+    const room = (cardTop && cardTop > 0 ? cardTop : window.innerHeight - cardHeight) - 12;
     if (rect.bottom > room) window.scrollBy({ top: rect.bottom - room, behavior: "smooth" });
   }, [picked, cardHeight]);
 

@@ -374,7 +374,7 @@ Screenshots are from a local production build with auth disabled. No account was
 
 ### Fix round 2
 
-- The phone word card stays anchored at the bottom. The base rule has no top, and its height is capped so the verse stays visible above a short card. The wide-screen sheet cap is unchanged.
+- The phone word card stays anchored at the bottom. The base rule has no top, and its height is capped so the verse stays visible above a short card. The scroll uses the card's real top, so the picked word clears the dock as well as the card. The wide-screen sheet cap is unchanged.
 - Lexicon Try again uses deep green `#2f4a42` and parchment `#f6f1e8`, plus the `.dark-seg-on` hook. The colour rule stays on #285.
 - "Drill the lemmas this passage needs" and "Parse this verse" are separate links, stacked.
 - "The recording did not load." sits in the player bar, in a polite live region, with Try again. Try again reloads the same audio source.
