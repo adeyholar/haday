@@ -23,6 +23,8 @@ const {
   rewriteXCallbackLocation,
   canUnlinkSignIn,
   accountLinkErrorMessage,
+  lastAccountUnlinkMessage,
+  X_ONLY_SIGN_IN_MESSAGE,
   showXPrivacyNotice,
 } = await jiti.import(new URL("../src/lib/auth/x.ts", import.meta.url).pathname);
 const { xGetUserInfo, xCallbackAfter } = await jiti.import(
@@ -160,7 +162,14 @@ test("the two X error codes map to their messages and carry no address", () => {
     accountLinkErrorMessage("email_doesn't_match"),
     "Your X email is different from your HaDay email.",
   );
+  assert.equal(
+    accountLinkErrorMessage("email_does_not_match"),
+    "Your X email is different from your HaDay email.",
+  );
   assert.equal(accountLinkErrorMessage("some_raw_code"), null);
+  assert.equal(lastAccountUnlinkMessage("FAILED_TO_UNLINK_LAST_ACCOUNT"), X_ONLY_SIGN_IN_MESSAGE);
+  assert.equal(lastAccountUnlinkMessage("", "You can't unlink your last account"), X_ONLY_SIGN_IN_MESSAGE);
+  assert.equal(lastAccountUnlinkMessage("ACCOUNT_NOT_FOUND", "Account not found"), null);
   assert.doesNotMatch(relative, /example\.com|token/);
 });
 
@@ -285,7 +294,10 @@ test("a new X user stays unverified, and an existing email is not auto-linked", 
     callbackURL: "/login",
   });
   assert.equal(refused.error, "account not linked");
-  const afterRefusal = await ctx.internalAdapter.findOAuthUser("student@example.com", "x-user-existing", "twitter");
+  const afterRefusal = await ctx.internalAdapter.findUserByEmail("student@example.com", {
+    includeAccounts: true,
+  });
+  assert.ok(afterRefusal);
   assert.equal(
     afterRefusal.accounts.some((account) => account.providerId === "twitter"),
     false,
@@ -324,7 +336,13 @@ test("the X button, account row, popup flag, privacy line, and path intent are w
   assert.match(account, /status\.x === true/);
   assert.match(account, /Unlink X/);
   assert.match(account, /accountLinkErrorMessage/);
-  assert.match(account, /To add a password, use Forgot password on the sign-in page\./);
+  assert.match(account, /unlinkAccount\(\{ accountId: xRow\.id \}\)/);
+  assert.match(account, /X_ONLY_SIGN_IN_MESSAGE/);
+  assert.match(account, /lastAccountUnlinkMessage/);
+  assert.equal(
+    X_ONLY_SIGN_IN_MESSAGE,
+    "X is your only way in. Add email or Google before unlinking. To add a password, use Forgot password on the sign-in page.",
+  );
   assert.match(account, /error_description/);
   assert.equal(canUnlinkSignIn([{ providerId: "twitter" }], "twitter"), false);
   assert.equal(
@@ -601,7 +619,10 @@ test("an X callback through the handler refuses a missing or taken email, and li
     const location = refused.headers.get("location") ?? "";
     assert.match(location, /\/login\?error=x_link_required$/);
     assert.doesNotMatch(location, /error_description|student@|example\.com/);
-    const again = await takenCtx.internalAdapter.findOAuthUser("student@example.com", "x-taken", "twitter");
+    const again = await takenCtx.internalAdapter.findUserByEmail("student@example.com", {
+      includeAccounts: true,
+    });
+    assert.ok(again);
     assert.equal(again.accounts.some((account) => account.providerId === "twitter"), false);
   } finally {
     restoreTaken();

@@ -344,7 +344,7 @@ describe("demo account", { concurrency: 1 }, () => {
     );
     assert.match(admin, /const \{ auth \} = await import\("@\/lib\/auth\/server"\)/);
     assert.match(admin, /ctx\.password\.hash\(password\)/);
-    assert.match(admin, /internalAdapter\.createUser\(user\)/);
+    assert.match(admin, /internalAdapter\.createUser\(user, \{ method: "admin" \}\)/);
     assert.match(admin, /internalAdapter\.linkAccount\(account\)/);
     assert.equal(admin.includes("sign-up/email"), false);
     assert.equal(demo.includes("turnstile"), false);
@@ -363,7 +363,7 @@ function credentialDeps(sql, auth, userId) {
     },
     createUser: async (user) => {
       const ctx = await auth.$context;
-      return ctx.internalAdapter.createUser(user);
+      return ctx.internalAdapter.createUser(user, { method: "admin" });
     },
     linkAccount: async (account) => {
       const ctx = await auth.$context;

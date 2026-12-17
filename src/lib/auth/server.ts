@@ -154,14 +154,9 @@ const trustedOrigins: string[] = [
       ]
     : []),
   ...LOCAL_DEV_ORIGINS,
-  "https://haday-bud9cwczfeakh8ce.westus3-01.azurewebsites.net",
-  "https://haday.azurewebsites.net",
-  "https://haday.vercel.app",
   `https://${PREVIOUS_CLASS_HOST}`,
   "https://hebrewmentor.haday.app",
   "https://hebrew.haday.app",
-  "https://haday.class.app",
-  "https://www.haday.class.app",
 ];
 
 const databaseUrl = resolveDatabaseUrl() ?? env("DATABASE_URL");
