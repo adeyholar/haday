@@ -549,6 +549,8 @@ Do not merge. The Chairman approves the merge. Do not deploy from this branch. A
 
 ### C1: Unlink X handler test
 
+Commit: `f558afc` (`f558afc028578a62d5c8417c573e9ed4d56164f7`). This note's SHA line is the only change after that commit.
+
 Chairman approved this addition on 18 Dec 2026. The app unlink call was not changed. `src/routes/account.tsx` still sends `unlinkAccount({ accountId: xRow.id })`, the local account row id. better-auth 1.7.30 accepts that id. A provider-side `accountId` was not required.
 
 `scripts/x-sign-in.test.mjs` posts to `/api/auth/unlink-account` with the local row id.
