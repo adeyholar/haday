@@ -1,5 +1,63 @@
 # Handover
 
+## Final exam vocab stays on Semester 1
+
+Branch: `cursor/semester1-final-exam-vocab-4f1a`
+
+Code commit: `6cd0e7c` (`6cd0e7cff0ee58d7911133a71cbae4d5891d51a6`). This note follows that commit.
+
+Started from `main` at `2d36bf3` (`2d36bf308994ab5e002ab91231b98718e67a68a7`).
+
+Nothing was merged. No account was created. No password, secret, or Azure setting is in this note.
+
+### What this branch does
+
+Semester 2 no longer offers the professor’s eighty-word final exam. Semester 1 is unchanged. Semester 2’s own final exam is not in this branch.
+
+- Practice in Semester 2 no longer has the "Final exam vocab" card. Semester 1 still has it.
+- The Drill "Final exam" switch shows only when the open room is Semester 1 and the student is not standing in the semester hall. Semester 2 keeps Study set, Pronouns, Suffixes, and Imperfect, four buttons in a two-by-two grid.
+- A direct `/drill?set=final` link while Semester 2 is open returns to `/bbh`. The check sits before the Semester 2 study allow list, because `/drill` is on that list. Semester 1 still opens the exam. The hall still returns to `/bbh`. Pronouns, suffixes, the imperfect, and a passage drill stay open in Semester 2.
+
+### Files
+
+- `src/components/path-hub.tsx` — the card removed from the Semester 2 practice list
+- `src/routes/drill.tsx` — the Final exam switch gated on `term === 1 && !hall`
+- `src/lib/path.ts` — `secondTermBlock` sends `/drill` with `set=final` to `/bbh` when Semester 2 is open
+- `scripts/term2-room.test.mjs` — the checks below
+- `docs/HANDOVER.md` — this section
+
+Saved Semester 1 sittings were not edited (`final-vocab.ts`, `final-drill-place.ts`, `etch.ts`).
+
+### Decisions
+
+- Close the door in the room check, not by deleting the exam list. The eighty words stay available to Semester 1.
+- The `set=final` check has to run before the `TERM2_STUDY` allow list. A check after that list would never see `/drill`.
+- The hall case was already `/bbh` for `/drill`. The new check does not change that.
+
+### Tests actually run
+
+On 18 Dec 2026, in `/agent/repos/haday`, on the tree at `6cd0e7c` (this note does not change that code):
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 839 tests, 834 pass, 0 fail, 5 skipped
+- `npx eslint src/components/path-hub.tsx src/routes/drill.tsx src/lib/path.ts scripts/term2-room.test.mjs --max-warnings 0` — exit 0
+
+The new script test is inside that 839. It splits `path-hub.tsx` at `const TERM2`, checks the Drill button source, and checks `secondTermBlock` for `set=final` as an object and as `?set=final`.
+
+### What the screens showed
+
+The check used the existing Dev User (`dev@example.com`), the fallback when auth is off. No new account was created. A local production preview was opened at a 390px-wide viewport.
+
+- Semester 1 `/hub/practice` showed the "Final exam vocab" card, "The professor’s eighty words, every way."
+- Semester 1 `/drill?set=final` stayed on that URL and opened the final exam drill, with the Final exam switch highlighted.
+- Semester 2 `/hub/practice` had no "Final exam vocab" card. Drill, Quiz, Write, Match, and Weak words were still there.
+- Semester 2 `/drill` (no query) showed Study set, Pronouns, Suffixes, and Imperfect. The Final exam switch was not on the page.
+- Semester 2 `/drill?set=final` ended on `/bbh`, the Semester 2 home. The exam line was on screen for a fraction of a second, then the room check sent the page to `/bbh`. The shell that runs that check loads after the first paint.
+
+### Next step
+
+Do not merge until the Chairman says yes. Merging to main auto-deploys via `.github/workflows/main_haday.yml`.
+
 ## Email sign-up and the Turnstile site key
 
 Branch: `cursor/turnstile-site-key-build-4c9f`
