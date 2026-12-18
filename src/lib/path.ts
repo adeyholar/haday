@@ -163,6 +163,8 @@ export function secondTermBlock(pathname: string, term: GrammarTerm, hall = fals
   if (isPublicReadingPath(pathname)) return null;
   if (pathname.startsWith("/admin") || pathname.startsWith("/iibs")) return null;
   if (SECOND_ROOM.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) return null;
+  // /drill is on TERM2_STUDY. Semester 1’s final-exam set is closed here, before that allow list.
+  if (term === 2 && !hall && pathname === "/drill" && searchSet(search) === "final") return "/bbh";
   if (term === 2 && !hall && TERM2_STUDY.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) {
     return null;
   }
