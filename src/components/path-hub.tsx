@@ -132,7 +132,6 @@ const TERM2: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
     line: "The words of the open chapter.",
     cards: [
       { to: "/drill", title: "Drill", line: "This chapter’s words." },
-      { to: "/drill", final: true, title: "Final exam vocab", line: "The professor’s eighty words, every way." },
       { to: "/quiz", title: "Quiz", line: "Choice, or type the gloss." },
       { to: "/write", title: "Write", line: "Type the meaning." },
       { to: "/match", title: "Match", line: "Select the pairs." },

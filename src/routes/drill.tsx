@@ -178,16 +178,18 @@ function DrillPage() {
               >
                 Imperfect
               </button>
-              <button
-                type="button"
-                onClick={() => navigate({ search: (prev) => ({ ...prev, set: "final" }) })}
-                className={cn(
-                  "min-h-11 rounded-[var(--radius-md)] px-2 text-sm font-semibold",
-                  final ? "bg-ink text-parchment" : "bg-card text-muted shadow-[var(--shadow-border)]",
-                )}
-              >
-                Final exam
-              </button>
+              {term === 1 && !hall ? (
+                <button
+                  type="button"
+                  onClick={() => navigate({ search: (prev) => ({ ...prev, set: "final" }) })}
+                  className={cn(
+                    "min-h-11 rounded-[var(--radius-md)] px-2 text-sm font-semibold",
+                    final ? "bg-ink text-parchment" : "bg-card text-muted shadow-[var(--shadow-border)]",
+                  )}
+                >
+                  Final exam
+                </button>
+              ) : null}
             </div>
           )}
           {passage && back ? (

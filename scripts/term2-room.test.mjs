@@ -60,3 +60,26 @@ test("semester 2 words stay off the first-term list", () => {
   assert.equal(VOCAB_S2.some((item) => item.gloss.includes("cs)")), false);
   assert.equal(VOCAB_S2.filter((item) => item.hebrew === "אֲרוֹן").length, 1);
 });
+
+test("final exam vocab stays on semester 1", () => {
+  const hub = readFileSync(new URL("../src/components/path-hub.tsx", import.meta.url).pathname, "utf8");
+  const term2At = hub.indexOf("const TERM2");
+  assert.ok(term2At > 0);
+  const term1 = hub.slice(0, term2At);
+  const term2 = hub.slice(term2At);
+  assert.match(term1, /title: "Final exam vocab"/);
+  assert.equal(term2.includes('title: "Final exam vocab"'), false);
+
+  const drill = readFileSync(new URL("../src/routes/drill.tsx", import.meta.url).pathname, "utf8");
+  assert.match(drill, /\{term === 1 && !hall \? \([\s\S]*?>\s*Final exam\s*<\/button>[\s\S]*?\) : null\}/);
+
+  assert.equal(secondTermBlock("/drill", 2, false, { set: "final" }), "/bbh");
+  assert.equal(secondTermBlock("/drill", 2, false, "?set=final"), "/bbh");
+  assert.equal(secondTermBlock("/drill", 2, true, { set: "final" }), "/bbh");
+  assert.equal(secondTermBlock("/drill", 2), null);
+  assert.equal(secondTermBlock("/drill", 1, false, { set: "final" }), null);
+  assert.equal(secondTermBlock("/drill", 2, false, { set: "pronouns" }), null);
+  assert.equal(secondTermBlock("/drill", 2, false, { set: "suffixes" }), null);
+  assert.equal(secondTermBlock("/drill", 2, false, { set: "yiqtol" }), null);
+  assert.equal(secondTermBlock("/drill", 2, false, { set: "passage" }), null);
+});
