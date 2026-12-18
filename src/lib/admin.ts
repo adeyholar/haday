@@ -478,7 +478,7 @@ export const createDemoAccount = createServerFn({ method: "POST" })
         sql,
         userId: context.userId,
         hashPassword: (password) => ctx.password.hash(password),
-        createUser: (user) => ctx.internalAdapter.createUser(user),
+        createUser: (user) => ctx.internalAdapter.createUser(user, { method: "admin" }),
         linkAccount: (account) => ctx.internalAdapter.linkAccount(account),
       },
       data,

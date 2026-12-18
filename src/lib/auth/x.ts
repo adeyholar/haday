@@ -137,6 +137,20 @@ export function canUnlinkSignIn(accounts: { providerId: string }[], providerId: 
   return accounts.some((account) => account.providerId !== providerId);
 }
 
+/** Shown when X is the only sign-in method, including a last-account refusal from the server. */
+export const X_ONLY_SIGN_IN_MESSAGE =
+  "X is your only way in. Add email or Google before unlinking. To add a password, use Forgot password on the sign-in page.";
+
+/**
+ * The clear sentence for Better Auth's last-account refusal.
+ * A blank result means the caller should show its own message.
+ */
+export function lastAccountUnlinkMessage(code: string, message = ""): string | null {
+  if (code.trim() === "FAILED_TO_UNLINK_LAST_ACCOUNT") return X_ONLY_SIGN_IN_MESSAGE;
+  if (message.trim() === "You can't unlink your last account") return X_ONLY_SIGN_IN_MESSAGE;
+  return null;
+}
+
 /** Plain sentences for link errors on Account. Never the raw code. */
 export function accountLinkErrorMessage(code: string): string | null {
   const normalized = code.trim().toLowerCase().replace(/_/g, " ").replace(/'/g, "");
@@ -144,6 +158,8 @@ export function accountLinkErrorMessage(code: string): string | null {
     return "That X account is already linked to another HaDay account.";
   }
   if (normalized === "unable to link account") return "We couldn't link X. Please try again.";
-  if (normalized.includes("doesnt match")) return "Your X email is different from your HaDay email.";
+  if (normalized.includes("doesnt match") || normalized.includes("does not match")) {
+    return "Your X email is different from your HaDay email.";
+  }
   return null;
 }

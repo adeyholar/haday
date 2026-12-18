@@ -3,14 +3,20 @@ import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { authClient } from "@/lib/auth/client";
 import { getSocialSignInOffered } from "@/lib/auth/google-status";
 import { socialSignInErrorMessage } from "@/lib/auth/google";
-import { X_PROVIDER_ID, accountLinkErrorMessage, canUnlinkSignIn } from "@/lib/auth/x";
+import {
+  X_ONLY_SIGN_IN_MESSAGE,
+  X_PROVIDER_ID,
+  accountLinkErrorMessage,
+  canUnlinkSignIn,
+  lastAccountUnlinkMessage,
+} from "@/lib/auth/x";
 import { Panel } from "@/components/panel";
 import { Button } from "@/components/ui/button";
 import { useParadigmProgress } from "@/components/paradigms/use-paradigm-progress";
 
 export const Route = createFileRoute("/account")({ component: AccountPage });
 
-type LinkedAccount = { providerId: string; accountId: string };
+type LinkedAccount = { id: string; providerId: string; accountId: string };
 
 function AccountPage() {
   const paradigms = useParadigmProgress();
@@ -49,6 +55,7 @@ function AccountPage() {
           rows
             .filter((row) => row && typeof row.providerId === "string")
             .map((row) => ({
+              id: typeof row.id === "string" ? row.id : "",
               providerId: row.providerId,
               accountId: typeof row.accountId === "string" ? row.accountId : "",
             })),
@@ -66,7 +73,8 @@ function AccountPage() {
     };
   }, []);
 
-  const linked = accounts.some((account) => account.providerId === X_PROVIDER_ID);
+  const xRow = accounts.find((account) => account.providerId === X_PROVIDER_ID);
+  const linked = Boolean(xRow);
   const allowUnlink = canUnlinkSignIn(accounts, X_PROVIDER_ID);
 
   async function linkX() {
@@ -92,11 +100,19 @@ function AccountPage() {
 
   async function unlinkX() {
     if (!allowUnlink) return;
+    if (!xRow?.id) {
+      setError("Could not unlink X.");
+      return;
+    }
     setError(null);
     setBusy(true);
     try {
-      const { error: unlinkError } = await authClient.unlinkAccount({ providerId: "twitter" });
-      if (unlinkError) throw new Error(unlinkError.message || "Could not unlink X.");
+      const { error: unlinkError } = await authClient.unlinkAccount({ accountId: xRow.id });
+      if (unlinkError) {
+        const code = "code" in unlinkError && typeof unlinkError.code === "string" ? unlinkError.code : "";
+        const clear = lastAccountUnlinkMessage(code, unlinkError.message ?? "");
+        throw new Error(clear ?? (unlinkError.message || "Could not unlink X."));
+      }
       setAccounts((current) => current.filter((account) => account.providerId !== X_PROVIDER_ID));
       setBusy(false);
     } catch (err) {
@@ -121,11 +137,7 @@ function AccountPage() {
               <Button type="button" className="w-full" disabled={busy || !allowUnlink} onClick={() => void unlinkX()}>
                 Unlink X
               </Button>
-              {!allowUnlink ? (
-                <p className="mt-2 text-sm text-muted">
-                  X is your only way in. Add email or Google before unlinking. To add a password, use Forgot password on the sign-in page.
-                </p>
-              ) : null}
+              {!allowUnlink ? <p className="mt-2 text-sm text-muted">{X_ONLY_SIGN_IN_MESSAGE}</p> : null}
             </div>
           ) : (
             <Button type="button" className="mt-3 w-full" disabled={busy} onClick={() => void linkX()}>

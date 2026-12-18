@@ -485,3 +485,84 @@ The baseline on main `f6d4f12` was 832 tests, 827 pass, 0 fail, 5 skipped. This 
 Screenshots are from a local production build with auth disabled (`VITE_AUTH_ENABLED=false`). No account was created. The before shot is this branch's parent, main at `f6d4f12`, and shows 453 with the repeats note. The after shot shows "Level A · 480 listening words." and no repeats note.
 
 Do not merge. The Chairman approves the merge.
+
+## Security batch 1
+
+Branch: `cursor/security-batch-auth-6b61`
+
+Code commit: `7d3b02c` (`7d3b02c70aa5ebaab36721f69b06cd7593466a1e`). This note follows that commit.
+
+Started from `origin/main` at `2d36bf3` (`2d36bf308994ab5e002ab91231b98718e67a68a7`).
+
+Nothing was merged. Nothing was deployed. No Azure setting was read or changed. No Dependabot pull request was merged, closed, or edited. No database migration was added. No secret is in this note.
+
+### What this branch does
+
+- `better-auth` is `~1.7.30`. The lockfile has better-auth 1.7.30, nodemailer 10.6.7, zod 4.6.7, vite 8.4.4, and typescript-eslint 8.76.0. `package.json` changes only the better-auth line. No new dependency was added. `npm audit fix` ran without `--force`.
+- The five retired sign-in origins are gone from `trustedOrigins`: the long Azure host, `https://haday.azurewebsites.net`, `https://haday.vercel.app`, `https://haday.class.app`, and `https://www.haday.class.app`. `https://hebrewmentor.haday.app`, `https://hebrew.haday.app`, `https://hadayhebbraimentor.jcdisn.com`, the preview hosts, `explicitBaseURL`, and the three local origins stay.
+- The admin demo path calls `createUser(user, { method: "admin" })`.
+- Unlink X calls `unlinkAccount({ accountId })` with the local account row id from `listAccounts()`. When X is the only method, the page still says "X is your only way in. Add email or Google before unlinking. To add a password, use Forgot password on the sign-in page." A server refusal `FAILED_TO_UNLINK_LAST_ACCOUNT` shows that same sentence.
+- `accountLinkErrorMessage` matches both `email_doesn't_match` and `email_does_not_match`.
+- The deploy job in `.github/workflows/main_haday.yml` has `permissions: contents: read`. Nothing else in that workflow changed.
+
+### Decisions
+
+- The better-auth 1.7.30 account schema has no `issuer` column. It matches `migrations/auth/0001_auth.sql` (id, timestamps, providerId, accountId, userId, tokens, scope, password). No migration.
+- `advanced.trustedProxyHeaders` was not turned on. This machine is not Azure's proxy, so the callback host on the live site was not proven. That check waits until after deploy.
+- Students may be signed out once after the upgrade, because 1.7 ties the cached session to the session cookie. That was not seen here. The local database was new.
+- The effective-origin test sets `DATABASE_URL` to `postgresql://haday:haday@127.0.0.1:1/haday`, a closed local port. Importing the auth module otherwise starts the embedded database through Vite's `import.meta.glob`, which the test runner does not provide. Trusted origins do not depend on that database. `BETTER_AUTH_URL` is `https://hebrewmentor.haday.app` and `BETTER_AUTH_TRUSTED_ORIGINS` is unset, as the check requires.
+- The Google link test now supplies `setCookie` and `getCookie` on the endpoint. 1.7 writes an account cookie on a successful link. The assertions on `accounts[].providerId` are unchanged.
+
+### Tests actually run
+
+On 17 Dec 2026, in `/agent/repos/haday`, on this branch:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 839 tests, 834 pass, 0 fail, 5 skipped
+- `node scripts/audit-lemmas.mjs` — exit 0 (`lemma audit { a: 4, b: 2762, c: 0, d: 12993, e: 0, f: 760, g: 6572, h: 0 }`)
+- `npm audit --json` — vulnerabilities `{ critical: 0, high: 0, moderate: 0, low: 0, total: 0 }`
+- `npm audit --omit=dev --json` — the same counts, all zero
+- `npx eslint` on `src/lib/auth/server.ts`, `src/lib/auth/x.ts`, `src/lib/admin.ts`, and `src/routes/account.tsx` — exit 0
+- `npm run build:azure` — exit 0. `db:migrate` printed `DATABASE_URL not set — skipping`
+
+The baseline on main `2d36bf3` was 838 tests, 833 pass, 0 fail, 5 skipped. This branch adds the effective trusted-origin test. No test was deleted, skipped, or weakened.
+
+Local production server, `DATABASE_URL` empty, on port 8080. Each sign-in POST sent `Cookie: a=1`.
+
+With `BETTER_AUTH_URL` unset, the five removed origins returned 403 `INVALID_ORIGIN`. `https://hebrewmentor.haday.app` returned 401 `INVALID_EMAIL_OR_PASSWORD`.
+
+With `BETTER_AUTH_URL=https://hebrewmentor.haday.app`, the same five returned 403 `INVALID_ORIGIN`, and the class origin again returned 401 `INVALID_EMAIL_OR_PASSWORD`.
+
+In better-auth 1.7.30, `dist/api/middlewares/origin-check.mjs` line 108 is `if (!(forceValidate || useCookies)) return;`. On this sign-in route a cookieless POST that still sends `Origin` is force-checked by the form CSRF middleware (the call `validateOrigin(ctx, true)` when an origin is present). A cookieless POST from `https://haday.vercel.app` also returned 403 `INVALID_ORIGIN`.
+
+Email sign-up, confirmation, sign-in, and a reload were done on that local server. Mail was accepted only by a process on 127.0.0.1. The confirmation link's host was the class site, so the token was opened on localhost only. After sign-in the home page showed the local name and Sign out. Reload stayed signed in. `/admin` opened for that local owner and showed Create demo account. That button was not pressed. Google and X were not offered. No production account was created.
+
+The embedded database files `pglite.data`, `pglite.wasm`, and `initdb.wasm` had to be copied beside `.output/server` before the local `node .output/server/index.mjs` process could open PGLite. Those files are not in git. Azure runs with `DATABASE_URL` and does not load them.
+
+### Blocker before merge
+
+`BETTER_AUTH_URL` and `BETTER_AUTH_TRUSTED_ORIGINS` on the Azure app were not read. Derek confirms those two values only: `BETTER_AUTH_URL` should be `https://hebrewmentor.haday.app`, and `BETTER_AUTH_TRUSTED_ORIGINS` should be unset. If either points at a removed host, changing it is a Chairman-yes step and is not part of this pull request.
+
+### Next step
+
+Do not merge. The Chairman approves the merge. Do not deploy from this branch. After a merge the Chairman approves, the live checks are email sign-up and confirm, email sign-in, Google, X, and Unlink X on https://hebrewmentor.haday.app. If one fails, stop and open a revert of the merge commit for the Chairman's yes.
+
+### C1: Unlink X handler test
+
+Commit: `f558afc` (`f558afc028578a62d5c8417c573e9ed4d56164f7`). This note's SHA line is the only change after that commit.
+
+Chairman approved this addition on 18 Dec 2026. The app unlink call was not changed. `src/routes/account.tsx` still sends `unlinkAccount({ accountId: xRow.id })`, the local account row id. better-auth 1.7.30 accepts that id. A provider-side `accountId` was not required.
+
+`scripts/x-sign-in.test.mjs` posts to `/api/auth/unlink-account` with the local row id.
+
+- A student with an email password and a linked X account: the call returns 200 and the `twitter` row is gone. The credential row stays.
+- A student whose only account row is `twitter`: the call returns 400 `FAILED_TO_UNLINK_LAST_ACCOUNT` and that row stays.
+
+On 18 Dec 2026, after this test was added:
+
+- `npx eslint scripts/x-sign-in.test.mjs --max-warnings 0` — exit 0
+- `npm run typecheck` — exit 0
+- `node --test scripts/x-sign-in.test.mjs` — 12 tests, 11 pass, 0 fail, 1 skipped
+- `node --test scripts/*.test.mjs` — 840 tests, 835 pass, 0 fail, 5 skipped
+
+Nothing was merged. No Azure setting was changed. No secret is in this note.

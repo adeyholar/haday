@@ -223,7 +223,13 @@ test("an unverified Google email does not link to an existing account", async ()
   });
   const ctx = await auth.$context;
   await ctx.internalAdapter.updateUser(created.user.id, { emailVerified: true });
-  const endpoint = { context: ctx };
+  const endpoint = {
+    context: ctx,
+    setCookie() {},
+    getCookie() {
+      return null;
+    },
+  };
   const refused = await handleOAuthUserInfo(endpoint, {
     userInfo: {
       id: "google-sub-unverified",
@@ -235,11 +241,10 @@ test("an unverified Google email does not link to an existing account", async ()
     callbackURL: "/login",
   });
   assert.equal(refused.error, "account not linked");
-  const afterRefusal = await ctx.internalAdapter.findOAuthUser(
-    "student@example.com",
-    "google-sub-unverified",
-    "google",
-  );
+  const afterRefusal = await ctx.internalAdapter.findUserByEmail("student@example.com", {
+    includeAccounts: true,
+  });
+  assert.ok(afterRefusal);
   assert.equal(
     afterRefusal.accounts.some((account) => account.providerId === "google"),
     false,
@@ -256,11 +261,10 @@ test("an unverified Google email does not link to an existing account", async ()
     callbackURL: "/login",
   });
   assert.equal(linked.error, null);
-  const afterLink = await ctx.internalAdapter.findOAuthUser(
-    "student@example.com",
-    "google-sub-verified",
-    "google",
-  );
+  const afterLink = await ctx.internalAdapter.findUserByEmail("student@example.com", {
+    includeAccounts: true,
+  });
+  assert.ok(afterLink);
   assert.equal(
     afterLink.accounts.some((account) => account.providerId === "google" && account.accountId === "google-sub-verified"),
     true,

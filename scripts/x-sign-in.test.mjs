@@ -23,6 +23,8 @@ const {
   rewriteXCallbackLocation,
   canUnlinkSignIn,
   accountLinkErrorMessage,
+  lastAccountUnlinkMessage,
+  X_ONLY_SIGN_IN_MESSAGE,
   showXPrivacyNotice,
 } = await jiti.import(new URL("../src/lib/auth/x.ts", import.meta.url).pathname);
 const { xGetUserInfo, xCallbackAfter } = await jiti.import(
@@ -160,7 +162,14 @@ test("the two X error codes map to their messages and carry no address", () => {
     accountLinkErrorMessage("email_doesn't_match"),
     "Your X email is different from your HaDay email.",
   );
+  assert.equal(
+    accountLinkErrorMessage("email_does_not_match"),
+    "Your X email is different from your HaDay email.",
+  );
   assert.equal(accountLinkErrorMessage("some_raw_code"), null);
+  assert.equal(lastAccountUnlinkMessage("FAILED_TO_UNLINK_LAST_ACCOUNT"), X_ONLY_SIGN_IN_MESSAGE);
+  assert.equal(lastAccountUnlinkMessage("", "You can't unlink your last account"), X_ONLY_SIGN_IN_MESSAGE);
+  assert.equal(lastAccountUnlinkMessage("ACCOUNT_NOT_FOUND", "Account not found"), null);
   assert.doesNotMatch(relative, /example\.com|token/);
 });
 
@@ -285,7 +294,10 @@ test("a new X user stays unverified, and an existing email is not auto-linked", 
     callbackURL: "/login",
   });
   assert.equal(refused.error, "account not linked");
-  const afterRefusal = await ctx.internalAdapter.findOAuthUser("student@example.com", "x-user-existing", "twitter");
+  const afterRefusal = await ctx.internalAdapter.findUserByEmail("student@example.com", {
+    includeAccounts: true,
+  });
+  assert.ok(afterRefusal);
   assert.equal(
     afterRefusal.accounts.some((account) => account.providerId === "twitter"),
     false,
@@ -324,7 +336,13 @@ test("the X button, account row, popup flag, privacy line, and path intent are w
   assert.match(account, /status\.x === true/);
   assert.match(account, /Unlink X/);
   assert.match(account, /accountLinkErrorMessage/);
-  assert.match(account, /To add a password, use Forgot password on the sign-in page\./);
+  assert.match(account, /unlinkAccount\(\{ accountId: xRow\.id \}\)/);
+  assert.match(account, /X_ONLY_SIGN_IN_MESSAGE/);
+  assert.match(account, /lastAccountUnlinkMessage/);
+  assert.equal(
+    X_ONLY_SIGN_IN_MESSAGE,
+    "X is your only way in. Add email or Google before unlinking. To add a password, use Forgot password on the sign-in page.",
+  );
   assert.match(account, /error_description/);
   assert.equal(canUnlinkSignIn([{ providerId: "twitter" }], "twitter"), false);
   assert.equal(
@@ -601,7 +619,10 @@ test("an X callback through the handler refuses a missing or taken email, and li
     const location = refused.headers.get("location") ?? "";
     assert.match(location, /\/login\?error=x_link_required$/);
     assert.doesNotMatch(location, /error_description|student@|example\.com/);
-    const again = await takenCtx.internalAdapter.findOAuthUser("student@example.com", "x-taken", "twitter");
+    const again = await takenCtx.internalAdapter.findUserByEmail("student@example.com", {
+      includeAccounts: true,
+    });
+    assert.ok(again);
     assert.equal(again.accounts.some((account) => account.providerId === "twitter"), false);
   } finally {
     restoreTaken();
@@ -694,6 +715,69 @@ test("an X callback through the handler refuses a missing or taken email, and li
   });
   assert.equal(googleUser.data.user.emailVerified, true);
   assert.equal(emailConfirmRedirect("/bbh", googleUser.data.user.emailVerified), null);
+});
+
+test("unlink X through the handler uses the local account row id", async () => {
+  const auth = makeXAuth();
+  const jar = cookieJar();
+  const signed = await postJson(auth, "/api/auth/sign-up/email", {
+    name: "Student",
+    email: "unlink@example.com",
+    password: "password123",
+  }, jar);
+  assert.equal(signed.response.status, 200, signed.text);
+  const ctx = await auth.$context;
+  const user = await ctx.internalAdapter.findUserByEmail("unlink@example.com");
+  assert.ok(user);
+  const linked = await ctx.internalAdapter.linkAccount({
+    userId: user.user.id,
+    providerId: "twitter",
+    accountId: "x-unlink-provider",
+  });
+  assert.ok(linked?.id);
+  assert.notEqual(linked.id, "x-unlink-provider");
+  const removed = await postJson(auth, "/api/auth/unlink-account", { accountId: linked.id }, jar);
+  assert.equal(removed.response.status, 200, removed.text);
+  assert.equal(removed.json?.status, true);
+  const after = await ctx.internalAdapter.findAccounts(user.user.id);
+  assert.equal(after.some((account) => account.providerId === "twitter"), false);
+  assert.equal(after.some((account) => account.providerId === "credential"), true);
+
+  const onlyAuth = makeXAuth();
+  const onlyJar = cookieJar();
+  const onlySigned = await postJson(onlyAuth, "/api/auth/sign-up/email", {
+    name: "Only",
+    email: "only-x@example.com",
+    password: "password123",
+  }, onlyJar);
+  assert.equal(onlySigned.response.status, 200, onlySigned.text);
+  const onlyCtx = await onlyAuth.$context;
+  const onlyUser = await onlyCtx.internalAdapter.findUserByEmail("only-x@example.com");
+  assert.ok(onlyUser);
+  const onlyTwitter = await onlyCtx.internalAdapter.linkAccount({
+    userId: onlyUser.user.id,
+    providerId: "twitter",
+    accountId: "x-only-provider",
+  });
+  assert.ok(onlyTwitter?.id);
+  const credential = (await onlyCtx.internalAdapter.findAccounts(onlyUser.user.id)).find(
+    (account) => account.providerId === "credential",
+  );
+  assert.ok(credential?.id);
+  await onlyCtx.internalAdapter.deleteAccount(credential.id);
+  const beforeRefusal = await onlyCtx.internalAdapter.findAccounts(onlyUser.user.id);
+  assert.deepEqual(
+    beforeRefusal.map((account) => account.providerId),
+    ["twitter"],
+  );
+  const refused = await postJson(onlyAuth, "/api/auth/unlink-account", { accountId: onlyTwitter.id }, onlyJar);
+  assert.equal(refused.response.status, 400, refused.text);
+  assert.equal(refused.json?.code, "FAILED_TO_UNLINK_LAST_ACCOUNT");
+  const still = await onlyCtx.internalAdapter.findAccounts(onlyUser.user.id);
+  assert.equal(still.length, 1);
+  assert.equal(still[0]?.id, onlyTwitter.id);
+  assert.equal(still[0]?.providerId, "twitter");
+  assert.equal(still[0]?.accountId, "x-only-provider");
 });
 
 test("optional live X redirect uses an x.com host, S256, and the exact callback", async (t) => {
