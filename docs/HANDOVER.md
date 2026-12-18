@@ -546,3 +546,21 @@ The embedded database files `pglite.data`, `pglite.wasm`, and `initdb.wasm` had 
 ### Next step
 
 Do not merge. The Chairman approves the merge. Do not deploy from this branch. After a merge the Chairman approves, the live checks are email sign-up and confirm, email sign-in, Google, X, and Unlink X on https://hebrewmentor.haday.app. If one fails, stop and open a revert of the merge commit for the Chairman's yes.
+
+### C1: Unlink X handler test
+
+Chairman approved this addition on 18 Dec 2026. The app unlink call was not changed. `src/routes/account.tsx` still sends `unlinkAccount({ accountId: xRow.id })`, the local account row id. better-auth 1.7.30 accepts that id. A provider-side `accountId` was not required.
+
+`scripts/x-sign-in.test.mjs` posts to `/api/auth/unlink-account` with the local row id.
+
+- A student with an email password and a linked X account: the call returns 200 and the `twitter` row is gone. The credential row stays.
+- A student whose only account row is `twitter`: the call returns 400 `FAILED_TO_UNLINK_LAST_ACCOUNT` and that row stays.
+
+On 18 Dec 2026, after this test was added:
+
+- `npx eslint scripts/x-sign-in.test.mjs --max-warnings 0` — exit 0
+- `npm run typecheck` — exit 0
+- `node --test scripts/x-sign-in.test.mjs` — 12 tests, 11 pass, 0 fail, 1 skipped
+- `node --test scripts/*.test.mjs` — 840 tests, 835 pass, 0 fail, 5 skipped
+
+Nothing was merged. No Azure setting was changed. No secret is in this note.
