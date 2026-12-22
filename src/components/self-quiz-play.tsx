@@ -15,12 +15,18 @@ export type SelfQuizMode = "type" | "choice";
 export function SelfQuizPlay({
   items,
   mode = "type",
+  choicePool,
+  fallback,
   onMark,
   onAttempt,
   onDone,
 }: {
   items: VocabItem[];
   mode?: SelfQuizMode;
+  /** Full mix used for 4-choice traps. Weak-word retries stay on this list. */
+  choicePool?: VocabItem[];
+  /** Nearby glosses when the mix is too small. Semester 2 passes VOCAB_S2. */
+  fallback?: VocabItem[];
   onMark?: (id: string, mark: SelfMark) => void;
   /** First try that is not yet a miss — still active study. */
   onAttempt?: () => void;
@@ -39,7 +45,11 @@ export function SelfQuizPlay({
   const item = items[i];
   const done = i >= items.length;
   const live = item ? liveGloss(item, typed) : "empty";
-  const choices = useMemo(() => (item ? quizChoices(item, items) : []), [item, items]);
+  const trapPool = choicePool ?? items;
+  const choices = useMemo(
+    () => (item ? quizChoices(item, trapPool, 4, fallback) : []),
+    [item, trapPool, fallback],
+  );
 
   function resetItem() {
     setTyped("");

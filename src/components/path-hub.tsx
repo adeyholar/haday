@@ -19,6 +19,7 @@ type Card = {
     | "/lessons"
     | "/drill"
     | "/quiz"
+    | "/self-quiz"
     | "/write"
     | "/match"
     | "/weak"
@@ -75,6 +76,7 @@ const TERM1: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
       { to: "/drill", title: "Drill", line: "This week’s words, six ways." },
       { to: "/drill", final: true, title: "Final exam vocab", line: "The professor’s eighty words, every way." },
       { to: "/quiz", title: "Quiz", line: "Choose the gloss, or type it." },
+      { to: "/self-quiz", title: "Quiz myself", line: "Combine weeks and chapters into one quiz." },
       { to: "/write", title: "Write", line: "Type the meaning, or write it by hand." },
       { to: "/match", title: "Match", line: "Pair the Hebrew with the English." },
       { to: "/weak", title: "Weak words", line: "Words you miss will gather here." },
@@ -133,6 +135,7 @@ const TERM2: Record<HubKind, { title: string; line: string; cards: Card[] }> = {
     cards: [
       { to: "/drill", title: "Drill", line: "This chapter’s words." },
       { to: "/quiz", title: "Quiz", line: "Choice, or type the gloss." },
+      { to: "/self-quiz", title: "Quiz myself", line: "Combine chapters into one quiz." },
       { to: "/write", title: "Write", line: "Type the meaning." },
       { to: "/match", title: "Match", line: "Select the pairs." },
       { to: "/weak", title: "Weak words", line: "Words you miss will gather here." },
@@ -210,7 +213,7 @@ export function PathHub({ kind }: { kind: HubKind }) {
               </Link>
             )}
           </li>
-          {kind === "practice" && card.title === "Quiz" ? (
+          {kind === "practice" && card.title === "Quiz myself" ? (
             <li>
               <IndependentPronounLinks />
             </li>
