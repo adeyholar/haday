@@ -31,6 +31,8 @@ test("semester 2 words stay off the first-term list", () => {
   assert.equal(pala.length, 2);
   assert.equal(itemsForTerm2Week(weekForTerm2Chapter(24)).filter((item) => item.hebrew.includes("לָא")).length, 1);
   assert.equal(secondTermBlock("/drill", 2), null);
+  assert.equal(secondTermBlock("/self-quiz", 2), null);
+  assert.equal(secondTermBlock("/self-quiz", 2, true), "/bbh");
   assert.equal(secondTermBlock("/game", 2), "/bbh");
   assert.equal(secondTermBlock("/game/week7", 2), "/bbh");
   assert.equal(secondTermBlock("/game/road", 2), "/bbh");
@@ -82,4 +84,8 @@ test("final exam vocab stays on semester 1", () => {
   assert.equal(secondTermBlock("/drill", 2, false, { set: "suffixes" }), null);
   assert.equal(secondTermBlock("/drill", 2, false, { set: "yiqtol" }), null);
   assert.equal(secondTermBlock("/drill", 2, false, { set: "passage" }), null);
+  assert.equal(secondTermBlock("/self-quiz", 2), null);
+  assert.equal(secondTermBlock("/self-quiz", 2, true), "/bbh");
+  const mixSrc = readFileSync(new URL("../src/lib/vocab-s2.ts", import.meta.url).pathname, "utf8");
+  assert.match(mixSrc, /export function itemsForTerm2Chapters/);
 });

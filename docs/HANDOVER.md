@@ -1,5 +1,64 @@
 # Handover
 
+## Semester 2 Quiz myself
+
+Branch: `cursor/semester2-self-quiz-79e0`
+
+Started from `main` at `d1200c9` (`d1200c90b3db931a9a4ad4864c77a382b6530edf`).
+
+Nothing was merged. No account was created. No password, secret, or Azure setting is in this note.
+
+### What this branch does
+
+Semester 2 can open Quiz myself and combine chapters 20–35 into one sitting. Semester 1 still picks weeks and chapters 1–19. The Practice hub in both rooms now has a Quiz myself card right after Quiz. Special sets stay under that new card, so Quiz and Quiz myself sit together.
+
+- `/self-quiz` is on the Semester 2 study list. Hall mode still sends it to `/bbh`. `/cards` stays closed in Semester 2.
+- `itemsForTerm2Chapters` reads `VOCAB_S2` only. Chapters 20–35 yield 205 cards: the one repeated lemma `פָּלָא` is kept once, and the ten consonant-sharing pairs stay. An empty chapter list returns no words. Semester 1 `itemsForChapter(20)` is not used.
+- Four-choice traps on Semester 2 Quiz myself use the selected mix and `VOCAB_S2` as the fallback pool, so a 1–3 card weak retry does not pull Semester 1 glosses. `/quiz` still uses the default Semester 1 fallback; that change is deferred.
+- Switching semesters remounts the page (`key={term}`), so the mix, deck, and weak list reset. A miss stored on `s2-32-3` still leads a 24+32 mix, because both `פָּלָא` ids share one rank.
+- Semester 1 Final exam vocab stays on Semester 1. The Semester 2 mix has no `f-*` ids.
+
+### Files
+
+- `src/lib/path.ts` — `/self-quiz` on `TERM2_STUDY`
+- `src/lib/vocab-s2.ts` — `itemsForTerm2Chapters` and shared `פָּלָא` rank
+- `src/lib/vocab.ts` — `quizChoices` fallback pool
+- `src/routes/self-quiz.tsx` — Semester 2 chapter picker, term reset, copy
+- `src/components/self-quiz-play.tsx` — choice pool and fallback
+- `src/components/path-hub.tsx` — Quiz myself cards
+- `scripts/self-quiz.test.mjs` and `scripts/term2-room.test.mjs` — the checks below
+- `docs/HANDOVER.md` — this section
+
+### Decisions
+
+- Build the Semester 2 mix from `VOCAB_S2`, not from `itemsForSelection`. Chapter 20 on the Semester 1 list is a different 102-word dump.
+- Deduplicate with the same `hebrew` + part of speech key as `itemsForTerm2Week`.
+- Keep `/quiz` on the old `quizChoices` fallback. Only Quiz myself needed the Semester 2 pool for this task.
+- Rank both `פָּלָא` ids together so a later-chapter miss still leads after the mix keeps the first card.
+
+### Tests actually run
+
+On 22 Dec 2026, in `/agent/repos/haday`:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 847 tests, 842 pass, 0 fail, 5 skipped
+- `node --test scripts/self-quiz.test.mjs scripts/term2-room.test.mjs scripts/active-study.test.mjs` — 17 pass, 0 fail
+
+The new checks cover an empty chapter array, a 1–3 card `s2-` four-choice retry, `secondTermBlock("/self-quiz", 2)` open, hall mode back to `/bbh`, no final-exam id in the Semester 2 mix, and `key={term}` in `src/routes/self-quiz.tsx`.
+
+### What the screens showed
+
+Auth was off on a local production preview (`VITE_AUTH_ENABLED=false`) so the Dev User could open the rooms. No new account was created.
+
+- Semester 2 Practice showed Quiz, then Quiz myself (“Combine chapters into one quiz.”), then Special sets. Final exam vocab was not on that list.
+- Semester 2 `/self-quiz` hid Weeks, showed chapters 20–35, and with chapters 20 and 24 selected read “30 words across 2 chapters — full deck, no cap.”
+- A 4-choice sitting of chapter 20 opened 15 cards. The first card `מַעֲשֶׂה` offered Semester 2 glosses only.
+- Semester 1 Practice still showed Final exam vocab and Quiz myself (“Combine weeks and chapters into one quiz.”). Semester 1 Quiz myself still showed Weeks and chapters 1–19.
+
+### Next step
+
+Do not merge until the Chairman says yes. Merging to main auto-deploys via `.github/workflows/main_haday.yml`. `/quiz` four-choice fallback is still the Semester 1 list.
+
 ## Final exam vocab stays on Semester 1
 
 Branch: `cursor/semester1-final-exam-vocab-4f1a`

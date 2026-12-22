@@ -863,13 +863,13 @@ export function closeItems(item: VocabItem, pool: VocabItem[], n = 3): VocabItem
 }
 
 /** Four glosses: the lemma plus three hard traps from the same / nearby week-chapter mix. */
-export function quizChoices(item: VocabItem, pool: VocabItem[], n = 4): string[] {
+export function quizChoices(item: VocabItem, pool: VocabItem[], n = 4, fallback: VocabItem[] = VOCAB): string[] {
   const need = Math.max(1, n - 1);
   const rings: VocabItem[][] = [
     pool.filter((v) => v.id !== item.id && (v.chapter === item.chapter || Math.abs(v.chapter - item.chapter) <= 1)),
     pool.filter((v) => v.id !== item.id && Math.abs(v.chapter - item.chapter) <= 3),
-    VOCAB.filter((v) => v.id !== item.id && Math.abs(v.chapter - item.chapter) <= 2),
-    VOCAB.filter((v) => v.id !== item.id && (Math.abs(v.chapter - item.chapter) <= 4 || v.pos === item.pos)),
+    fallback.filter((v) => v.id !== item.id && Math.abs(v.chapter - item.chapter) <= 2),
+    fallback.filter((v) => v.id !== item.id && (Math.abs(v.chapter - item.chapter) <= 4 || v.pos === item.pos)),
   ];
   const seen = new Set<string>([item.gloss]);
   const distractors: string[] = [];
@@ -889,7 +889,7 @@ export function quizChoices(item: VocabItem, pool: VocabItem[], n = 4): string[]
     if (distractors.length >= need) break;
   }
   if (distractors.length < need) {
-    for (const x of VOCAB) {
+    for (const x of fallback) {
       if (distractors.length >= need) break;
       if (x.id === item.id || seen.has(x.gloss)) continue;
       if (glossMatches(item, x.gloss) || glossMatches(x, item.gloss) || sharesSense(item, x)) continue;

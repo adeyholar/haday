@@ -255,7 +255,13 @@ export function term2ById(id: string): VocabItem | undefined {
 export function itemsForTerm2Week(week: number): VocabItem[] {
   const row = TERM2_WEEKS.find((item) => item.week === week);
   if (!row) return [];
-  const set = new Set<number>(row.chapters);
+  return itemsForTerm2Chapters([...row.chapters]);
+}
+
+/** Semester 2 chapters in VOCAB_S2 list order. Same hebrew+pos key as a single week. */
+export function itemsForTerm2Chapters(chapters: number[]): VocabItem[] {
+  if (!chapters.length) return [];
+  const set = new Set(chapters);
   const seenKey = new Set<string>();
   const out: VocabItem[] = [];
   for (const item of VOCAB_S2) {
@@ -266,6 +272,16 @@ export function itemsForTerm2Week(week: number): VocabItem[] {
     out.push(item);
   }
   return out;
+}
+
+/** פָּלָא is listed in chapter 24 and again in 32. A miss on either card ranks both. */
+export const TERM2_PALA_IDS = ["s2-24-12", "s2-32-3"] as const;
+
+export function term2CardRank(rankOf: (id: string) => number, id: string): number {
+  if (id === TERM2_PALA_IDS[0] || id === TERM2_PALA_IDS[1]) {
+    return Math.max(rankOf(TERM2_PALA_IDS[0]), rankOf(TERM2_PALA_IDS[1]));
+  }
+  return rankOf(id);
 }
 
 export function term2StudyMeta(week: number): { label: string; hint: string } {
