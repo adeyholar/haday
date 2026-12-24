@@ -4,7 +4,7 @@
 
 Branch: `cursor/onboarding-wizard-5082`
 
-Code commit: `7c9a402` (`7c9a4021b0686c724583eb450e39c44db3a8ab67`). This note follows that commit.
+Code commit: `0501f87` (`0501f874b388321a8405387d6dd7d8a423e27612`). This note follows that commit. The first onboarding commit was `7c9a402` (`7c9a4021b0686c724583eb450e39c44db3a8ab67`).
 
 Started from `main` at `75f9080` (`75f9080f8a9802dc2569a9858df00f92cf3ab3ba`).
 
@@ -21,7 +21,7 @@ The pop-up asks two separate questions:
 1. How did you hear about HaDay? College or school, Online Bible school, or Internet or a friend. The answer is required and saved. It does not choose the path.
 2. Why are you studying Hebrew? Academic / schoolwork confirms the Grammar Path. Personal study or non-academic Hebrew school shows Grammar Path and Scripture Path side by side, with no default recommendation. The student picks one and confirms.
 
-Confirming saves `path`, `heard_source`, and `study_purpose`, then opens `/bbh` or `/iibs`.
+Confirming saves `path`, `heard_source`, and `study_purpose`, then opens `/bbh` or `/iibs`. A second Confirm at the same moment does not overwrite that row. The losing save returns "This account already has a study path."
 
 ### Files
 
@@ -43,22 +43,23 @@ Confirming saves `path`, `heard_source`, and `study_purpose`, then opens `/bbh` 
 - Heard source is stored and never used to decide Grammar Path or Scripture Path.
 - Academic study always opens the Grammar Path. Personal study shows both paths with no recommendation.
 - `choosePath` now refuses an overwrite instead of returning the path already stored.
+- The insert uses `on conflict (user_id) do nothing`. If no row is inserted, the save returns the same friendly already-placed message. Confirm stays locked while a save is in flight.
 - The pop-up is mounted in the signed-in shell so it still appears if the student opens a shared page before finishing.
 - `docs/ASBUILT.md` still describes the old Create account path questions. It was left unchanged because it was outside the listed scope.
 
 ### Tests actually run
 
-On 24 Dec 2026, in `/agent/repos/haday`, on the tree at `7c9a402`:
+On 24 Dec 2026, in `/agent/repos/haday`, after the double-save fix at `0501f87`:
 
 - `npm run typecheck` — exit 0
-- `node --test scripts/onboarding.test.mjs` — 14 pass, 0 fail
-- `node --test scripts/*.test.mjs` — 862 tests, 857 pass, 0 fail, 5 skipped
-- `npx eslint src/components/onboarding-wizard-modal.tsx src/components/signed-in-shell.tsx src/lib/onboarding.ts src/lib/path.ts src/lib/learner-path.ts src/lib/path-names.ts src/routes/login.tsx src/routes/index.tsx scripts/onboarding.test.mjs --max-warnings 0` — exit 0
-- `node scripts/audit-lemmas.mjs` — exit 0 (`lemma audit { a: 4, b: 2762, c: 0, d: 12993, e: 0, f: 760, g: 6572, h: 0 }`)
+- `node --test scripts/onboarding.test.mjs` — 15 pass, 0 fail
+- `node --test scripts/*.test.mjs` — 863 tests, 858 pass, 0 fail, 5 skipped
+- `npx eslint src/lib/onboarding.ts src/components/onboarding-wizard-modal.tsx scripts/onboarding.test.mjs --max-warnings 0` — exit 0
 - `npm run build` — exit 0. Vite and Nitro finished. `db:migrate` printed `DATABASE_URL not set — skipping (the PGLite fallback migrates itself).`
-- PGLite applied `migrations/0012_path.sql`, then `migrations/0018_onboarding.sql` twice. Columns present: `cleared, heard_source, path, study_purpose, updated_at, user_id`
 
-The new checks reject a signed-out caller, a missing or invalid `heard_source`, a missing or invalid `study_purpose`, academic study saved as Scripture Path, and an overwrite of an already-set path.
+The earlier checks on `7c9a402` still stand: `npx eslint` on the onboarding files exited 0, `node scripts/audit-lemmas.mjs` exited 0, and PGLite applied `migrations/0018_onboarding.sql` twice.
+
+The checks reject a signed-out caller, a missing or invalid `heard_source`, a missing or invalid `study_purpose`, academic study saved as Scripture Path, and an overwrite of an already-set path. Two concurrent saves for the same new user leave one stored path and return the friendly already-placed message for the other save.
 
 ### What the screens showed
 
