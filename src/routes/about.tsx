@@ -3,6 +3,7 @@ import { Panel } from "@/components/panel";
 import { ContactLink, PublicFooter } from "@/components/public-footer";
 import { AUTHOR, ABOUT_DESCRIPTION, FFIM, PERSON_JSON_LD } from "@/lib/author";
 import { CLASS_SITE, CONTACT_EMAIL } from "@/lib/class-site";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { shareMeta } from "@/lib/seo";
 
 const TITLE = "About | HaDay HebRabbAi Mentor";
@@ -58,7 +59,8 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT_JSON_LD) }} />
+      {/* audited-safe: serializeJsonLd escapes < so about JSON-LD cannot break out of the script tag. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ABOUT_JSON_LD) }} />
       <Panel>
         <h1 className="font-display text-4xl font-bold tracking-tight text-ink">About HaDay HebRabbAi Mentor</h1>
         <p className="mt-3 max-w-prose leading-relaxed text-muted">{AUTHOR.shortBio}</p>

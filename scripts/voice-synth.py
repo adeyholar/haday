@@ -36,7 +36,7 @@ async def one(text: str, voice: str, dest: Path, rate: str) -> bool:
         return False
 
 
-async def run(args: argparse.Namespace) -> int:
+async def synthesize_corpus(args: argparse.Namespace) -> int:
     items = json.loads(CORPUS.read_text())
     sem = asyncio.Semaphore(args.jobs)
     manifest: dict[str, dict[str, str]] = {}
@@ -79,7 +79,7 @@ def main() -> int:
     if not CORPUS.exists():
         print("Run: node scripts/export-voice-corpus.mjs", file=sys.stderr)
         return 1
-    return asyncio.run(run(args))
+    return asyncio.run(synthesize_corpus(args))
 
 
 if __name__ == "__main__":

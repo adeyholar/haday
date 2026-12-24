@@ -31,5 +31,7 @@ COPY --from=build /app/public/vocab-art ./.output/public/vocab-art
 COPY data/wlc ./data/wlc
 COPY migrations ./migrations
 COPY scripts ./scripts
+RUN chown -R node:node /app
+USER node
 EXPOSE 8080
 CMD ["sh", "-c", "node scripts/migrate.mjs && node scripts/copy-from-neon.mjs && node .output/server/index.mjs"]

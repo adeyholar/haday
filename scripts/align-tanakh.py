@@ -800,7 +800,9 @@ def audio_path(book: str, chapter: int) -> Path:
     last_err: Exception | None = None
     for _ in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=90) as res, tmp.open("wb") as fh:
+            if not url.startswith("https://"):
+                raise RuntimeError("only https URLs are allowed")
+            with urllib.request.urlopen(req, timeout=90) as res, tmp.open("wb") as fh:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- URL is https://mechon-mamre.org/mp3/ plus a local filename
                 fh.write(res.read())
             if tmp.stat().st_size < 20_000:
                 tmp.unlink(missing_ok=True)

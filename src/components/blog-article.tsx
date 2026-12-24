@@ -4,13 +4,15 @@ import { Panel } from "@/components/panel";
 import { PublicFooter } from "@/components/public-footer";
 import { AUTHOR } from "@/lib/author";
 import { postJsonLd } from "@/lib/blog-jsonld";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { blogDate, pathsCtaHtml, renderTeaching, TEACHING_SECTIONS, type Teaching } from "@/lib/teaching-text";
 
 export function BlogArticle({ post, related }: { post: Teaching; related: Teaching[] }) {
   const section = TEACHING_SECTIONS[post.section];
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd(post)) }} />
+      {/* audited-safe: serializeJsonLd escapes < so post fields cannot break out of the script tag. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(postJsonLd(post)) }} />
       <article className="mt-4">
         <Panel>
           <p className="text-sm text-muted">
@@ -46,10 +48,8 @@ export function BlogArticle({ post, related }: { post: Teaching; related: Teachi
           {post.image ? (
             <img src={post.image} alt={post.imageAlt} width={1200} height={675} loading="lazy" className="mt-4 w-full rounded-[var(--radius-md)]" />
           ) : null}
-          <div
-            className="blog-body mt-4 max-w-prose leading-relaxed text-ink"
-            dangerouslySetInnerHTML={{ __html: renderTeaching(post.body) }}
-          />
+          {/* audited-safe: renderTeaching escapes HTML and allowlists links, images.haday.app pictures, and 11-character YouTube ids. */}
+          <div className="blog-body mt-4 max-w-prose leading-relaxed text-ink" dangerouslySetInnerHTML={{ __html: renderTeaching(post.body) }} />
         </Panel>
       </article>
       {post.section === "teachings" ? (
@@ -60,6 +60,7 @@ export function BlogArticle({ post, related }: { post: Teaching; related: Teachi
         </Panel>
       ) : (
         <Panel className="mt-4">
+          {/* audited-safe: pathsCtaHtml returns a constant pair of same-origin study-path links. */}
           <div dangerouslySetInnerHTML={{ __html: pathsCtaHtml() }} />
         </Panel>
       )}

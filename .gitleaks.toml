@@ -1,0 +1,11 @@
+# HaDay gitleaks allowlist. Paradigm JSON uses a public "key" field for
+# grammar labels such as Qal.yiqtol.3ms. Those values are not credentials.
+title = "HaDay gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public paradigm form labels stored under a JSON key field"
+paths = ['''data/paradigms/weak-geminate\.json''']
+regexes = ['''"key"\s*:\s*"Qal\.[A-Za-z0-9.]+"''']

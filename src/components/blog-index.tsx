@@ -3,6 +3,7 @@ import { Panel } from "@/components/panel";
 import { PublicFooter } from "@/components/public-footer";
 import { ReadingLink } from "@/components/reading-link";
 import { blogIndexJsonLd } from "@/lib/blog-jsonld";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { VOCABULARY_ARTICLE, type HomeReading } from "@/lib/home-readings";
 import {
   BLOG_HOME,
@@ -40,7 +41,8 @@ export function BlogIndex({ filter, posts }: { filter: BlogFilter; posts: Teachi
   const intro = filter === "all" ? BLOG_HOME.intro : TEACHING_SECTIONS[filter].intro;
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogIndexJsonLd(filter, posts)) }} />
+      {/* audited-safe: serializeJsonLd escapes < so index JSON-LD cannot break out of the script tag. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogIndexJsonLd(filter, posts)) }} />
       <Panel>
         <nav aria-label="Breadcrumb">
           <p className="text-sm text-muted">

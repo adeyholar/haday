@@ -12,6 +12,7 @@ import {
   METHOD_TITLE,
   METHOD_URL,
 } from "@/lib/vocab-method";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/how-to-memorize-biblical-hebrew-vocabulary")({
@@ -25,7 +26,8 @@ export const Route = createFileRoute("/how-to-memorize-biblical-hebrew-vocabular
 function MethodPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(METHOD_JSON_LD) }} />
+      {/* audited-safe: serializeJsonLd escapes < so method JSON-LD cannot break out of the script tag. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(METHOD_JSON_LD) }} />
       <Panel>
         <PublicReturn />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">HaDay · method</p>

@@ -71,8 +71,10 @@ def parse_vocab() -> list[tuple[str, str, str]]:
 
 def download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if not str(url).startswith("https://"):
+        raise ValueError("only https URLs are allowed")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as res, dest.open("wb") as f:
+    with urllib.request.urlopen(req, timeout=180) as res, dest.open("wb") as f:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- download() refuses any URL that is not https
         while True:
             chunk = res.read(256 * 1024)
             if not chunk:

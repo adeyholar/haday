@@ -5,6 +5,7 @@ import { PublicFooter } from "@/components/public-footer";
 import { publicWord } from "@/lib/public-catalog";
 import { occurrenceLabel, prefixNote, wordJsonLd, wordPath } from "@/lib/public-reading";
 import { loadSearchIndexable } from "@/lib/search-indexable";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { canonicalUrl, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/words/$slug")({
@@ -30,7 +31,8 @@ function WordPage() {
   const prefix = prefixNote(word.lemma);
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">
-      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(wordJsonLd(word)) }} /> : null}
+      {/* audited-safe: serializeJsonLd escapes < so word fields cannot break out of the script tag. */}
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(wordJsonLd(word)) }} /> : null}
       <Panel>
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">{word.strong}</p>
         <h1 className="he-word mt-3 text-5xl leading-relaxed" dir="rtl" lang="he">

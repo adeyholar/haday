@@ -188,7 +188,7 @@ test("a table keeps alignment, escapes a cell, and marks Hebrew", () => {
   assert.match(html, /<th scope="col" style="text-align:center">Center<\/th>/);
   assert.match(html, /<th scope="col" style="text-align:right">Right<\/th>/);
   assert.match(html, /a \| b/);
-  assert.equal(html.includes("<script>"), false);
+  assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
   assert.equal(html.includes("alert(1)"), true);
   assert.match(html, /<td style="text-align:right"><span dir="rtl" lang="he"/);
 });
@@ -238,7 +238,7 @@ test("a table with nine columns is rejected", () => {
 
 test("the teaching body escapes html and marks Hebrew", () => {
   const html = renderTeaching("A word <script>alert(1)</script> and **שלום** in the line.");
-  assert.equal(html.includes("<script>"), false);
+  assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
   assert.match(html, /dir="rtl" lang="he"/);
   assert.match(html, /<strong>/);
 });
@@ -277,7 +277,7 @@ test("related posts stay in the same section", () => {
 test("a verse box stays right to left and html stays escaped", () => {
   const html = renderTeaching('[verse ref="Gen 1:1"]בְּרֵאשִׁית <script>[/verse]');
   assert.match(html, /dir="rtl" lang="he"/);
-  assert.equal(html.includes("<script>"), false);
+  assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
   assert.match(html, /Gen 1:1/);
 });
 

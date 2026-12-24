@@ -114,6 +114,7 @@ function RootDocument() {
     <html lang="en" className="antialiased" data-lamp={readLamp() === "light" ? undefined : readLamp()} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* audited-safe: LAMP_BOOT is a constant theme bootstrap with no request or user input. */}
         <script dangerouslySetInnerHTML={{ __html: LAMP_BOOT }} />
       </head>
       <body>

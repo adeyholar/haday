@@ -5,6 +5,7 @@ import { PublicFooter } from "@/components/public-footer";
 import { PUBLIC_WORDS, publicVerse, publicVerseText } from "@/lib/public-catalog";
 import { verseJsonLd, versePath } from "@/lib/public-reading";
 import { loadSearchIndexable } from "@/lib/search-indexable";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { canonicalUrl, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/verses/$id")({
@@ -29,7 +30,8 @@ function VersePage() {
   const linked = PUBLIC_WORDS.filter((word) => word.verseId === verse.id);
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">
-      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(verseJsonLd(verse)) }} /> : null}
+      {/* audited-safe: serializeJsonLd escapes < so verse fields cannot break out of the script tag. */}
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(verseJsonLd(verse)) }} /> : null}
       <Panel>
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">Westminster Leningrad Codex</p>
         <h1 className="mt-2 font-display text-4xl font-bold text-ink">{verse.label}</h1>
