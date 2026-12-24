@@ -22,16 +22,15 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=8080
-COPY package.json package-lock.json ./
+COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY --from=build /app/.output ./.output
-COPY --from=build /app/public/tanakh/query-index.json ./.output/public/tanakh/query-index.json
-COPY --from=build /app/public/tanakh/query-index.json ./public/tanakh/query-index.json
-COPY --from=build /app/public/vocab-art ./.output/public/vocab-art
-COPY data/wlc ./data/wlc
-COPY migrations ./migrations
-COPY scripts ./scripts
-RUN chown -R node:node /app
+COPY --chown=node:node --from=build /app/.output ./.output
+COPY --chown=node:node --from=build /app/public/tanakh/query-index.json ./.output/public/tanakh/query-index.json
+COPY --chown=node:node --from=build /app/public/tanakh/query-index.json ./public/tanakh/query-index.json
+COPY --chown=node:node --from=build /app/public/vocab-art ./.output/public/vocab-art
+COPY --chown=node:node data/wlc ./data/wlc
+COPY --chown=node:node migrations ./migrations
+COPY --chown=node:node scripts ./scripts
 USER node
 EXPOSE 8080
 CMD ["sh", "-c", "node scripts/migrate.mjs && node scripts/copy-from-neon.mjs && node .output/server/index.mjs"]
