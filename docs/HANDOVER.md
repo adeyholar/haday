@@ -1,5 +1,80 @@
 # Handover
 
+## New-user onboarding wizard
+
+Branch: `cursor/onboarding-wizard-5082`
+
+Code commit: `7c9a402` (`7c9a4021b0686c724583eb450e39c44db3a8ab67`). This note follows that commit.
+
+Started from `main` at `75f9080` (`75f9080f8a9802dc2569a9858df00f92cf3ab3ba`).
+
+Nothing was merged. Nothing was deployed. No password, secret, or host setting is in this note.
+
+### What this branch does
+
+Create account asks only for name, email, password, and the age/privacy tick, plus Google and X when those buttons are offered. The old "How did you hear about HaDay?" path questions are gone from Create account and from `/`.
+
+A signed-in account whose `learner_path.path` is empty sees one pop-up on first sign-in. That includes a new email, Google, or X account, and an existing account that still has no path. The owner and a returning student who already has a path do not see it.
+
+The pop-up asks two separate questions:
+
+1. How did you hear about HaDay? College or school, Online Bible school, or Internet or a friend. The answer is required and saved. It does not choose the path.
+2. Why are you studying Hebrew? Academic / schoolwork confirms the Grammar Path. Personal study or non-academic Hebrew school shows Grammar Path and Scripture Path side by side, with no default recommendation. The student picks one and confirms.
+
+Confirming saves `path`, `heard_source`, and `study_purpose`, then opens `/bbh` or `/iibs`.
+
+### Files
+
+- `src/routes/login.tsx` — Create account no longer asks referral or path questions, and no longer stores `haday-path-intent`
+- `src/routes/index.tsx` — signed-in students with no path wait for the pop-up instead of the old chooser
+- `src/components/onboarding-wizard-modal.tsx` — the accessible first-sign-in dialog
+- `src/components/signed-in-shell.tsx` — shows the pop-up on any signed-in page while the path is empty. This file is outside the original list because the pop-up has to appear even if the student opens Account before finishing
+- `src/lib/onboarding.ts` — labels, purpose routing, validation, and the save that refuses a signed-out caller or an already-set path
+- `src/lib/path.ts` — heard source no longer maps to a path; the home chooser is for a visitor or the owner
+- `src/lib/path-names.ts` — Create account line no longer ties a referral to a path
+- `src/lib/learner-path.ts` — runtime columns stay in sync; `choosePath` saves the onboarding answers
+- `migrations/0018_onboarding.sql` — nullable `heard_source` and `study_purpose`
+- `scripts/onboarding.test.mjs` — happy paths and negative cases
+- `scripts/path-ladder.test.mjs`, `scripts/google-sign-in.test.mjs`, `scripts/x-sign-in.test.mjs` — old path-intent assertions updated
+- `docs/HANDOVER.md` — this section
+
+### Decisions
+
+- Heard source is stored and never used to decide Grammar Path or Scripture Path.
+- Academic study always opens the Grammar Path. Personal study shows both paths with no recommendation.
+- `choosePath` now refuses an overwrite instead of returning the path already stored.
+- The pop-up is mounted in the signed-in shell so it still appears if the student opens a shared page before finishing.
+- `docs/ASBUILT.md` still describes the old Create account path questions. It was left unchanged because it was outside the listed scope.
+
+### Tests actually run
+
+On 24 Dec 2026, in `/agent/repos/haday`, on the tree at `7c9a402`:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/onboarding.test.mjs` — 14 pass, 0 fail
+- `node --test scripts/*.test.mjs` — 862 tests, 857 pass, 0 fail, 5 skipped
+- `npx eslint src/components/onboarding-wizard-modal.tsx src/components/signed-in-shell.tsx src/lib/onboarding.ts src/lib/path.ts src/lib/learner-path.ts src/lib/path-names.ts src/routes/login.tsx src/routes/index.tsx scripts/onboarding.test.mjs --max-warnings 0` — exit 0
+- `node scripts/audit-lemmas.mjs` — exit 0 (`lemma audit { a: 4, b: 2762, c: 0, d: 12993, e: 0, f: 760, g: 6572, h: 0 }`)
+- `npm run build` — exit 0. Vite and Nitro finished. `db:migrate` printed `DATABASE_URL not set — skipping (the PGLite fallback migrates itself).`
+- PGLite applied `migrations/0012_path.sql`, then `migrations/0018_onboarding.sql` twice. Columns present: `cleared, heard_source, path, study_purpose, updated_at, user_id`
+
+The new checks reject a signed-out caller, a missing or invalid `heard_source`, a missing or invalid `study_purpose`, academic study saved as Scripture Path, and an overwrite of an already-set path.
+
+### What the screens showed
+
+A local production server on port 8093, mail disabled, with a test mailbox. Create account shots also match the shorter form.
+
+- Create account, desktop and 390px: name, email, password, and the age tick. No referral question.
+- After first sign-in, the pop-up asked how they heard, with the three clean labels and no path names.
+- The second question asked why they are studying Hebrew.
+- Academic study showed a Grammar Path confirmation.
+- Personal study showed Grammar Path and Scripture Path together, neither preselected.
+- After confirming Grammar Path, `/` no longer showed the pop-up.
+
+### Next step
+
+Do not merge until the Chairman says yes. Merging to main auto-deploys via `.github/workflows/main_haday.yml`.
+
 ## Semester 2 Quiz myself
 
 Branch: `cursor/semester2-self-quiz-79e0`
