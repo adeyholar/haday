@@ -1,11 +1,18 @@
 # HaDay gitleaks allowlist. Paradigm JSON uses a public "key" field for
 # grammar labels such as Qal.yiqtol.3ms. Those values are not credentials.
+# Scope the exception to generic-api-key plus the paradigm label line so
+# every other rule still scans the file.
 title = "HaDay gitleaks config"
 
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Public paradigm form labels stored under a JSON key field"
-paths = ['''data/paradigms/weak-geminate\.json''']
-regexes = ['''"key"\s*:\s*"Qal\.[A-Za-z0-9.]+"''']
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Public paradigm form labels stored under a JSON key field"
+  condition = "AND"
+  paths = ['''weak-geminate\.json''']
+  regexTarget = "line"
+  regexes = ['''"key"\s*:\s*"[A-Za-z]+\.[A-Za-z0-9.-]+"''']
