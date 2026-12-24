@@ -218,6 +218,45 @@ describe("onboarding is saved once", () => {
     assert.equal(rows.rows[0].path, "bbh");
     assert.equal(rows.rows[0].heard_source, null);
   });
+
+  test("two saves at the same moment keep the first path and return a friendly refusal", async () => {
+    const { pg, sql } = await bootPathTable();
+    const first = {
+      path: "bbh",
+      heard_source: "college",
+      study_purpose: "academic",
+    };
+    const second = {
+      path: "iibs",
+      heard_source: "other",
+      study_purpose: "personal_or_non_academic",
+    };
+    const results = await Promise.all([
+      onboarding.saveOnboarding(sql, "user-race", first),
+      onboarding.saveOnboarding(sql, "user-race", second),
+    ]);
+    const ok = results.filter((result) => result.ok);
+    const refused = results.filter((result) => !result.ok);
+    assert.equal(ok.length, 1);
+    assert.equal(refused.length, 1);
+    assert.equal(refused[0].error, "This account already has a study path.");
+    assert.doesNotMatch(String(refused[0].error), /duplicate key|unique constraint|learner_path_pkey/i);
+    const rows = await pg.query(
+      `select path, heard_source, study_purpose from learner_path where user_id = $1`,
+      ["user-race"],
+    );
+    assert.equal(rows.rowCount, 1);
+    const winner = ok[0].path;
+    assert.equal(rows.rows[0].path, winner);
+    if (winner === "bbh") {
+      assert.equal(rows.rows[0].heard_source, "college");
+      assert.equal(rows.rows[0].study_purpose, "academic");
+    } else {
+      assert.equal(winner, "iibs");
+      assert.equal(rows.rows[0].heard_source, "other");
+      assert.equal(rows.rows[0].study_purpose, "personal_or_non_academic");
+    }
+  });
 });
 
 describe("Create account and the home page no longer ask the old path questions", () => {
@@ -252,5 +291,8 @@ describe("Create account and the home page no longer ask the old path questions"
     assert.match(read("src/lib/learner-path.ts"), /heard_source/);
     assert.match(read("src/lib/learner-path.ts"), /study_purpose/);
     assert.match(read("src/lib/learner-path.ts"), /authMiddleware/);
+    assert.match(read("src/lib/onboarding.ts"), /on conflict \(user_id\) do nothing/);
+    assert.match(modal, /disabled=\{busy/);
+    assert.match(modal, /saving\.current/);
   });
 });

@@ -22,6 +22,7 @@ export function OnboardingWizardModal({ onPlaced }: { onPlaced: (path: StudyPath
   const [purpose, setPurpose] = useState<StudyPurpose | "">("");
   const [pathChoice, setPathChoice] = useState<StudyPath | "">("");
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -62,7 +63,8 @@ export function OnboardingWizardModal({ onPlaced }: { onPlaced: (path: StudyPath
   }, [step]);
 
   async function save(path: StudyPath) {
-    if (busy || !heard || !purpose) return;
+    if (saving.current || busy || !heard || !purpose) return;
+    saving.current = true;
     setBusy(true);
     setError("");
     try {
@@ -71,6 +73,7 @@ export function OnboardingWizardModal({ onPlaced }: { onPlaced: (path: StudyPath
       });
       if (!result.ok) {
         setError(result.error);
+        saving.current = false;
         setBusy(false);
         return;
       }
@@ -80,6 +83,7 @@ export function OnboardingWizardModal({ onPlaced }: { onPlaced: (path: StudyPath
       window.location.assign(result.path === "iibs" ? "/iibs" : "/bbh");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save that choice.");
+      saving.current = false;
       setBusy(false);
     }
   }

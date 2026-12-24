@@ -88,9 +88,12 @@ export async function saveOnboarding(
     select path from learner_path where user_id = ${userId}
   `;
   if (isStudyPath(existing[0]?.path)) return { ok: false, error: ONBOARDING_ALREADY };
-  await sql`
+  const inserted = await sql<{ user_id: string }>`
     insert into learner_path (user_id, path, heard_source, study_purpose)
     values (${userId}, ${parsed.path}, ${parsed.heard_source}, ${parsed.study_purpose})
+    on conflict (user_id) do nothing
+    returning user_id
   `;
+  if (!inserted[0]?.user_id) return { ok: false, error: ONBOARDING_ALREADY };
   return { ok: true, path: parsed.path };
 }
