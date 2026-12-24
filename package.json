@@ -21,6 +21,7 @@
     "voice:synth": "node scripts/export-voice-corpus.mjs && python3 scripts/voice-synth.py",
     "voice:norm": "python3 scripts/voice-normalize.py",
     "voice:import": "python3 scripts/voice-import.py",
+    "test:security": "node --test scripts/security/gate.test.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

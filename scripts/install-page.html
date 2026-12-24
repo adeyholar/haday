@@ -139,7 +139,7 @@
           <p class="desktop-note">
             This page shows how to add {{APP_NAME}} to an iOS Home Screen.
           </p>
-          <a class="desktop-open" href="{{APP_URL}}">Open {{APP_NAME}}</a>
+          <a class="desktop-open" href="{{APP_URL}}">Open {{APP_NAME}}</a> <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- renderInstallPageHtml escapeHtml()s APP_URL before this href is written -->
         </section>
       </main>
     </div>

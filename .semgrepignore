@@ -1,0 +1,2 @@
+# Verbatim Security-Gate v1 workflow. Action tags stay as shipped; do not rewrite this file.
+.github/workflows/security-gate.yml

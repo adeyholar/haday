@@ -215,7 +215,7 @@ export function grokExtensionsHeadTags(projectId = readGrokProjectId()) {
   }
   tags.push(
     `<script src="${GROK_EXTENSIONS_SCRIPT_SRC}"${
-      projectId ? ` data-project-id="${id}"` : ""
+      projectId ? ` data-project-id="${id}"` : "" // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- id is escapeHtml(projectId)
     } defer></script>`,
   );
   return tags;

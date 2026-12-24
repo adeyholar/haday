@@ -1,0 +1,427 @@
+# HaDay & JCDISN Repository Security-Gate v1
+# Drop-in: copy to .github/workflows/security-gate.yml
+# Free-tier only: gitleaks CLI, Semgrep OSS registry rules, npm audit, pip-audit,
+# plus small built-in Python guards. No paid tokens, no GitHub Advanced Security needed.
+# Repo option (optional): create .security-gate.yml at the repo root containing
+#   security-tests-required: true
+# to make missing security regression tests a hard failure (required for any app
+# with auth, APIs, storage, webhooks, or AI).
+
+name: Security Gate
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-gate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  SEMGREP_VERSION: "1.190.0"
+  PIP_AUDIT_VERSION: "2.10.1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Secrets & hygiene (#9 exposed API keys/tokens, committed .env / private keys)
+  # ---------------------------------------------------------------------------
+  secrets-and-hygiene:
+    name: Secrets & hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Reject tracked .env and private-key files
+        shell: bash
+        run: |
+          set -euo pipefail
+          bad="$(git ls-files -z | tr '\0' '\n' | python3 -c '
+          import os, sys
+          allow_env = (".env.example", ".env.sample", ".env.template", ".env.defaults")
+          key_ext = (".pem", ".key", ".p12", ".pfx", ".pkcs12", ".jks", ".keystore")
+          key_names = ("id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")
+          hits = []
+          for line in sys.stdin:
+              p = line.rstrip("\n")
+              if not p:
+                  continue
+              b = os.path.basename(p).lower()
+              if b.endswith(".pub"):
+                  continue
+              is_env = (b == ".env" or b.startswith(".env.")) and b not in allow_env
+              is_key = b.endswith(key_ext) or b in key_names or b.startswith(tuple(k + "." for k in key_names))
+              if is_env or is_key:
+                  hits.append(p)
+          print("\n".join(hits))
+          ')"
+          if [ -n "$bad" ]; then
+            echo "::error::Tracked secret-bearing files found. Remove them from git, rotate every credential they held, and add them to .gitignore:"
+            printf '%s\n' "$bad"
+            exit 1
+          fi
+          echo "OK: no tracked .env or private-key files."
+
+      - name: Install gitleaks (checksum verified)
+        shell: bash
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "/tmp/${tarball}" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  /tmp/${tarball}" | sha256sum -c -
+          tar -xzf "/tmp/${tarball}" -C /tmp gitleaks
+          /tmp/gitleaks version
+
+      - name: Scan for leaked secrets with gitleaks
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_SHA" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            echo "Scanning commits introduced by this PR (${BASE_SHA}..${HEAD_SHA})"
+            /tmp/gitleaks git . --redact=100 --no-banner --verbose --exit-code 1 --log-opts="${BASE_SHA}..${HEAD_SHA}"
+          else
+            echo "Scanning full repository history"
+            /tmp/gitleaks git . --redact=100 --no-banner --verbose --exit-code 1
+          fi
+          echo "Scanning current working tree"
+          /tmp/gitleaks dir . --redact=100 --no-banner --exit-code 1
+          echo "OK: no leaked secrets detected."
+
+  # ---------------------------------------------------------------------------
+  # 2. SAST (#1 SQLi, #2 XSS, #4 SSRF, #6 RCE, #11 mass assignment, #14/#15 input & upload validation)
+  # ---------------------------------------------------------------------------
+  sast-semgrep:
+    name: SAST (Semgrep OSS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep OSS
+        run: python3 -m pip install "semgrep==${SEMGREP_VERSION}"
+
+      - name: Run Semgrep security rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          semgrep scan \
+            --config p/owasp-top-ten \
+            --config p/security-audit \
+            --config p/secrets \
+            --error \
+            --metrics=off \
+            --disable-version-check \
+            --exclude node_modules --exclude vendor --exclude dist --exclude build \
+            .
+
+  # ---------------------------------------------------------------------------
+  # 3. Dependency audit (known-vulnerable components; High/Critical fail)
+  # ---------------------------------------------------------------------------
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Audit Node and Python dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          audited=0
+
+          mapfile -t npm_locks < <(git ls-files | grep -E '(^|/)package-lock\.json$' | grep -vE '(^|/)node_modules/' || true)
+          for lock in "${npm_locks[@]:-}"; do
+            [ -z "$lock" ] && continue
+            audited=1
+            dir="$(dirname "$lock")"
+            echo "::group::npm audit (${dir})"
+            if ! (cd "$dir" && npm audit --package-lock-only --omit=dev --audit-level=high); then
+              echo "::error file=${lock}::npm audit found High/Critical production vulnerabilities (or could not complete)."
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          if [ "${#npm_locks[@]}" -eq 0 ] && git ls-files | grep -qE '(^|/)package\.json$'; then
+            echo "::warning::package.json found without package-lock.json; commit a lockfile so dependencies can be audited."
+          fi
+
+          mapfile -t py_reqs < <(git ls-files | grep -E '(^|/)requirements[^/]*\.txt$' | grep -vE '(^|/)(\.venv|venv)/' || true)
+          mapfile -t py_projects < <(git ls-files | grep -E '(^|/)pyproject\.toml$' | grep -vE '(^|/)(\.venv|venv)/' || true)
+          if [ "${#py_reqs[@]}" -gt 0 ] || [ "${#py_projects[@]}" -gt 0 ]; then
+            python3 -m pip install --quiet "pip-audit==${PIP_AUDIT_VERSION}"
+          fi
+          for req in "${py_reqs[@]:-}"; do
+            [ -z "$req" ] && continue
+            audited=1
+            echo "::group::pip-audit (${req})"
+            if ! pip-audit --strict --progress-spinner off -r "$req"; then
+              echo "::error file=${req}::pip-audit found known vulnerabilities (or could not resolve the requirements)."
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          for proj in "${py_projects[@]:-}"; do
+            [ -z "$proj" ] && continue
+            dir="$(dirname "$proj")"
+            if ! grep -qE '^[[:space:]]*(dependencies[[:space:]]*=|\[project\.optional-dependencies\]|\[tool\.poetry\.dependencies\])' "$proj"; then
+              echo "Skipping ${proj}: no declared project dependencies."
+              continue
+            fi
+            audited=1
+            echo "::group::pip-audit (${proj})"
+            if ! pip-audit --strict --progress-spinner off "$dir"; then
+              echo "::error file=${proj}::pip-audit found known vulnerabilities (or could not resolve the project)."
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ "$audited" -eq 0 ]; then
+            echo "No Node or Python dependency manifests found; nothing to audit (static/IaC repo)."
+          fi
+          exit "$status"
+
+  # ---------------------------------------------------------------------------
+  # 4. Config & CORS guard (#2 XSS sinks, #5 bad CORS, #6 shell=True, #13 public buckets)
+  # ---------------------------------------------------------------------------
+  config-and-cors-guard:
+    name: Config & CORS guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Scan source and config for dangerous patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          files = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
+
+          skip_dirs = {"node_modules", "vendor", ".venv", "venv", "dist", "build", ".git"}
+          skip_ext = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".woff", ".woff2", ".ttf", ".mp4", ".md", ".mdx", ".txt", ".lock"}
+          skip_names = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock", "security-gate.yml"}
+          code_ext = {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".astro", ".html"}
+
+          allow = re.compile(r"security-gate:\s*allow\b")
+          audited = re.compile(r"audited-safe")
+
+          cors_wild = [
+              re.compile(r"access-control-allow-origin['\"]?\s*[:,=]\s*['\"]?\*", re.I),
+              re.compile(r"\borigin\s*:\s*(?:\[\s*)?['\"]\*['\"]"),
+              re.compile(r"\ballow_?origins?\s*[=:]\s*\[?\s*['\"]\*['\"]", re.I),
+              re.compile(r"\ballowed_?origins?\s*[=:]\s*\[?\s*['\"]\*['\"]", re.I),
+              re.compile(r"\.allow_origin\(\s*(?:Any\s*::\s*)?['\"]?\*"),
+          ]
+          cors_creds = [
+              re.compile(r"allow_credentials\s*[=:]\s*(?:True|true)"),
+              re.compile(r"\bcredentials\s*:\s*true"),
+              re.compile(r"access-control-allow-credentials['\"]?\s*[:,=]\s*['\"]?true", re.I),
+              re.compile(r"supports_credentials\s*[=:]\s*(?:True|true)"),
+              re.compile(r"\.allow_credentials\(\s*true\s*\)"),
+          ]
+          public_bucket = [
+              (re.compile(r"public-read-write|public-read\b"), "public bucket ACL (#13)"),
+              (re.compile(r"\b(?:allUsers|allAuthenticatedUsers)\b"), "public GCS/storage IAM member (#13)"),
+              (re.compile(r"(?:block_public_acls|block_public_policy|restrict_public_buckets|ignore_public_acls)\s*[=:]\s*false", re.I), "S3 public access block disabled (#13)"),
+          ]
+          supabase_public = re.compile(r"\bpublic\s*:\s*true\b")
+          storage_hint = re.compile(r"storage|bucket", re.I)
+          shell_true = re.compile(r"\bshell\s*=\s*True\b")
+          xss_sink = re.compile(r"dangerouslySetInnerHTML|\bv-html\b|\{\s*@html\b|\[innerHTML\]")
+
+          findings = []
+
+          def report(path, lineno, label, text):
+              findings.append((path, lineno, label, text.strip()[:160]))
+
+          for path in files:
+              if not path or not os.path.isfile(path):
+                  continue
+              parts = path.split("/")
+              if any(p in skip_dirs for p in parts[:-1]):
+                  continue
+              base = parts[-1]
+              ext = os.path.splitext(base)[1].lower()
+              if base in skip_names or ext in skip_ext:
+                  continue
+              try:
+                  with open(path, "r", encoding="utf-8", errors="replace") as fh:
+                        text = fh.read()
+              except OSError:
+                  continue
+              if "\0" in text:
+                  continue
+              lines = text.splitlines()
+              if any("security-gate: allow-file" in l for l in lines[:5]):
+                  continue
+
+              def ok(i):
+                  cur = lines[i]
+                  prev = lines[i - 1] if i > 0 else ""
+                  return bool(allow.search(cur) or allow.search(prev))
+
+              for i, line in enumerate(lines):
+                  if ok(i):
+                      continue
+                  for rx, label in public_bucket:
+                      if rx.search(line):
+                          report(path, i + 1, label, line)
+                  if supabase_public.search(line) and (storage_hint.search(line) or any(storage_hint.search(l) for l in lines[max(0, i - 3): i + 4])):
+                      report(path, i + 1, "public storage bucket (#13)", line)
+                  if ext == ".py" and shell_true.search(line):
+                      report(path, i + 1, "subprocess shell=True (#6)", line)
+                  if ext in code_ext and xss_sink.search(line):
+                      prev = lines[i - 1] if i > 0 else ""
+                      if not (audited.search(line) or audited.search(prev)):
+                          report(path, i + 1, "raw HTML sink without 'audited-safe' review comment (#2)", line)
+
+              # CORS: wildcard origin AND credentialed requests anywhere in the same file (#5)
+              wild_lines = [i for i, l in enumerate(lines) if any(rx.search(l) for rx in cors_wild) and not ok(i)]
+              cred_lines = [i for i, l in enumerate(lines) if any(rx.search(l) for rx in cors_creds) and not ok(i)]
+              if wild_lines and cred_lines:
+                  i = wild_lines[0]
+                  report(path, i + 1, "wildcard CORS origin combined with credentials (#5)", lines[i])
+
+          if findings:
+              for path, lineno, label, text in findings:
+                  print(f"::error file={path},line={lineno}::{label}: {text}")
+              print(f"\nFAILED: {len(findings)} dangerous pattern(s). Fix them, or (reviewed exception only) add 'security-gate: allow <reason>' on/above the line, or 'security-gate: allow-file <reason>' in the first 5 lines.")
+              sys.exit(1)
+          print("OK: no wildcard+credentialed CORS, public bucket ACLs, shell=True, or unreviewed raw HTML sinks.")
+          PY
+
+  # ---------------------------------------------------------------------------
+  # 5. Security regression tests (#3 CSRF, #7 prompt injection, #8 sessions, #10 unauthenticated
+  #    endpoints, #11/#14 schema validation, #12 webhooks, #16 AI tool scope, #17/#18 authz/authn)
+  # ---------------------------------------------------------------------------
+  security-regression-tests:
+    name: Security regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run declared security tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=false
+          if [ -f .security-gate.yml ] && grep -Eq '^[[:space:]]*security-tests-required:[[:space:]]*true[[:space:]]*$' .security-gate.yml; then
+            required=true
+          fi
+          echo "security-tests-required: ${required}"
+          ran=0
+          status=0
+
+          # Node / TypeScript: package.json script "test:security"
+          if [ -f package.json ] && node -e 'const p=require("./package.json");process.exit(p.scripts&&p.scripts["test:security"]?0:1)'; then
+            ran=1
+            echo "::group::npm run test:security"
+            if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts --no-package-lock; fi
+            if ! npm run test:security; then
+              echo "::error::npm run test:security failed."
+              status=1
+            fi
+            echo "::endgroup::"
+          fi
+
+          # Python: pytest tests marked @pytest.mark.security
+          if git ls-files | grep -qE '(^|/)(test_[^/]*|[^/]*_test)\.py$' && git grep -qE 'pytest\.mark\.security' -- '*.py'; then
+            ran=1
+            echo "::group::pytest -m security"
+            for req in $(git ls-files | grep -E '(^|/)requirements[^/]*\.txt$' || true); do python3 -m pip install --quiet -r "$req"; done
+            if [ -f pyproject.toml ]; then python3 -m pip install --quiet . || echo "::warning::pip install . failed; running tests with already-installed dependencies only."; fi
+            python3 -m pip install --quiet pytest
+            set +e
+            python3 -m pytest -m security -q
+            rc=$?
+            set -e
+            if [ "$rc" -eq 5 ]; then
+              echo "::error::Files mention pytest.mark.security but pytest collected no security tests. Register the marker and check test paths."
+              status=1
+            elif [ "$rc" -ne 0 ]; then
+              echo "::error::pytest -m security failed (exit ${rc})."
+              status=1
+            fi
+            echo "::endgroup::"
+          fi
+
+          if [ "$ran" -eq 0 ]; then
+            msg="No security regression tests found (expected a package.json script \"test:security\" and/or pytest tests marked @pytest.mark.security)."
+            if [ "$required" = "true" ]; then
+              echo "::error::${msg} This repo declares security-tests-required: true in .security-gate.yml."
+              exit 1
+            fi
+            echo "::warning::${msg} Passing because security tests are not declared required (acceptable for static-only sites). Apps with auth, APIs, storage, webhooks, or AI must add them and set security-tests-required: true."
+            exit 0
+          fi
+          exit "$status"

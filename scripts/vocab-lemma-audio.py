@@ -61,15 +61,19 @@ def forms(item: dict) -> tuple[set[str], set[str]]:
 
 
 def get_json(url: str) -> dict:
+    if not str(url).startswith("https://"):
+        raise ValueError("only https URLs are allowed")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=40) as res:
+    with urllib.request.urlopen(req, timeout=40) as res:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- get_json() refuses any URL that is not https
         return json.loads(res.read().decode("utf-8"))
 
 
 def download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if not str(url).startswith("https://"):
+        raise ValueError("only https URLs are allowed")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as res, dest.open("wb") as f:
+    with urllib.request.urlopen(req, timeout=90) as res, dest.open("wb") as f:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- download() refuses any URL that is not https
         while True:
             chunk = res.read(64 * 1024)
             if not chunk:

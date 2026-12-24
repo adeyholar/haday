@@ -5,6 +5,7 @@ import { PublicFooter } from "@/components/public-footer";
 import { PUBLIC_WORDS } from "@/lib/public-catalog";
 import { occurrenceLabel, wordListJsonLd } from "@/lib/public-reading";
 import { loadSearchIndexable } from "@/lib/search-indexable";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { canonicalUrl, shareMeta } from "@/lib/seo";
 
 const TITLE = "Hebrew words | HaDay";
@@ -23,7 +24,8 @@ function WordIndex() {
   const { indexable } = Route.useLoaderData();
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">
-      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(wordListJsonLd()) }} /> : null}
+      {/* audited-safe: serializeJsonLd escapes < so catalog fields cannot break out of the script tag. */}
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(wordListJsonLd()) }} /> : null}
       <Panel>
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">HaDay · HebRabbAi Mentor</p>
         <h1 className="mt-2 font-display text-4xl font-bold text-ink">Hebrew words</h1>

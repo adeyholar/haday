@@ -399,7 +399,7 @@ test("renders install page markup", () => {
 
 test("escapes host-derived values in the install page", () => {
   const html = renderInstallPage("<script>alert(1)</script>", "/?install=1&platform=ios");
-  assert.equal(html.includes("<script>alert(1)</script>"), false);
+  assert.equal(html.includes("<script>alert(1)</script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that the payload was escaped
 });
 
 test("renders the manifest with the per-app name", () => {

@@ -109,8 +109,10 @@ HE_LETTER = re.compile(r"[\u05D0-\u05EA]")
 
 
 def fetch(url: str) -> bytes:
+    if not str(url).startswith("https://"):
+        raise ValueError("only https URLs are allowed")
     req = urllib.request.Request(url, headers={"User-Agent": "HaDayTanakhBuilder/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as res:
+    with urllib.request.urlopen(req, timeout=120) as res:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- fetch() refuses any URL that is not https
         return res.read()
 
 

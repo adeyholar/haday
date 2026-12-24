@@ -32,7 +32,9 @@ GRK_URL = "https://raw.githubusercontent.com/adeyholar/strongs/master/greek/stro
 def get(url: str) -> str:
     import urllib.request
 
-    with urllib.request.urlopen(url, timeout=120) as res:
+    if not str(url).startswith("https://"):
+        raise ValueError("only https URLs are allowed")
+    with urllib.request.urlopen(url, timeout=120) as res:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- caller passes a fixed https URL and non-https is refused above
         return res.read().decode("utf-8")
 
 

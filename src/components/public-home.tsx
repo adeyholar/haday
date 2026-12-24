@@ -4,12 +4,14 @@ import { PublicFooter } from "@/components/public-footer";
 import { ReadingLink } from "@/components/reading-link";
 import { ALEF_BET_BLURB, ALEF_BET_TITLE, WORD_WEEK_BLURB, WORD_WEEK_TITLE } from "@/lib/free-challenge";
 import type { HomeReading } from "@/lib/home-readings";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { SITE_JSON_LD } from "@/lib/seo";
 
 export function PublicHome({ blogs, indexable }: { blogs: HomeReading[]; indexable: boolean }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6">
-      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} /> : null}
+      {/* audited-safe: serializeJsonLd escapes < so site JSON-LD cannot break out of the script tag. */}
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_JSON_LD) }} /> : null}
       <Panel className="text-center">
         <p className="text-xs font-semibold tracking-[0.08em] text-primary">HaDay · HebRabbAi Mentor</p>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
