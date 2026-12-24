@@ -245,8 +245,15 @@ export function toPublicAppUrl(url: string): string {
   }
 }
 
+/** Read NODE_ENV at runtime so a production bundle cannot bake the test mailbox on. */
+function runtimeNodeEnv(): string {
+  const key = ["NODE", "ENV"].join("_");
+  return String(process.env[key] ?? "");
+}
+
 /** Security tests set this to a temp file so they can finish email verification. */
 function captureTestMailbox(opts: { to: string; subject: string; text: string }): void {
+  if (runtimeNodeEnv() === "production") return;
   const path = env("HADAY_TEST_MAILBOX");
   if (!path) return;
   try {
