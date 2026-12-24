@@ -214,6 +214,40 @@ test("private server functions declare auth middleware; public ones stay on the 
   }
 });
 
+test("admin mutations check the owner on the server", () => {
+  const admin = read("src/lib/admin.ts");
+  for (const name of [
+    "listRoster",
+    "listLegacyBrokerAccounts",
+    "getMailerStatus",
+    "listPendingResets",
+    "issuePasswordReset",
+    "revokePasswordReset",
+    "revokeAllPasswordResets",
+    "removeUser",
+    "createDemoAccount",
+  ]) {
+    assert.match(
+      admin,
+      new RegExp(`${name}[\\s\\S]*(?:assertAdmin|requireAdmin)\\(context\\.userId\\)`),
+      name,
+    );
+  }
+  assert.match(read("src/lib/voice.ts"), /saveVoiceClip[\s\S]*assertAdmin\(context\.userId\)/);
+  assert.match(read("src/lib/blog-images.ts"), /presignBlogImage[\s\S]*assertAdmin\(context\.userId\)/);
+  assert.match(read("src/lib/ideas.ts"), /reviewIdea[\s\S]*assertAdmin\(context\.userId\)/);
+  assert.match(read("src/lib/learner-path.ts"), /setLearnerPath[\s\S]*assertAdmin\(context\.userId\)/);
+});
+
+test("object reads and writes stay scoped to the signed-in user", () => {
+  assert.match(read("src/lib/progress.ts"), /where user_id = \$\{context\.userId\}/);
+  assert.match(read("src/lib/hand-sync.ts"), /where user_id = \$\{context\.userId\}/);
+  assert.match(read("src/lib/ideas.ts"), /where i\.user_id = \$\{context\.userId\}/);
+  assert.match(read("src/lib/paradigms/progress.ts"), /context\.userId/);
+  assert.match(read("src/lib/blog-comments.ts"), /row\.user_id !== context\.userId/);
+  assert.match(read("src/lib/learner-path.ts"), /where user_id = \$\{context\.userId\}/);
+});
+
 test("install page hrefs reject protocol-relative and off-site URLs", () => {
   assert.equal(safeInstallHref("/study?install=1&platform=ios"), "/study");
   assert.equal(safeInstallHref("//evil.example/?install=1&platform=ios"), "/");
@@ -329,6 +363,7 @@ before(async () => {
   isolatedEnv.HADAY_TEST_MAILBOX = mailboxPath;
   isolatedEnv.HADAY_MAIL_DISABLED = "1";
   isolatedEnv.VITE_AUTH_ENABLED = "true";
+  if (isolatedEnv.NODE_ENV === "production") delete isolatedEnv.NODE_ENV;
   delete isolatedEnv.TURNSTILE_SECRET_KEY;
   delete isolatedEnv.VITE_TURNSTILE_SITE_KEY;
 
@@ -597,8 +632,7 @@ test("a signed-in non-admin cannot list or remove users", async () => {
   const rosterText = await roster.text();
   assert.equal(roster.status, 403, rosterText);
   assert.match(rosterText, /Forbidden/);
-  assert.equal(rosterText.includes("@gmail.com"), false);
-  assert.equal(rosterText.includes("talk2pastoradeolaade@yahoo.com"), false);
+  assert.equal(rosterText.includes("@"), false);
 
   const removed = await callServerFn(removeId, {
     method: "POST",
