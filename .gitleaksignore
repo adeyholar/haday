@@ -1,0 +1,2 @@
+# Retired Grok preview broker secret removed on 2026-10-25 in commit c1a3287f when sign-in moved to Google directly.
+2084d915ce6db3df5e9af93a5312a79be433624e:src/lib/auth/preview.ts:generic-api-key:20
