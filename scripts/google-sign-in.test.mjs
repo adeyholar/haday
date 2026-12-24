@@ -160,12 +160,12 @@ test("Create account with nothing answered still starts Google", async () => {
   const onGoogle = login.slice(login.indexOf("async function onGoogle"), login.indexOf("async function onForgot"));
   const emailStart = login.indexOf("async function onEmail");
   const onEmail = login.slice(emailStart, login.indexOf("return (", emailStart));
-  assert.match(onGoogle, /googlePathToRemember\(mode, placed\)/);
-  assert.match(onGoogle, /stashPathIntent\(remember\)/);
+  assert.doesNotMatch(onGoogle, /stashPathIntent/);
+  assert.doesNotMatch(onGoogle, /googlePathToRemember/);
   assert.match(onGoogle, /signIn\(GOOGLE_PROVIDER_ID/);
-  assert.doesNotMatch(onGoogle, /if \(!placed\)/);
-  assert.match(onEmail, /if \(!placed\)/);
+  assert.doesNotMatch(onEmail, /if \(!placed\)/);
   assert.doesNotMatch(login, /Answer the question above to use Google/);
+  assert.doesNotMatch(login, /HEARD_PROMPT/);
 
   const { signInLanding } = await jiti.import(new URL("../src/lib/path.ts", import.meta.url).pathname);
   assert.equal(signInLanding({ path: null, admin: false }), "/");

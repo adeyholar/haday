@@ -27,12 +27,14 @@ import { loadHandBank, saveHandBank } from "@/lib/hand-sync";
 import { RedirectToSignIn, UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { BrandLockup } from "@/components/brand-lockup";
+import { OnboardingWizardModal } from "@/components/onboarding-wizard-modal";
 import { Panel } from "@/components/panel";
 import { SfxToggle } from "@/components/sfx-toggle";
 import { ScreenLamp } from "@/components/screen-lamp";
 import { getAdminStatus } from "@/lib/admin";
 import { STUDY_MENU_BLOG } from "@/lib/public-nav";
 import { getMyPath, type MyPath } from "@/lib/learner-path";
+import { shouldShowOnboarding } from "@/lib/onboarding";
 import { blockedDestination, currentDoor, homeForAccount, ownerDoorBlock, secondTermBlock, subscribeHall, subscribeTerm, termForAccount, termHallOpen, termRevisionNow, noteServerTerm } from "@/lib/path";
 import { enterTermWeek } from "@/lib/term-week";
 import { scoreboard } from "@/lib/rewards";
@@ -369,6 +371,12 @@ export function SignedInShell({ children }: { children: ReactNode }) {
   const onIibs = pathname === "/iibs" || pathname.startsWith("/iibs/");
   const iibsOnly = onIibs || (pathGate?.path === "iibs" && !pathGate.admin);
   const studentHome = pathGate ? homeForAccount(pathGate) : null;
+  const showOnboarding = shouldShowOnboarding({
+    signedIn: true,
+    resolved: pathGate != null,
+    admin: Boolean(pathGate?.admin),
+    path: pathGate?.path ?? null,
+  });
   const blocked =
     pathGate?.admin && doorReady
       ? ownerDoorBlock(pathname, currentDoor(), search)
@@ -422,6 +430,13 @@ export function SignedInShell({ children }: { children: ReactNode }) {
       </header>
 
       <main className={`mx-auto w-full px-4 pb-[calc(var(--nav-h)+var(--dock-h,0px)+0.75rem)] pt-6 ${frame}`}>{children}</main>
+      {showOnboarding ? (
+        <OnboardingWizardModal
+          onPlaced={(path) => {
+            setPathGate((gate) => (gate ? { ...gate, path } : gate));
+          }}
+        />
+      ) : null}
 
       <nav className={`fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] transition-transform ${hideBars ? "shell-hide-bottom" : ""}`}>
         <ul className={`mx-auto grid max-w-3xl ${tabRoom === "home-only" ? "grid-cols-1" : "grid-cols-5"}`}>

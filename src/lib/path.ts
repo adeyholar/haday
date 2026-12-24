@@ -3,7 +3,7 @@ import { isPublicReadingPath } from "@/lib/seo";
 export const STUDY_PATHS = ["bbh", "iibs"] as const;
 export type StudyPath = (typeof STUDY_PATHS)[number];
 
-/** How a new student heard about HaDay. College and an online Bible school suggest a path. */
+/** How a new student heard about HaDay. The answer is saved and never used to decide the study path. */
 export const HEARD_SOURCES = ["college", "iibs", "other"] as const;
 export type HeardSource = (typeof HEARD_SOURCES)[number];
 
@@ -11,11 +11,8 @@ export function isHeardSource(value: string | null | undefined): value is HeardS
   return value === "college" || value === "iibs" || value === "other";
 }
 
-/** College suggests Grammar Path. An online Bible school suggests Scripture Path. Internet or a friend must choose. The student confirms before the account is created. */
-export function pathForHeard(source: HeardSource | "", chosen: StudyPath | ""): StudyPath | null {
-  if (source === "college") return "bbh";
-  if (source === "iibs") return "iibs";
-  if (source === "other" && (chosen === "bbh" || chosen === "iibs")) return chosen;
+/** Heard source is recorded only. It does not place the student on a path. */
+export function pathForHeard(_source: HeardSource | "", _chosen: StudyPath | ""): StudyPath | null {
   return null;
 }
 
@@ -47,7 +44,7 @@ export function signInLanding(gate: { path: StudyPath | null; admin: boolean }):
   return homeForAccount(gate) ?? "/";
 }
 
-/** The path chooser is for a visitor, the owner, or an account that has no path yet. A placed student never sees it, including while their path is still loading. */
+/** The two doors stay for a visitor and for the owner. A signed-in student with no path uses the onboarding pop-up. A placed student never sees the chooser, including while their path is still loading. */
 export function shouldShowPathChooser(input: {
   signedIn: boolean;
   resolved: boolean;
@@ -56,7 +53,7 @@ export function shouldShowPathChooser(input: {
 }): boolean {
   if (!input.signedIn) return true;
   if (!input.resolved) return false;
-  if (input.admin || !input.path) return true;
+  if (input.admin) return true;
   return false;
 }
 
