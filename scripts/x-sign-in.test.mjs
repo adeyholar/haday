@@ -363,12 +363,12 @@ test("the X button, account row, popup flag, privacy line, and path intent are w
   assert.match(legal, /We do not read or post to your X timeline\./);
 
   const home = read("src/routes/index.tsx");
-  assert.match(home, /claimPathIntent\(\)/);
+  assert.doesNotMatch(home, /claimPathIntent\(\)/);
   assert.match(home, /clearPathIntent\(\)/);
   const login = read("src/routes/login.tsx");
   const onX = login.slice(login.indexOf("async function onX"), login.indexOf("async function onForgot"));
-  assert.match(onX, /stashPathIntent\(remember\)/);
-  assert.match(onX, /googlePathToRemember\(mode, placed\)/);
+  assert.doesNotMatch(onX, /stashPathIntent/);
+  assert.doesNotMatch(onX, /googlePathToRemember/);
   assert.match(onX, /callbackURL: "\/confirm-email"/);
 
   const status = read("src/lib/auth/google-status.ts");

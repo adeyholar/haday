@@ -3,6 +3,7 @@ import { assertAdmin } from "@/lib/admin";
 import { authMiddleware, signedInMiddleware } from "@/lib/auth/middleware";
 import { getSql } from "@/lib/db";
 import { isIibsLevel, isStudyPath, grammarTerm, termForAccount, type GrammarTerm, type IibsLevelId, type StudyPath } from "@/lib/path";
+import { saveOnboarding } from "@/lib/onboarding";
 import { PATH_CHOICE } from "@/lib/path-names";
 
 export type MyPath = {
@@ -38,6 +39,12 @@ export async function ensureLearnerPath() {
     `;
     await sql`
       alter table learner_path add column if not exists term text not null default '1'
+    `;
+    await sql`
+      alter table learner_path add column if not exists heard_source text
+    `;
+    await sql`
+      alter table learner_path add column if not exists study_purpose text
     `;
     await sql`
       insert into learner_path (user_id, path)
@@ -78,21 +85,12 @@ export const getMyPath = createServerFn({ method: "GET" })
   });
 
 export const choosePath = createServerFn({ method: "POST" })
-  .validator((input: { path: string }) => input)
+  .validator((input: { path: string; heard_source?: string; study_purpose?: string }) => input)
   .middleware([authMiddleware])
   .handler(async ({ data, context }): Promise<{ ok: true; path: StudyPath } | { ok: false; error: string }> => {
-    if (!isStudyPath(data.path)) return { ok: false, error: PATH_CHOICE };
     await ensureLearnerPath();
     const sql = await getSql();
-    const existing = await sql<{ path: string }>`
-      select path from learner_path where user_id = ${context.userId}
-    `;
-    if (isStudyPath(existing[0]?.path)) return { ok: true, path: existing[0].path };
-    await sql`
-      insert into learner_path (user_id, path)
-      values (${context.userId}, ${data.path})
-    `;
-    return { ok: true, path: data.path };
+    return saveOnboarding(sql, context.userId, data);
   });
 
 export const setLearnerPath = createServerFn({ method: "POST" })

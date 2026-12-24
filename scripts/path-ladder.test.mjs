@@ -52,14 +52,14 @@ test("the owner must come back to the doors before switching", () => {
   assert.equal(ownerDoorBlock("/", "bbh"), null);
 });
 
-test("college and IIBS place the course, and internet or a friend must choose", () => {
-  assert.equal(pathForHeard("college", ""), "bbh");
-  assert.equal(pathForHeard("college", "iibs"), "bbh");
-  assert.equal(pathForHeard("iibs", ""), "iibs");
-  assert.equal(pathForHeard("iibs", "bbh"), "iibs");
+test("heard source never places the course", () => {
+  assert.equal(pathForHeard("college", ""), null);
+  assert.equal(pathForHeard("college", "iibs"), null);
+  assert.equal(pathForHeard("iibs", ""), null);
+  assert.equal(pathForHeard("iibs", "bbh"), null);
   assert.equal(pathForHeard("other", ""), null);
-  assert.equal(pathForHeard("other", "bbh"), "bbh");
-  assert.equal(pathForHeard("other", "iibs"), "iibs");
+  assert.equal(pathForHeard("other", "bbh"), null);
+  assert.equal(pathForHeard("other", "iibs"), null);
   assert.equal(pathForHeard("", "bbh"), null);
 });
 
@@ -72,7 +72,7 @@ test("a signed-in student opens their study from home", () => {
   assert.equal(signInLanding({ path: null, admin: false }), "/");
   assert.equal(signInLanding({ path: "bbh", admin: false }), "/bbh");
   assert.equal(signInLanding({ path: "iibs", admin: false }), "/iibs");
-  assert.equal(shouldShowPathChooser({ signedIn: true, resolved: true, admin: false, path: null }), true);
+  assert.equal(shouldShowPathChooser({ signedIn: true, resolved: true, admin: false, path: null }), false);
   assert.equal(shouldShowPathChooser({ signedIn: true, resolved: false, admin: false, path: "bbh" }), false);
   assert.equal(shouldShowPathChooser({ signedIn: true, resolved: true, admin: false, path: "iibs" }), false);
   assert.equal(shouldShowPathChooser({ signedIn: true, resolved: true, admin: true, path: "bbh" }), true);
@@ -82,11 +82,13 @@ test("a signed-in student opens their study from home", () => {
   const doors = readFileSync(new URL("../src/routes/index.tsx", import.meta.url).pathname, "utf8");
   assert.match(doors, /shouldShowPathChooser/);
   assert.match(doors, /Continue to your study/);
-  assert.match(doors, /claimPathIntent\(\)/);
+  assert.doesNotMatch(doors, /claimPathIntent\(\)/);
   assert.match(doors, /clearPathIntent\(\)/);
   assert.match(doors, /if \(next\.path\)/);
   const learner = readFileSync(new URL("../src/lib/learner-path.ts", import.meta.url).pathname, "utf8");
-  assert.match(learner, /if \(isStudyPath\(existing\[0\]\?\.path\)\) return \{ ok: true, path: existing\[0\].path \}/);
+  assert.match(learner, /saveOnboarding/);
+  const onboarding = readFileSync(new URL("../src/lib/onboarding.ts", import.meta.url).pathname, "utf8");
+  assert.match(onboarding, /This account already has a study path/);
 });
 
 test("a remembered path is used once, then dropped", () => {

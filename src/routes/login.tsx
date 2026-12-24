@@ -3,7 +3,7 @@ import { createFileRoute, Link, Navigate, useRouterState } from "@tanstack/react
 import { authClient, authEnabled, setSignupTurnstileToken, signIn } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { getSocialSignInOffered } from "@/lib/auth/google-status";
-import { GOOGLE_PRIVACY_BEFORE, GOOGLE_PRIVACY_LINK, GOOGLE_PROVIDER_ID, googlePathToRemember, loginSocialOffer, showGooglePrivacyNotice, socialSignInErrorMessage } from "@/lib/auth/google";
+import { GOOGLE_PRIVACY_BEFORE, GOOGLE_PRIVACY_LINK, GOOGLE_PROVIDER_ID, loginSocialOffer, showGooglePrivacyNotice, socialSignInErrorMessage } from "@/lib/auth/google";
 import { X_PRIVACY_BEFORE, X_PRIVACY_LINK, X_PROVIDER_ID, showXPrivacyNotice } from "@/lib/auth/x";
 import { loginVerificationNote, verificationSendResult } from "@/lib/auth/confirm-hold";
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
@@ -14,9 +14,8 @@ import { Button } from "@/components/ui/button";
 import { BrandLockup } from "@/components/brand-lockup";
 import { Panel } from "@/components/panel";
 import { cn } from "@/lib/cn";
-import { markTermHall, pathForHeard, rememberDoor, signInLanding, stashPathIntent, type HeardSource, type StudyPath } from "@/lib/path";
+import { markTermHall, rememberDoor, signInLanding } from "@/lib/path";
 import { getMyPath } from "@/lib/learner-path";
-import { GRAMMAR_PATH, HEARD_NEED, HEARD_PROMPT, PATH_CHOICE, PATH_CHOICE_STAYS, SCRIPTURE_PATH } from "@/lib/path-names";
 
 export const Route = createFileRoute("/login")({ component: Login });
 
@@ -68,8 +67,6 @@ function Login() {
   const [mode, setMode] = useState<Mode>("up");
   useEffect(() => {
     try {
-      const path = new URLSearchParams(window.location.search).get("path");
-      if (path === "bbh" || path === "iibs") stashPathIntent(path);
       if (window.localStorage.getItem("haday.seen-account") === "1") setMode("in");
     } catch {
       /* keep Create account */
@@ -79,16 +76,6 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agreed, setAgreed] = useState(false);
-  const [heard, setHeard] = useState<HeardSource | "">("");
-  const [pathChoice, setPathChoice] = useState<StudyPath | "">("");
-  const [confirmed, setConfirmed] = useState(false);
-  const suggested: StudyPath | "" = heard === "college" ? "bbh" : heard === "iibs" ? "iibs" : "";
-  const placed: StudyPath | null =
-    heard === "other"
-      ? pathForHeard(heard, pathChoice)
-      : confirmed && (pathChoice === "bbh" || pathChoice === "iibs")
-        ? pathChoice
-        : null;
   const [busy, setBusy] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileRequired, setTurnstileRequired] = useState(false);
@@ -140,8 +127,6 @@ function Login() {
 
   async function onGoogle() {
     setError(null);
-    const remember = googlePathToRemember(mode, placed);
-    if (remember) stashPathIntent(remember);
     setBusy(true);
     try {
       await signIn(GOOGLE_PROVIDER_ID, { callbackURL: "/login", errorCallbackURL: "/login" });
@@ -153,8 +138,6 @@ function Login() {
 
   async function onX() {
     setError(null);
-    const remember = googlePathToRemember(mode, placed);
-    if (remember) stashPathIntent(remember);
     setBusy(true);
     try {
       await signIn(X_PROVIDER_ID, { callbackURL: "/confirm-email", errorCallbackURL: "/login" });
@@ -209,16 +192,12 @@ function Login() {
         if (!agreed) {
           throw new Error("Read Privacy and disclaimer, then tick the box.");
         }
-        if (!placed) {
-          throw new Error(heard === "other" ? PATH_CHOICE : HEARD_NEED);
-        }
         if (signupUnavailable) {
           throw new Error(SIGNUP_UNAVAILABLE_MESSAGE);
         }
         if (turnstileSiteKey() && !turnstileToken) {
           throw new Error("Complete the check, then create the account.");
         }
-        stashPathIntent(placed);
         setSignupTurnstileToken(turnstileToken);
         const { error: signUpError } = await authClient.signUp.email({
           name: name.trim() || email.split("@")[0] || "Student",
@@ -270,7 +249,7 @@ function Login() {
       <div className="rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] sm:p-6">
         <BrandLockup size="hero" linked />
         <p className="mt-4 text-center text-sm text-muted">
-          {PATH_CHOICE_STAYS}
+          Create an account, then answer two short questions on first sign-in.
         </p>
 
         {!authEnabled ? (
@@ -333,106 +312,6 @@ function Login() {
                 Sign in
               </button>
             </div>
-
-            {mode === "up" && (
-              <fieldset className="mt-4 grid gap-2">
-                <legend className="mb-1 text-sm font-medium text-muted">{HEARD_PROMPT}</legend>
-                {(
-                  [
-                    ["college", "College or school", "Opens the Grammar Path. You confirm it next."],
-                    ["iibs", "An online Bible school", "Opens the Scripture Path. You confirm it next."],
-                    ["other", "Internet or a friend", "Choose the course."],
-                  ] as const
-                ).map(([id, label, note]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={cn(
-                      "min-h-14 rounded-[var(--radius-md)] px-3 py-2 text-left shadow-[var(--shadow-border)]",
-                      heard === id ? "bg-ink text-parchment" : "bg-card text-ink",
-                    )}
-                    onClick={() => {
-                      setHeard(id);
-                      setConfirmed(false);
-                      setPathChoice(id === "college" ? "bbh" : id === "iibs" ? "iibs" : "");
-                      setError(null);
-                    }}
-                  >
-                    <span className="block text-sm font-semibold">{label}</span>
-                    <span className={cn("mt-0.5 block text-xs", heard === id ? "text-parchment/80" : "text-muted")}>
-                      {note}
-                    </span>
-                  </button>
-                ))}
-              </fieldset>
-            )}
-
-            {mode === "up" && suggested && (
-              <div className="mt-3 rounded-[var(--radius-md)] bg-surface p-3">
-                <p className="text-sm text-ink">
-                  You'll study on the {pathChoice === "iibs" ? SCRIPTURE_PATH.title : GRAMMAR_PATH.title}.
-                </p>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    className={cn(
-                      "min-h-11 rounded-[var(--radius-sm)] px-3 text-sm font-semibold",
-                      confirmed && pathChoice === suggested ? "bg-ink text-parchment" : "bg-card text-ink shadow-[var(--shadow-border)]",
-                    )}
-                    onClick={() => setConfirmed(true)}
-                  >
-                    Continue on this path
-                  </button>
-                  <button
-                    type="button"
-                    className={cn(
-                      "min-h-11 rounded-[var(--radius-sm)] px-3 text-sm font-semibold",
-                      confirmed && pathChoice !== suggested
-                        ? "bg-ink text-parchment"
-                        : "bg-card text-ink shadow-[var(--shadow-border)]",
-                    )}
-                    onClick={() => {
-                      setPathChoice(pathChoice === "bbh" ? "iibs" : "bbh");
-                      setConfirmed(true);
-                      setError(null);
-                    }}
-                  >
-                    Choose the other path
-                  </button>
-                </div>
-              </div>
-            )}
-            {mode === "up" && heard === "other" && (
-              <fieldset className="mt-3 grid grid-cols-2 gap-2">
-                <legend className="col-span-2 mb-1 text-sm font-medium text-muted">Course</legend>
-                <button
-                  type="button"
-                  className={cn(
-                    "min-h-16 rounded-[var(--radius-md)] px-3 text-left text-sm font-semibold shadow-[var(--shadow-border)]",
-                    pathChoice === "bbh" ? "bg-ink text-parchment" : "bg-card text-ink",
-                  )}
-                  onClick={() => setPathChoice("bbh")}
-                >
-                  {GRAMMAR_PATH.title}
-                  <span className={cn("he-word mt-1 block text-lg font-normal", pathChoice === "bbh" ? "text-parchment" : "text-ink")} dir="rtl" lang="he">
-                    {GRAMMAR_PATH.hebrew}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className={cn(
-                    "min-h-16 rounded-[var(--radius-md)] px-3 text-left text-sm font-semibold shadow-[var(--shadow-border)]",
-                    pathChoice === "iibs" ? "bg-parchment text-ink ring-1 ring-ink/30" : "bg-card text-ink",
-                  )}
-                  onClick={() => setPathChoice("iibs")}
-                >
-                  {SCRIPTURE_PATH.title}
-                  <span className="he-word mt-1 block text-lg font-normal" dir="rtl" lang="he">
-                    {SCRIPTURE_PATH.hebrew}
-                  </span>
-                </button>
-              </fieldset>
-            )}
 
             {mode !== "reset" && offer.showGoogle && (
             <div className="mt-4">
@@ -591,7 +470,7 @@ function Login() {
               <Button
                 type="submit"
                 className="mt-1 w-full"
-                disabled={busy || (mode === "up" && (!agreed || !placed || signupUnavailable))}
+                disabled={busy || (mode === "up" && (!agreed || signupUnavailable))}
               >
                 {busy ? "Working…" : mode === "up" ? "Create account" : "Sign in"}
               </Button>

@@ -4,9 +4,10 @@ import { Lock } from "lucide-react";
 import { Panel } from "@/components/panel";
 import { PublicFooter } from "@/components/public-footer";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { choosePath, getMyPath, type MyPath } from "@/lib/learner-path";
-import { GRAMMAR_PATH, HEARD_PROMPT, SCRIPTURE_PATH } from "@/lib/path-names";
-import { clearDoor, clearPathIntent, claimPathIntent, homeForAccount, markTermHall, rememberDoor, shouldShowPathChooser, stashPathIntent, type HeardSource, type StudyPath } from "@/lib/path";
+import { getMyPath, type MyPath } from "@/lib/learner-path";
+import { GRAMMAR_PATH, SCRIPTURE_PATH } from "@/lib/path-names";
+import { clearDoor, clearPathIntent, homeForAccount, markTermHall, rememberDoor, shouldShowPathChooser, type StudyPath } from "@/lib/path";
+import { shouldShowOnboarding } from "@/lib/onboarding";
 import { readingsForHome } from "@/lib/home-readings";
 import { ReadingLink } from "@/components/reading-link";
 import { loadTeachingsIndex } from "@/lib/teachings";
@@ -42,7 +43,6 @@ function DoorsPage() {
   const [error, setError] = useState("");
   const [visitor, setVisitor] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [heard, setHeard] = useState<HeardSource | "">("");
 
   useEffect(() => {
     if (unconfirmed || !signedIn) return;
@@ -52,20 +52,7 @@ function DoorsPage() {
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
           const next = await getMyPath();
-          if (next.path) {
-            clearPathIntent();
-          } else {
-            const intent = claimPathIntent();
-            if (intent) {
-              const chosen = await choosePath({ data: { path: intent } });
-              if (chosen.ok) {
-                rememberDoor(chosen.path);
-                if (chosen.path === "bbh") markTermHall();
-                window.location.replace(chosen.path === "iibs" ? "/iibs" : "/bbh");
-                return;
-              }
-            }
-          }
+          if (next.path) clearPathIntent();
           const home = homeForAccount(next);
           if (home && next.path) {
             rememberDoor(next.path);
@@ -99,34 +86,19 @@ function DoorsPage() {
     return <PublicHome blogs={blogs} indexable={indexable} />;
   }
 
-  async function choose(path: StudyPath) {
+  function choose(_path: StudyPath) {
     if (busy) return;
     setBusy(true);
     setError("");
-    stashPathIntent(path);
     if (visitor) {
       window.location.assign("/login");
       return;
     }
-    try {
-      const result = await choosePath({ data: { path } });
-      if (!result.ok) {
-        setError(result.error);
-        setBusy(false);
-        return;
-      }
-      rememberDoor(result.path);
-      if (result.path === "bbh") markTermHall();
-      clearPathIntent();
-      window.location.assign(result.path === "iibs" ? "/iibs" : "/bbh");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save that choice.");
-      setBusy(false);
-    }
+    setBusy(false);
   }
 
   const placedHome = gate && !gate.admin ? homeForAccount(gate) : null;
-  const choosing = visitor || !gate?.path;
+  const choosing = visitor;
   const canBbh = Boolean(gate?.admin || gate?.path === "bbh");
   const canIibs = Boolean(gate?.admin || gate?.path === "iibs");
   const showChooser = shouldShowPathChooser({
@@ -135,10 +107,14 @@ function DoorsPage() {
     admin: Boolean(gate?.admin),
     path: gate?.path ?? null,
   });
-  const askHeard = Boolean(signedIn && gate && !gate.admin && !gate.path);
-  const suggested: StudyPath | "" = heard === "college" ? "bbh" : heard === "iibs" ? "iibs" : "";
+  const awaitingOnboarding = shouldShowOnboarding({
+    signedIn,
+    resolved: gate != null,
+    admin: Boolean(gate?.admin),
+    path: gate?.path ?? null,
+  });
 
-  if (!showChooser && !placedHome) {
+  if (!showChooser && !placedHome && !awaitingOnboarding) {
     return (
       <Panel className="text-center">
         <p className="text-sm text-muted">{error || "Opening your study."}</p>
@@ -158,7 +134,7 @@ function DoorsPage() {
           you're a student, a pastor, or simply hungry for the Word, you'll start with the letters, hear every word, and
           step by step read the Tanakh for yourself, seeing what the text says and meeting God in it.
         </p>
-        {unconfirmed ? null : (
+        {unconfirmed || awaitingOnboarding ? null : (
           <h2 className="mt-4 font-display text-2xl font-semibold text-ink">Choose your Study Path</h2>
         )}
         {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
@@ -176,40 +152,12 @@ function DoorsPage() {
             Continue to your study
           </Link>
         </Panel>
+      ) : awaitingOnboarding ? (
+        <Panel className="mt-4 text-center">
+          <p className="text-sm leading-relaxed text-muted">Answer two short questions to open your study.</p>
+        </Panel>
       ) : (
       <>
-      {askHeard ? (
-        <Panel className="mb-3">
-        <fieldset className="grid gap-2">
-          <legend className="mb-1 text-sm font-medium text-muted">{HEARD_PROMPT} Optional.</legend>
-          {(
-            [
-              ["college", "College or school", "Suggests the Grammar Path."],
-              ["iibs", "An online Bible school", "Suggests the Scripture Path."],
-              ["other", "Internet or a friend", "Choose either door."],
-            ] as const
-          ).map(([id, label, note]) => (
-            <button
-              key={id}
-              type="button"
-              className={`min-h-11 rounded-[var(--radius-md)] px-3 py-2 text-left shadow-[var(--shadow-border)] ${heard === id ? "bg-ink text-parchment" : "bg-card text-ink"}`}
-              onClick={() => setHeard(id)}
-            >
-              <span className="block text-sm font-semibold">{label}</span>
-              <span className={`mt-0.5 block text-xs ${heard === id ? "text-parchment/80" : "text-muted"}`}>{note}</span>
-            </button>
-          ))}
-          {suggested ? (
-            <p className="text-sm text-ink">
-              That suggests the {suggested === "iibs" ? SCRIPTURE_PATH.title : GRAMMAR_PATH.title}. The door you open is
-              the one saved on this account, the same as email sign-up.
-            </p>
-          ) : (
-            <p className="text-sm text-muted">You can skip this and open a door.</p>
-          )}
-        </fieldset>
-        </Panel>
-      ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <Door
           kind="bbh"
@@ -253,11 +201,13 @@ function DoorsPage() {
         <p className="mt-4 text-sm text-muted">
           One door is the class vocabulary and games. The other is a leveled reading ladder. Lessons and answer keys
           stay inside the signed-in study.{" "}
-          {choosing
-            ? "Pick one. It stays with this account. The other door stays locked."
-            : gate?.admin
-              ? "Open one study. To open the other, come back to these two squares first."
-              : "Your account opens one door. The other stays locked."}
+          {awaitingOnboarding
+            ? "Answer the two questions first. Then this account keeps the path you confirm."
+            : choosing
+              ? "Pick one. It stays with this account. The other door stays locked."
+              : gate?.admin
+                ? "Open one study. To open the other, come back to these two squares first."
+                : "Your account opens one door. The other stays locked."}
         </p>
         <p className="mt-3 text-sm">
           <Link to="/how-to-memorize-biblical-hebrew-vocabulary" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">

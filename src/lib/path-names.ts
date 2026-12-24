@@ -27,7 +27,7 @@ export const HEARD_PROMPT = "How did you hear about HaDay?";
 export const HEARD_NEED = "Tell us how you heard about HaDay.";
 
 export const PATH_CHOICE_STAYS =
-  "College or school opens the Grammar Path. An online Bible school opens the Scripture Path. Internet or a friend chooses the course. You confirm the path before the account is created.";
+  "Create an account, then answer two short questions on first sign-in.";
 
 export const TERM_WHICH = "Which semester?";
 export const TERM_WHICH_LINE =
