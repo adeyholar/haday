@@ -127,11 +127,24 @@ export function stripInstallParams(url) {
   return rest ? `${path}?${rest}` : path;
 }
 
+/**
+ * Install-page hrefs stay on this origin. A protocol-relative value such as
+ * `//evil.example/` would otherwise become an off-site link in the browser.
+ */
+export function safeInstallHref(url) {
+  const stripped = stripInstallParams(url);
+  if (!stripped.startsWith("/") || stripped.startsWith("//") || stripped.startsWith("/\\")) {
+    return "/";
+  }
+  if (stripped.includes("\\") || stripped.includes("://")) return "/";
+  return stripped;
+}
+
 export function renderInstallPageHtml(template, { host, url, name } = {}) {
   const appName = name || appNameFromHost(host);
   return String(template)
     .replaceAll("{{APP_NAME}}", escapeHtml(appName))
-    .replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
+    .replaceAll("{{APP_URL}}", escapeHtml(safeInstallHref(url)));
 }
 
 export function renderWebManifest(hostHeader, options = {}) {

@@ -402,6 +402,12 @@ test("escapes host-derived values in the install page", () => {
   assert.equal(html.includes("<script>alert(1)</script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that the payload was escaped
 });
 
+test("install page refuses a protocol-relative app link", () => {
+  const html = renderInstallPage("localhost", "//evil.example/?install=1&platform=ios");
+  assert.equal(html.includes("//evil.example"), false);
+  assert.match(html, /href="\/"/);
+});
+
 test("renders the manifest with the per-app name", () => {
   const manifest = JSON.parse(renderWebManifest("wild-race.grok.me"));
   assert.equal(manifest.name, "Wild Race");
