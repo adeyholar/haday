@@ -11,6 +11,7 @@
  * requester.
  */
 
+import { appendFileSync } from "node:fs";
 import { CLASS_SITE } from "@/lib/class-site";
 
 export type MailerVia = "resend" | "sendgrid" | "smtp" | "none";
@@ -244,7 +245,28 @@ export function toPublicAppUrl(url: string): string {
   }
 }
 
+/** Read NODE_ENV at runtime so a production bundle cannot bake the test mailbox on. */
+function runtimeNodeEnv(): string {
+  const key = ["NODE", "ENV"].join("_");
+  return String(process.env[key] ?? "");
+}
+
+/** Security tests set this to a temp file so they can finish email verification. */
+function captureTestMailbox(opts: { to: string; subject: string; text: string }): void {
+  if (runtimeNodeEnv() === "production") return;
+  const path = env("HADAY_TEST_MAILBOX");
+  if (!path) return;
+  try {
+    appendFileSync(path, `${JSON.stringify({ to: opts.to, subject: opts.subject, text: opts.text })}\n`, {
+      mode: 0o600,
+    });
+  } catch {
+    // The mailbox is a test-only harness. A write failure must not change mail delivery.
+  }
+}
+
 async function sendAnyMail(opts: { to: string; subject: string; text: string; html: string }): Promise<{ sent: boolean; via: MailerVia }> {
+  captureTestMailbox(opts);
   if (mailSendingDisabled()) {
     console.info("[mail] message not sent (mail disabled).");
     return { sent: false, via: "none" };

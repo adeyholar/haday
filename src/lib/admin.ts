@@ -48,9 +48,28 @@ function isProtectedAccount(email: string): boolean {
   return isOwnerEmail(email, allowList());
 }
 
+export class ForbiddenError extends Error {
+  readonly status = 403;
+  constructor() {
+    super("Forbidden");
+    this.name = "ForbiddenError";
+  }
+}
+
 export async function assertAdmin(userId: string): Promise<void> {
   const sql = await getSql();
   await assertAdminSql(sql, userId);
+}
+
+/** Admin list/remove endpoints answer 403 instead of a serialized 200 error. */
+async function requireAdmin(userId: string): Promise<void> {
+  try {
+    await assertAdmin(userId);
+  } catch (err) {
+    const { setResponseStatus } = await import("@tanstack/react-start/server");
+    setResponseStatus(403, "Forbidden");
+    throw err;
+  }
 }
 
 async function assertAdminSql(sql: Sql, userId: string): Promise<void> {
@@ -67,7 +86,7 @@ async function assertAdminSql(sql: Sql, userId: string): Promise<void> {
     firstUserId = first[0]?.id ?? null;
   }
   if (grantsOwner({ email, allow: allowed, userId, firstUserId })) return;
-  throw new Error("Forbidden");
+  throw new ForbiddenError();
 }
 
 export const getAdminStatus = createServerFn({ method: "GET" })
@@ -120,7 +139,7 @@ export const listLegacyBrokerAccounts = createServerFn({ method: "GET" })
 export const listRoster = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }): Promise<RosterPerson[]> => {
-    await assertAdmin(context.userId);
+    await requireAdmin(context.userId);
     const { ensureLearnerPath } = await import("@/lib/learner-path");
     await ensureLearnerPath();
     const sql = await getSql();
@@ -361,7 +380,7 @@ export const removeUser = createServerFn({ method: "POST" })
   .validator((input: { userId: string }) => input)
   .middleware([authMiddleware])
   .handler(async ({ context, data }): Promise<RemoveUserResult> => {
-    await assertAdmin(context.userId);
+    await requireAdmin(context.userId);
     const sql = await getSql();
     return removeRosterAccount(sql, context.userId, data.userId);
   });
