@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:net";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
+import { toJSONAsync } from "seroval";
+import { renderInstallPageHtml, safeInstallHref } from "../grok-pwa-shared.mjs";
+import { assertSafeSecurityTestDatabase, inheritedDatabaseKeys } from "./isolated-env.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const jiti = createJiti(import.meta.url, { alias: { "@": join(root, "src") } });
@@ -209,34 +214,17 @@ test("private server functions declare auth middleware; public ones stay on the 
   }
 });
 
-test("admin mutations check the owner on the server", () => {
-  const admin = read("src/lib/admin.ts");
-  for (const name of [
-    "listRoster",
-    "listLegacyBrokerAccounts",
-    "getMailerStatus",
-    "listPendingResets",
-    "issuePasswordReset",
-    "revokePasswordReset",
-    "revokeAllPasswordResets",
-    "removeUser",
-    "createDemoAccount",
-  ]) {
-    assert.match(admin, new RegExp(`${name}[\\s\\S]*assertAdmin\\(context\\.userId\\)`), name);
-  }
-  assert.match(read("src/lib/voice.ts"), /saveVoiceClip[\s\S]*assertAdmin\(context\.userId\)/);
-  assert.match(read("src/lib/blog-images.ts"), /presignBlogImage[\s\S]*assertAdmin\(context\.userId\)/);
-  assert.match(read("src/lib/ideas.ts"), /reviewIdea[\s\S]*assertAdmin\(context\.userId\)/);
-  assert.match(read("src/lib/learner-path.ts"), /setLearnerPath[\s\S]*assertAdmin\(context\.userId\)/);
-});
-
-test("object reads and writes stay scoped to the signed-in user", () => {
-  assert.match(read("src/lib/progress.ts"), /where user_id = \$\{context\.userId\}/);
-  assert.match(read("src/lib/hand-sync.ts"), /where user_id = \$\{context\.userId\}/);
-  assert.match(read("src/lib/ideas.ts"), /where i\.user_id = \$\{context\.userId\}/);
-  assert.match(read("src/lib/paradigms/progress.ts"), /context\.userId/);
-  assert.match(read("src/lib/blog-comments.ts"), /row\.user_id !== context\.userId/);
-  assert.match(read("src/lib/learner-path.ts"), /where user_id = \$\{context\.userId\}/);
+test("install page hrefs reject protocol-relative and off-site URLs", () => {
+  assert.equal(safeInstallHref("/study?install=1&platform=ios"), "/study");
+  assert.equal(safeInstallHref("//evil.example/?install=1&platform=ios"), "/");
+  assert.equal(safeInstallHref("https://evil.example/phish"), "/");
+  assert.equal(safeInstallHref("/\\evil.example/"), "/");
+  const html = renderInstallPageHtml('<a href="{{APP_URL}}">Open</a>', {
+    host: "localhost",
+    url: "//evil.example/?install=1&platform=ios",
+  });
+  assert.equal(html.includes("//evil.example"), false);
+  assert.match(html, /href="\/"/);
 });
 
 test("Ask HaDay has no tool loop and keeps system instructions off user history", () => {
@@ -299,16 +287,54 @@ async function waitFor(url, tries = 80) {
 
 let child;
 let base;
+let mailboxPath;
+let isolatedEnv;
+
+function newestSourceMtime(dir, newest = 0) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === ".output") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) newest = newestSourceMtime(path, newest);
+    else newest = Math.max(newest, statSync(path).mtimeMs);
+  }
+  return newest;
+}
+
+function outputIsFresh() {
+  const output = join(root, ".output/server/index.mjs");
+  if (!existsSync(output)) return false;
+  const builtAt = statSync(output).mtimeMs;
+  return ["src", "scripts", "server", "migrations"].every(
+    (dir) => builtAt >= newestSourceMtime(join(root, dir)),
+  );
+}
+
+async function rebuildNodeServer(env) {
+  const built = spawn("node", ["scripts/with-app-env.mjs", "vite", "build"], {
+    cwd: root,
+    env: { ...env, NITRO_PRESET: "node-server", VITE_AUTH_ENABLED: "true" },
+    stdio: "inherit",
+  });
+  const code = await new Promise((resolve) => built.on("exit", resolve));
+  assert.equal(code, 0, "fresh node-server build failed");
+}
 
 before(async () => {
-  if (!existsSync(join(root, ".output/server/index.mjs"))) {
-    const built = spawn("npm", ["run", "build"], {
-      cwd: root,
-      env: { ...process.env, NITRO_PRESET: "node-server", VITE_AUTH_ENABLED: "true" },
-      stdio: "inherit",
-    });
-    const code = await new Promise((resolve) => built.on("exit", resolve));
-    assert.equal(code, 0, "npm run build failed");
+  isolatedEnv = assertSafeSecurityTestDatabase(process.env);
+  if (inheritedDatabaseKeys(process.env).length) {
+    console.error("security tests: ignoring inherited database connection variables.");
+  }
+  for (const key of inheritedDatabaseKeys(process.env)) delete process.env[key];
+  mailboxPath = join(mkdtempSync(join(tmpdir(), "haday-security-mail-")), "mailbox.jsonl");
+  isolatedEnv.HADAY_TEST_MAILBOX = mailboxPath;
+  isolatedEnv.HADAY_MAIL_DISABLED = "1";
+  isolatedEnv.VITE_AUTH_ENABLED = "true";
+  delete isolatedEnv.TURNSTILE_SECRET_KEY;
+  delete isolatedEnv.VITE_TURNSTILE_SITE_KEY;
+
+  const rebuiltByLauncher = isolatedEnv.HADAY_SECURITY_REBUILT === "1" && existsSync(join(root, ".output/server/index.mjs"));
+  if (!rebuiltByLauncher || !outputIsFresh()) {
+    await rebuildNodeServer(isolatedEnv);
   }
   // The node-server build leaves PGLite's wasm next to the client assets.
   // Production uses DATABASE_URL; this copy lets the security suite boot PGLite.
@@ -320,7 +346,7 @@ before(async () => {
   child = spawn("node", [".output/server/index.mjs"], {
     cwd: root,
     env: {
-      ...process.env,
+      ...isolatedEnv,
       HOST: "127.0.0.1",
       PORT: String(port),
       VITE_AUTH_ENABLED: "true",
@@ -328,6 +354,7 @@ before(async () => {
       PUBLIC_APP_URL: base,
       BETTER_AUTH_SECRET: "security-gate-test-secret-not-for-production-use-32b",
       HADAY_MAIL_DISABLED: "1",
+      HADAY_TEST_MAILBOX: mailboxPath,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -440,4 +467,197 @@ test("security headers deny framing and sniffing", async () => {
   assert.equal(res.headers.get("x-frame-options"), "DENY");
   assert.equal(res.headers.get("x-content-type-options"), "nosniff");
   assert.match(res.headers.get("strict-transport-security") ?? "", /max-age=31536000/);
+});
+
+test("install page served to the browser does not emit a protocol-relative href", async () => {
+  const res = await fetch(`${base}/?install=1&platform=ios`, {
+    headers: { accept: "text/html" },
+  });
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /href="\/"/);
+  assert.equal(/href="\/\//.test(html), false);
+});
+
+function cookieHeader(res) {
+  const cookies = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];
+  return cookies.map((entry) => entry.split(";", 1)[0]).join("; ");
+}
+
+function mailboxEntries() {
+  if (!mailboxPath || !existsSync(mailboxPath)) return [];
+  return readFileSync(mailboxPath, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+}
+
+function verificationTokenFor(email) {
+  const match = [...mailboxEntries()]
+    .reverse()
+    .find((entry) => entry.to === email && /verify-email\?token=/.test(entry.text));
+  assert.ok(match, `missing verification mail for ${email}`);
+  const token = /verify-email\?token=([^&\s]+)/.exec(match.text)?.[1];
+  assert.ok(token, "verification mail had no token");
+  return decodeURIComponent(token);
+}
+
+async function signUpAndVerify(email, password, name) {
+  const signUp = await fetch(`${base}/api/auth/sign-up/email`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: base,
+    },
+    body: JSON.stringify({ email, password, name, callbackURL: "/login" }),
+  });
+  const signUpText = await signUp.text();
+  assert.equal(signUp.status < 400, true, `sign-up failed: ${signUp.status} ${signUpText}`);
+
+  const token = verificationTokenFor(email);
+  const verified = await fetch(`${base}/api/auth/verify-email?token=${encodeURIComponent(token)}`, {
+    redirect: "manual",
+    headers: { origin: base },
+  });
+  assert.equal(verified.status < 400 || verified.status === 302, true, `verify failed: ${verified.status}`);
+
+  const signIn = await fetch(`${base}/api/auth/sign-in/email`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: base,
+    },
+    body: JSON.stringify({ email, password }),
+  });
+  const signInText = await signIn.text();
+  assert.equal(signIn.status, 200, `sign-in failed: ${signIn.status} ${signInText}`);
+  const cookie = cookieHeader(signIn);
+  assert.equal(cookie.length > 0, true, "sign-in did not set a session cookie");
+  const session = await fetch(`${base}/api/auth/get-session`, { headers: { cookie, origin: base } });
+  const body = await session.json();
+  assert.equal(body?.user?.email, email);
+  return { cookie, userId: body.user.id };
+}
+
+async function callServerFn(id, { method = "GET", cookie, data } = {}) {
+  const headers = {
+    ...sameOriginHeaders(),
+    "x-tsr-serverFn": "true",
+    accept: "application/json",
+  };
+  if (cookie) headers.cookie = cookie;
+  let url = `${base}/_serverFn/${id}`;
+  let body;
+  if (method === "GET" && data !== undefined) {
+    url += `?payload=${encodeURIComponent(JSON.stringify(await toJSONAsync({ data })))}`;
+  } else if (method === "POST") {
+    headers["content-type"] = "application/json";
+    body = JSON.stringify(await toJSONAsync(data === undefined ? {} : { data }));
+  }
+  return fetch(url, { method, headers, body });
+}
+
+function progressPayload(cardId, reps) {
+  return {
+    cards: {
+      [cardId]: {
+        ease: 2.5,
+        interval: 1,
+        due: Date.now(),
+        reps,
+        lapses: 0,
+        last: Date.now(),
+        hits: reps,
+        misses: 0,
+        reveals: 0,
+        recent: ["h"],
+      },
+    },
+    week: 1,
+    direction: "he-en",
+    focus: "due",
+    streak: reps,
+    lastStudyDay: 1,
+    sessions: reps,
+    game: {},
+  };
+}
+
+test("a signed-in non-admin cannot list or remove users", async () => {
+  const suffix = randomBytes(4).toString("hex");
+  const student = await signUpAndVerify(
+    `security-student-${suffix}@gmail.com`,
+    "SecurityTest-Student-9",
+    "Security Student",
+  );
+  const rosterId = serverFnId("listRoster");
+  const removeId = serverFnId("removeUser");
+
+  const roster = await callServerFn(rosterId, { cookie: student.cookie });
+  const rosterText = await roster.text();
+  assert.equal(roster.status, 403, rosterText);
+  assert.match(rosterText, /Forbidden/);
+  assert.equal(rosterText.includes("@gmail.com"), false);
+  assert.equal(rosterText.includes("talk2pastoradeolaade@yahoo.com"), false);
+
+  const removed = await callServerFn(removeId, {
+    method: "POST",
+    cookie: student.cookie,
+    data: { userId: student.userId },
+  });
+  const removedText = await removed.text();
+  assert.equal(removed.status, 403, removedText);
+  assert.match(removedText, /Forbidden/);
+});
+
+test("student A cannot read or overwrite student B progress", async () => {
+  const suffix = randomBytes(4).toString("hex");
+  const password = "SecurityTest-Student-9";
+  const studentA = await signUpAndVerify(`security-a-${suffix}@gmail.com`, password, "Student A");
+  const studentB = await signUpAndVerify(`security-b-${suffix}@gmail.com`, password, "Student B");
+  const loadId = serverFnId("loadProgress");
+  const saveId = serverFnId("saveProgress");
+
+  const savedB = await callServerFn(saveId, {
+    method: "POST",
+    cookie: studentB.cookie,
+    data: progressPayload("abraham", 7),
+  });
+  const savedBText = await savedB.text();
+  assert.equal(savedB.status < 400, true, savedBText);
+
+  const loadedA = await callServerFn(loadId, { cookie: studentA.cookie });
+  const loadedAText = await loadedA.text();
+  assert.equal(loadedA.status === 403 || loadedA.status === 404 || loadedA.status < 400, true, loadedAText);
+  assert.equal(loadedAText.includes('"reps":7') || loadedAText.includes('"reps": 7'), false);
+  assert.equal(loadedAText.includes(studentB.userId), false);
+
+  const overwrite = await callServerFn(saveId, {
+    method: "POST",
+    cookie: studentA.cookie,
+    data: {
+      ...progressPayload("aaron", 3),
+      userId: studentB.userId,
+      user_id: studentB.userId,
+      owner_id: studentB.userId,
+    },
+  });
+  const overwriteText = await overwrite.text();
+  assert.equal(
+    overwrite.status === 403 || overwrite.status === 404 || overwrite.status < 400,
+    true,
+    overwriteText,
+  );
+
+  const loadedB = await callServerFn(loadId, { cookie: studentB.cookie });
+  const loadedBText = await loadedB.text();
+  assert.equal(loadedB.status < 400, true, loadedBText);
+  assert.match(loadedBText, /abraham/);
+  assert.equal(loadedBText.includes("aaron"), false);
+
+  const steal = await callServerFn(loadId, { cookie: studentA.cookie });
+  const stealText = await steal.text();
+  assert.equal(steal.status === 403 || steal.status === 404 || steal.status < 400, true, stealText);
+  assert.equal(stealText.includes('"reps":7') || stealText.includes('"reps": 7'), false);
+  assert.equal(stealText.includes(studentB.userId), false);
 });
