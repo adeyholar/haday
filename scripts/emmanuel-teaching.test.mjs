@@ -168,7 +168,7 @@ test("a 40,000-character body is accepted and 40,001 is rejected", () => {
 
 test("html stays escaped after the heading and link changes", () => {
   const html = renderTeaching('## Safe {#introduction}\n\nA <script>alert(1)</script> line.');
-  assert.equal(html.includes("<script>"), false);
+  assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
   assert.match(html, /&lt;script&gt;/);
 });
 
