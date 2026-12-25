@@ -4,7 +4,7 @@ import { Panel } from "@/components/panel";
 import { getAdminStatus } from "@/lib/admin";
 import { presignBlogImage } from "@/lib/blog-images";
 import { deleteTeaching, listTeachingDesk, saveTeaching } from "@/lib/teachings";
-import { insertPostPiece, slugify, spreadsheetToTable, type Teaching, type TeachingPath, type TeachingSection } from "@/lib/teaching-text";
+import { insertPostPiece, slugify, spreadsheetToTable, TEACHING_BODY_MAX, type Teaching, type TeachingPath, type TeachingSection } from "@/lib/teaching-text";
 
 export const Route = createFileRoute("/admin/blogs")({ component: BlogDesk });
 
@@ -371,7 +371,7 @@ function BlogDesk() {
           />
         </label>
         <label className="mt-3 block text-sm font-semibold text-ink">
-          Post
+          Post ({form.body.replace(/\r\n/g, "\n").trim().length}/{TEACHING_BODY_MAX})
           <textarea
             ref={bodyRef}
             value={form.body}

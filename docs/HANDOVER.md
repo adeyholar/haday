@@ -1,5 +1,60 @@
 # Handover
 
+## Christmas teaching: Emmanuel, God with us
+
+Branch: `cursor/emmanuel-blog-publish-49a7`
+
+Started from `main` at `4d8b3d4` (`4d8b3d45ba7271b1015c805e514b6ab748401183`).
+
+Nothing was merged. Nothing was deployed. No password, secret, or host setting is in this note. Do not merge until Derek replies with a merge go-ahead.
+
+### What this branch does
+
+The blog renderer now keeps a heading id from `## Heading {#some-id}`, allows in-page `#` links, and wraps one continuous Hebrew phrase in a single right-to-left span. The teaching body limit is 40,000 characters on the server and in the editor counter.
+
+The Chairman-approved Christmas teaching is seeded at `/blogs/emmanuel-god-with-us`. The three pictures are not in the repo. They stay on Cloudflare R2 and are referenced as:
+
+- `https://images.haday.app/emmanuel-god-with-us/emmanuel-god-with-us-hero.webp`
+- `https://images.haday.app/emmanuel-god-with-us/emmanuel-god-with-us-manger.webp`
+- `https://images.haday.app/emmanuel-god-with-us/emmanuel-god-with-us-og.jpg`
+
+The page hero uses the hero file. `og:image`, `twitter:image`, and the JSON-LD image use the 1200×630 share card for this post only.
+
+### Files
+
+- `src/lib/teaching-text.ts` — heading ids, hash links, whole Hebrew phrases, 40,000-character limit, share-card override
+- `src/lib/blog-jsonld.ts` — JSON-LD image uses the same share helper
+- `src/styles.css` — `.he` uses Ezra SIL
+- `src/routes/admin.blogs.tsx` — body counter out of 40,000
+- `migrations/0019_emmanuel_post.sql` — one teachings row, `ON CONFLICT (slug) DO NOTHING`
+- `scripts/emmanuel-teaching.test.mjs` and `scripts/fixtures/` — renderer checks and the word-for-word preview comparison
+- `scripts/teachings.test.mjs` — Hebrew span assertions follow the new class and attribute order
+- `docs/HANDOVER.md` — this section
+
+### Decisions
+
+- `path` is `scripture`. The column is required, and this teaching follows the Scripture story rather than a grammar lesson.
+- `published_at` is `2026-12-25T10:04:00.000Z` (5:04 AM ET), the Chairman’s approval time. The public page query requires `published_at <= now()`, so the older noon-UTC stamp would have kept the post hidden until 7:00 AM ET.
+- Author JSON-LD was already Adeola Adegbolagun with alternateName “Brother Ade”. No author change.
+- The renderer has no button shortcode, so the closing call to action is a normal link to `https://hebrewmentor.haday.app/login`.
+- Blog pictures stay on `images.haday.app`. No image files were committed.
+
+### Tests actually run
+
+On 25 Dec 2026, in `/agent/repos/haday`:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 870 tests, 865 pass, 0 fail, 5 skipped
+- `npm run build` — exit 0. `db:migrate` printed `DATABASE_URL not set — skipping (the PGLite fallback migrates itself).`
+
+Local PGLite: `/blogs/emmanuel-god-with-us` returned 200. The eight jump links each matched a heading id. `עִמָּנוּ אֵל` rendered in one `lang="he" dir="rtl"` span. The manger figure followed the Fourth Movement heading. The call to action followed Conclusion. `/sitemap.xml` listed `https://hebrewmentor.haday.app/blogs/emmanuel-god-with-us`.
+
+The R2 objects still returned 404 at verification time, because the Chairman is uploading them. Local screenshots filled those three URLs from the source files without adding them to the repo.
+
+### Next step
+
+Do not merge until Derek replies with a merge go-ahead. Merging to main auto-deploys via `.github/workflows/main_haday.yml`. The live pictures appear only after the three R2 objects are uploaded.
+
 ## New-user onboarding wizard
 
 Branch: `cursor/onboarding-wizard-5082`
