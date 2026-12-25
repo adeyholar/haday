@@ -167,10 +167,9 @@ test("a 40,000-character body is accepted and 40,001 is rejected", () => {
 });
 
 test("html stays escaped after the heading and link changes", () => {
-  const payload = "A <script>alert(1)</script> line.";
-  const html = renderTeaching(`## Safe {#introduction}\n\n${payload}`);
-  assert.equal(html.includes(payload), false);
+  const html = renderTeaching("## Safe {#introduction}\n\nA <script>alert(1)</script> line.");
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.equal(html.includes("alert(1)</"), false);
 });
 
 test("the seeded Christmas teaching matches the preview wording", () => {
