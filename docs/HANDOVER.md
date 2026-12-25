@@ -4,6 +4,8 @@
 
 Branch: `cursor/emmanuel-blog-publish-49a7`
 
+Code commit: `fdd0b0b` (`fdd0b0b2022fd9bcaf2a981a71344714a0595436`). This note follows that commit.
+
 Started from `main` at `4d8b3d4` (`4d8b3d45ba7271b1015c805e514b6ab748401183`).
 
 Nothing was merged. Nothing was deployed. No password, secret, or host setting is in this note. Do not merge until Derek replies with a merge go-ahead.
