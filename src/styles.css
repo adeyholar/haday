@@ -75,6 +75,11 @@
   unicode-bidi: isolate;
 }
 
+.he {
+  font-family: "Ezra SIL", "Frank Ruhl Libre", serif;
+  unicode-bidi: isolate;
+}
+
 .he-word {
   font-family: var(--font-hebrew);
   direction: rtl;

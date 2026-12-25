@@ -68,7 +68,7 @@ test("path buttons, row headings, and phone cards", () => {
   assert.equal(four.includes("style=\"overflow-x:auto\""), false);
   assert.equal(four.includes("table-cards"), false);
   assert.match(renderTeaching("> A quoted line in the post."), /<blockquote>/);
-  assert.match(renderTeaching("The word בראשית sits here in the sentence."), /class="he-inline"/);
+  assert.match(renderTeaching("The word בראשית sits here in the sentence."), /class="he he-inline"/);
 });
 
 test("a post keeps its section address, its draft, and its search title", () => {
@@ -190,7 +190,7 @@ test("a table keeps alignment, escapes a cell, and marks Hebrew", () => {
   assert.match(html, /a \| b/);
   assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
   assert.equal(html.includes("alert(1)"), true);
-  assert.match(html, /<td style="text-align:right"><span dir="rtl" lang="he"/);
+  assert.match(html, /<td style="text-align:right"><span lang="he" dir="rtl"/);
 });
 
 test("a pipe line without a separator stays a paragraph", () => {
@@ -239,7 +239,7 @@ test("a table with nine columns is rejected", () => {
 test("the teaching body escapes html and marks Hebrew", () => {
   const html = renderTeaching("A word <script>alert(1)</script> and **שלום** in the line.");
   assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
-  assert.match(html, /dir="rtl" lang="he"/);
+  assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /<strong>/);
 });
 

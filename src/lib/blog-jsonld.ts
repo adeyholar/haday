@@ -24,7 +24,7 @@ export function postJsonLd(post: Teaching) {
         description: post.summary,
         datePublished: post.published,
         dateModified: post.updated || post.published,
-        image: postShareImage(post.image),
+        image: postShareImage(post.image, post.slug),
         inLanguage: "en",
         url,
         mainEntityOfPage: url,

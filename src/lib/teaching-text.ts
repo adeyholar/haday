@@ -68,7 +68,13 @@ export function postHeadline(post: { title: string; searchTitle?: string }): str
   return search || post.title;
 }
 
-export function postShareImage(image: string): string {
+export const TEACHING_BODY_MAX = 40000;
+
+const EMMANUEL_SLUG = "emmanuel-god-with-us";
+export const EMMANUEL_OG_IMAGE = "https://images.haday.app/emmanuel-god-with-us/emmanuel-god-with-us-og.jpg";
+
+export function postShareImage(image: string, slug = ""): string {
+  if (slug === EMMANUEL_SLUG) return EMMANUEL_OG_IMAGE;
   return image.trim() || SITE_OG_IMAGE;
 }
 
@@ -77,7 +83,7 @@ export function postHead(post: Teaching) {
   const headline = postHeadline(post);
   return {
     meta: [
-      ...shareMeta(headline, post.summary, path, { type: "article" as const, image: postShareImage(post.image) }),
+      ...shareMeta(headline, post.summary, path, { type: "article" as const, image: postShareImage(post.image, post.slug) }),
       { property: "article:published_time", content: post.published },
       { property: "article:modified_time", content: post.updated || post.published },
     ],
@@ -158,6 +164,10 @@ function cleanLine(value: string, max: number): string {
 }
 
 const IMAGE_HOST = "images.haday.app";
+const HEADING_ID = /^[a-z0-9][a-z0-9-]{0,80}$/;
+const HASH_HREF = /^#[a-z0-9][a-z0-9-]{0,80}$/;
+const HEBREW_RUN =
+  /[\u0590-\u05FF\uFB1D-\uFB4F]+(?:[ \u05BE\u05F3\u05F4]+[\u0590-\u05FF\uFB1D-\uFB4F]+)*/g;
 
 export function isBlogImageUrl(value: string): boolean {
   try {
@@ -194,7 +204,7 @@ export function validateTeaching(input: {
   if (!section) return { ok: false, error: "Choose Teachings or Learning HebRabbAi." };
   const body = (input.body ?? "").replace(/\r\n/g, "\n").trim();
   if (body.length < 20) return { ok: false, error: "Write the post before saving." };
-  if (body.length > 20000) return { ok: false, error: "This post is too long to save." };
+  if (body.length > TEACHING_BODY_MAX) return { ok: false, error: "This post is too long to save." };
   if (input.path !== "grammar" && input.path !== "scripture") {
     return { ok: false, error: "Choose the Grammar Path or the Scripture Path." };
   }
@@ -284,7 +294,12 @@ function safeHref(value: string): string | null {
   const href = value.trim();
   if (href.startsWith("/") && !href.startsWith("//")) return escapeHtml(href);
   if (/^https:\/\/[^\s]+$/i.test(href)) return escapeHtml(href);
+  if (HASH_HREF.test(href)) return escapeHtml(href);
   return null;
+}
+
+function wrapHebrew(text: string): string {
+  return text.replace(HEBREW_RUN, (run) => `<span lang="he" dir="rtl" class="he he-inline">${run}</span>`);
 }
 
 function inline(value: string): string {
@@ -295,8 +310,15 @@ function inline(value: string): string {
   });
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
-  text = text.replace(/[\u0590-\u05FF]+/g, (word) => `<span dir="rtl" lang="he" class="he-inline">${word}</span>`);
-  return text;
+  return wrapHebrew(text);
+}
+
+function headingHtml(level: number, raw: string): string {
+  const marked = /^(.*?)\s*\{#([^}]*)\}\s*$/.exec(raw);
+  const text = marked ? marked[1]!.trimEnd() : raw;
+  const id = marked?.[2] ?? "";
+  const attr = marked && HEADING_ID.test(id) ? ` id="${id}"` : "";
+  return `<h${level}${attr}>${inline(text)}</h${level}>`;
 }
 
 const SHORTCODE =
@@ -437,7 +459,7 @@ function markdownBlocks(markdown: string): string {
       const heading = /^(#{1,3})\s+(.+)$/.exec(lines[0] ?? "");
       if (lines.length === 1 && heading) {
         const level = heading[1]!.length + 1;
-        return `<h${level}>${inline(heading[2]!)}</h${level}>`;
+        return headingHtml(level, heading[2]!);
       }
       if (lines.every((line) => /^[-*]\s+/.test(line))) {
         const items = lines.map((line) => `<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`).join("");
