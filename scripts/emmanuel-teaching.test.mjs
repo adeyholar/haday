@@ -144,15 +144,15 @@ test("in-page hash links are allowed and unsafe schemes stay blocked", () => {
 test("one Hebrew phrase stays in a single right-to-left span", () => {
   const phrase = "עִמָּנוּ אֵל";
   const html = renderTeaching(`The name ${phrase} is here.`);
-  assert.match(html, new RegExp(`<span lang="he" dir="rtl" class="he">${phrase}</span>`));
-  assert.equal((html.match(/class="he"/g) ?? []).length, 1);
+  assert.match(html, new RegExp(`<span lang="he" dir="rtl" class="he he-inline">${phrase}</span>`));
+  assert.equal((html.match(/class="he he-inline"/g) ?? []).length, 1);
   const mixed = renderTeaching("English עִם and אֵל stay apart.");
-  assert.equal((mixed.match(/class="he"/g) ?? []).length, 2);
+  assert.equal((mixed.match(/class="he he-inline"/g) ?? []).length, 2);
   const trailing = renderTeaching("See עִמָּנוּ אֵל ");
-  assert.match(trailing, /class="he">עִמָּנוּ אֵל<\/span>/);
+  assert.match(trailing, /class="he he-inline">עִמָּנוּ אֵל<\/span>/);
   assert.equal(trailing.includes("עִמָּנוּ אֵל </span>"), false);
   const maqqef = renderTeaching("Read לְגַן־עֵדֶן here.");
-  assert.match(maqqef, /class="he">לְגַן־עֵדֶן<\/span>/);
+  assert.match(maqqef, /class="he he-inline">לְגַן־עֵדֶן<\/span>/);
 });
 
 test("a 40,000-character body is accepted and 40,001 is rejected", () => {
@@ -167,9 +167,10 @@ test("a 40,000-character body is accepted and 40,001 is rejected", () => {
 });
 
 test("html stays escaped after the heading and link changes", () => {
-  const html = renderTeaching('## Safe {#introduction}\n\nA <script>alert(1)</script> line.');
-  assert.equal(html.includes("<script>"), false); // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag -- assertion that renderTeaching escaped the payload
-  assert.match(html, /&lt;script&gt;/);
+  const payload = "A <script>alert(1)</script> line.";
+  const html = renderTeaching(`## Safe {#introduction}\n\n${payload}`);
+  assert.equal(html.includes(payload), false);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
 });
 
 test("the seeded Christmas teaching matches the preview wording", () => {
@@ -192,7 +193,7 @@ test("the seeded Christmas teaching matches the preview wording", () => {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   assert.match(html, /id="sources"/);
-  assert.match(html, /<span lang="he" dir="rtl" class="he">עִמָּנוּ אֵל<\/span>/);
+  assert.match(html, /<span lang="he" dir="rtl" class="he he-inline">עִמָּנוּ אֵל<\/span>/);
   const fourth = html.indexOf('id="isaiah-7-14-birth-of-christ"');
   const manger = html.indexOf("emmanuel-god-with-us-manger.webp");
   const fourthPara = html.indexOf("The fourth movement is the one the church celebrates");

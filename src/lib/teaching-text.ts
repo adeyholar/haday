@@ -299,7 +299,7 @@ function safeHref(value: string): string | null {
 }
 
 function wrapHebrew(text: string): string {
-  return text.replace(HEBREW_RUN, (run) => `<span lang="he" dir="rtl" class="he">${run}</span>`);
+  return text.replace(HEBREW_RUN, (run) => `<span lang="he" dir="rtl" class="he he-inline">${run}</span>`);
 }
 
 function inline(value: string): string {

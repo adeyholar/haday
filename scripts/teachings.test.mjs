@@ -68,7 +68,7 @@ test("path buttons, row headings, and phone cards", () => {
   assert.equal(four.includes("style=\"overflow-x:auto\""), false);
   assert.equal(four.includes("table-cards"), false);
   assert.match(renderTeaching("> A quoted line in the post."), /<blockquote>/);
-  assert.match(renderTeaching("The word בראשית sits here in the sentence."), /class="he"/);
+  assert.match(renderTeaching("The word בראשית sits here in the sentence."), /class="he he-inline"/);
 });
 
 test("a post keeps its section address, its draft, and its search title", () => {

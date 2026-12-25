@@ -12,7 +12,7 @@ Nothing was merged. Nothing was deployed. No password, secret, or host setting i
 
 ### What this branch does
 
-The blog renderer now keeps a heading id from `## Heading {#some-id}`, allows in-page `#` links, and wraps one continuous Hebrew phrase in a single right-to-left span. The teaching body limit is 40,000 characters on the server and in the editor counter.
+The blog renderer now keeps a heading id from `## Heading {#some-id}`, allows in-page `#` links, and wraps one continuous Hebrew phrase in a single right-to-left span with both `he` and `he-inline`, so existing posts keep the old inline Hebrew look. The teaching body limit is 40,000 characters on the server and in the editor counter.
 
 The Chairman-approved Christmas teaching is seeded at `/blogs/emmanuel-god-with-us`. The three pictures are not in the repo. They stay on Cloudflare R2 and are referenced as:
 
