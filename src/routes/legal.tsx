@@ -55,6 +55,9 @@ function LegalPage() {
           </li>
         </ul>
         <p className="mt-3 text-sm leading-relaxed text-muted">
+          We use Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies or tracking you across sites.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
           Password hashes stay on our database. Google sign-in does not give us your Google password. X never gives us your password. Mail we send
           (confirm the address, reset a password) goes through the class mailbox.
         </p>

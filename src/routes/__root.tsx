@@ -13,6 +13,21 @@ import { SEO_DESCRIPTION, SEO_TITLE, shareMeta } from "@/lib/seo";
 import { LAMP_BOOT, readLamp } from "@/lib/lamp";
 import appCss from "../styles.css?url";
 
+/** Public Cloudflare Web Analytics site token. Safe to embed in HTML. */
+const CF_BEACON_TOKEN = "5b5c97fa9a4f454a8d0b8ab28e0d4600";
+
+/** One beacon for the whole SPA. Production builds only, so local dev and tests send nothing. */
+function CloudflareWebAnalytics() {
+  if (!import.meta.env.PROD) return null;
+  return (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={`{"token": "${CF_BEACON_TOKEN}"}`}
+    />
+  );
+}
+
 const loadRootContext = createServerFn({ method: "GET" }).handler(async () => {
   try {
     const { getRequest } = await import("@tanstack/react-start/server");
@@ -100,6 +115,7 @@ function RootDocument() {
       <html lang="en" className="antialiased" suppressHydrationWarning>
         <head>
           <HeadContent />
+          <CloudflareWebAnalytics />
         </head>
         <body>
           <ScrollBackdrop />
@@ -114,6 +130,7 @@ function RootDocument() {
     <html lang="en" className="antialiased" data-lamp={readLamp() === "light" ? undefined : readLamp()} suppressHydrationWarning>
       <head>
         <HeadContent />
+        <CloudflareWebAnalytics />
         {/* audited-safe: LAMP_BOOT is a constant theme bootstrap with no request or user input. */}
         <script dangerouslySetInnerHTML={{ __html: LAMP_BOOT }} />
       </head>
