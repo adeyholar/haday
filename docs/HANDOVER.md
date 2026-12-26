@@ -1,5 +1,57 @@
 # Handover
 
+## Cloudflare Web Analytics
+
+Branch: `cursor/cloudflare-web-analytics-61bb`
+
+Code commit: `a0a3fdc` (`a0a3fdcbdc7d5d0b3547f2077c295f4a176ce871`). This note follows that commit.
+
+Started from `main` at `0ff4829` (`0ff4829f3e519c1fbca100c7594accecbf53f5a2`).
+
+Nothing was merged. Nothing was deployed. The Chairman approved a preview on 26 Dec 2026 at 9:43 AM ET, with a yes before it goes live. Do not merge until that yes.
+
+### What this branch does
+
+Production HTML now loads the Cloudflare Web Analytics beacon once from the root document:
+
+`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5b5c97fa9a4f454a8d0b8ab28e0d4600"}'></script>`
+
+The token is Cloudflare’s public site token. Local `vite` dev does not emit the tag (`import.meta.env.PROD`). The beacon is not repeated per route. Client-side route changes keep a single tag, which is how the beacon counts SPA navigations.
+
+The report-only CSP adds `https://static.cloudflareinsights.com` to `script-src` and `https://cloudflareinsights.com` to `connect-src`. No other CSP source changed.
+
+`src/routes/legal.tsx` adds one sentence: “We use Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies or tracking you across sites.”
+
+`src/components/visitor-beacon.tsx` is unchanged. It still stores an anonymous `haday-visitor-id` in `localStorage` and calls `pingVisit` with the path, signed-in flag, and device kind so the owner can see first-party visits. That is separate from Cloudflare Web Analytics.
+
+`.gitleaks.toml` allows only that public site token, because the default generic-api-key rule treats the 32-character value as a secret. No workflow file changed. No npm dependency was added. No cookie banner.
+
+### Files
+
+- `src/routes/__root.tsx` — one production-only beacon in the root document
+- `server/middleware/00.security-headers.ts` — the two Insights hosts
+- `src/routes/legal.tsx` — the one privacy sentence
+- `scripts/cloudflare-web-analytics.test.mjs` — source, CSP, privacy, and production HTML checks
+- `.gitleaks.toml` — allowlist for the public site token
+- `docs/HANDOVER.md` — this section
+
+### Tests actually run
+
+On 26 Dec 2026, in `/agent/repos/haday`:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 875 tests, 870 pass, 0 fail, 5 skipped
+- `npm run build` — exit 0. `db:migrate` printed `DATABASE_URL not set — skipping (the PGLite fallback migrates itself).`
+- After the build, `node --test scripts/cloudflare-web-analytics.test.mjs` — 5 pass, 0 fail. `/` and `/blogs/emmanuel-god-with-us` each contained one beacon tag with the token. The CSP Report-Only header included both Insights hosts.
+- Local `vite` on port 8080 served `/` with no beacon tag.
+- A production server on port 8094 kept one beacon tag after client navigation from `/` to `/blogs` to `/blogs/emmanuel-god-with-us`.
+
+The live Cloudflare dashboard is unverified until Derek checks it after a later deploy. This branch does not deploy.
+
+### Next step
+
+Do not merge until the Chairman says yes. Merging to main auto-deploys via `.github/workflows/main_haday.yml`.
+
 ## Christmas teaching: Emmanuel, God with us
 
 Branch: `cursor/emmanuel-blog-publish-49a7`

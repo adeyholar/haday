@@ -16,3 +16,8 @@ id = "generic-api-key"
   paths = ['''weak-geminate\.json''']
   regexTarget = "line"
   regexes = ['''"key"\s*:\s*"[A-Za-z]+\.[A-Za-z0-9.-]+"''']
+
+  [[rules.allowlists]]
+  description = "Public Cloudflare Web Analytics site token embedded in HTML"
+  regexTarget = "secret"
+  regexes = ['''^5b5c97fa9a4f454a8d0b8ab28e0d4600$''']

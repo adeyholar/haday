@@ -18,12 +18,12 @@ import { keepsBlogCache } from "../../src/lib/teaching-text";
  */
 export const CSP_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://grok.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://grok.com https://challenges.cloudflare.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https://images.haday.app https://*.googleusercontent.com https://*.twimg.com",
   "media-src 'self' blob: data: https://mechon-mamre.org",
-  "connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com https://challenges.cloudflare.com",
+  "connect-src 'self' https://grok.com https://app-builder-deployer.grok.com https://*.r2.cloudflarestorage.com https://challenges.cloudflare.com https://cloudflareinsights.com",
   "frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
