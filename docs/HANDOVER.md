@@ -4,7 +4,7 @@
 
 Branch: `cursor/reading-lab-vowels-highlight-9fd4`
 
-Code commit: `c6cd42b` (`c6cd42bbff32b73486d1c30d59f30153393e3d87`). This note follows that commit.
+Code commit: `669f3bc` (`669f3bc9a050f14ef1912606fca441881ca413fc`). This note follows that commit. The first Reading Lab commit was `c6cd42b` (`c6cd42bbff32b73486d1c30d59f30153393e3d87`).
 
 Started from `main` at `ef2b1a3` (`ef2b1a3313a20a73e91d655b551ca8421c159695`).
 
