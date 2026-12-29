@@ -174,6 +174,98 @@ test("spoken, picked, and unknown styles keep the word button box unchanged", ()
   assert.doesNotMatch(css, /\.ms-word[^{]*\{[^}]*overflow:\s*hidden/);
 });
 
+function specificity(selector) {
+  const ids = (selector.match(/#[\w-]+/g) || []).length;
+  const classes = (selector.match(/\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) || []).length;
+  const types = (selector.match(/(^|[\s>+~])[a-z][\w-]*/gi) || []).length;
+  return ids * 100 + classes * 10 + types;
+}
+
+function ruleBackgrounds(css) {
+  const rules = [];
+  const re = /([^{}]+)\{([^{}]+)\}/g;
+  let m;
+  let order = 0;
+  while ((m = re.exec(css))) {
+    const body = m[2];
+    const bg = body.match(/(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)/);
+    if (!bg) {
+      order += 1;
+      continue;
+    }
+    for (const selector of m[1].split(",")) {
+      const sel = selector.trim();
+      if (!sel || sel.startsWith("@")) continue;
+      rules.push({ selector: sel, background: bg[1].trim(), order, spec: specificity(sel) });
+    }
+    order += 1;
+  }
+  return rules;
+}
+
+function matchesWord(selector, state) {
+  if (selector.includes("html[data-lamp") && !selector.includes(`data-lamp="${state.lamp}"`) && !selector.includes(`data-lamp=${state.lamp}`)) {
+    return false;
+  }
+  if (selector.includes(".manuscript-light") && state.sheet !== "light") return false;
+  if (selector.includes(".manuscript-dim") && state.sheet !== "dim") return false;
+  if (selector.includes(".ms-spoken") && !state.spoken) return false;
+  if (selector.includes(".ms-picked") && !state.picked) return false;
+  if (selector.includes(".ms-unknown") && !state.unknown) return false;
+  if (selector.includes(":hover") && !state.hover) return false;
+  if (selector.includes(":focus-visible") && !state.focusVisible) return false;
+  if (selector.includes(":not(.ms-spoken)") && state.spoken) return false;
+  if (!selector.includes(".ms-word") && !selector.includes(".ms-picked") && !selector.includes(".ms-spoken")) return false;
+  return true;
+}
+
+function winningBackground(css, state) {
+  const matched = ruleBackgrounds(css).filter((rule) => matchesWord(rule.selector, state));
+  matched.sort((a, b) => a.spec - b.spec || a.order - b.order);
+  return matched.at(-1) ?? null;
+}
+
+test("a word that is both picked and spoken gets the spoken background colour", () => {
+  const css = readFileSync(join(root, "src/styles.css"), "utf8");
+  const light = winningBackground(css, {
+    sheet: "light",
+    lamp: "light",
+    spoken: true,
+    picked: true,
+    unknown: false,
+    hover: true,
+    focusVisible: false,
+  });
+  const dark = winningBackground(css, {
+    sheet: "light",
+    lamp: "dark",
+    spoken: true,
+    picked: true,
+    unknown: false,
+    hover: true,
+    focusVisible: false,
+  });
+  const dim = winningBackground(css, {
+    sheet: "dim",
+    lamp: "dim",
+    spoken: true,
+    picked: true,
+    unknown: false,
+    hover: true,
+    focusVisible: false,
+  });
+  assert.ok(light, "Light picked+spoken has a background rule");
+  assert.match(light.background, /rgba\(\s*201\s*,\s*164\s*,\s*92\s*,\s*0\.26\s*\)/);
+  assert.ok(dark, "dark-lamp picked+spoken has a background rule");
+  assert.match(dark.background, /rgba\(\s*201\s*,\s*164\s*,\s*92\s*,\s*0\.26\s*\)/);
+  assert.ok(dim, "Dim picked+spoken has a background rule");
+  assert.match(dim.background, /rgba\(\s*246\s*,\s*241\s*,\s*232\s*,\s*0\.10\s*\)/);
+  assert.match(css, /\.manuscript-sheet\.manuscript-light \.ms-word\.ms-spoken\.ms-picked:hover/);
+  assert.match(css, /\.manuscript-sheet\.manuscript-dim \.ms-word\.ms-spoken\.ms-picked:hover/);
+  assert.match(css, /\.manuscript-light \.ms-word\.ms-picked:not\(\.ms-spoken\)/);
+  assert.match(css, /\.manuscript-dim \.ms-word\.ms-picked:not\(\.ms-spoken\)/);
+});
+
 const base = process.env.WLC_E2E_BASE;
 
 test(
@@ -211,6 +303,7 @@ test(
       const before = await page.locator(".ms-word").nth(2).boundingBox();
       assert.ok(before);
       await page.locator(".ms-word").nth(2).evaluate((el) => el.classList.add("ms-spoken"));
+      await page.waitForTimeout(200);
       const during = await page.locator(".ms-word").nth(2).boundingBox();
       assert.ok(during);
       assert.equal(during.x, before.x);
@@ -228,6 +321,72 @@ test(
         assert.equal(face.texts, 1);
         assert.equal(face.elements, 0);
       }
+    } finally {
+      await browser.close();
+    }
+  },
+);
+
+test(
+  "a tapped spoken word keeps the spoken background while the pointer stays on it",
+  { skip: !base && "set WLC_E2E_BASE to run against the app" },
+  async () => {
+    const { webkit } = await import("playwright");
+    const browser = await webkit.launch();
+    try {
+      const ctx = await browser.newContext({
+        viewport: { width: 820, height: 1180 },
+        deviceScaleFactor: 2,
+      });
+      await ctx.addInitScript(() => {
+        sessionStorage.setItem("haday-open-door", "iibs");
+        localStorage.setItem("haday.wlc.sheet", "light");
+        localStorage.setItem("haday.wlc.size", "page");
+        localStorage.setItem("haday.wlc.width", "normal");
+      });
+      const page = await ctx.newPage();
+      await page.goto(`${base}/`, { waitUntil: "networkidle" });
+      const college = page.getByRole("button", { name: "College or school" });
+      if (await college.count()) {
+        await college.click();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.getByRole("button", { name: /Personal study/ }).click();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.getByRole("button", { name: /Scripture Path/ }).click();
+        await page.getByRole("button", { name: /Confirm/ }).click();
+        await page.waitForURL(/\/iibs/, { timeout: 15000 });
+      }
+      await page.goto(`${base}/iibs/wlc/Gen/1`, { waitUntil: "networkidle" });
+      await page.waitForSelector(".ms-word", { timeout: 20000 });
+      await page.evaluate(() => document.fonts.ready);
+      const word = page.locator(".ms-verse").nth(1).locator(".ms-word").nth(2);
+      await word.click();
+      await word.evaluate((el) => el.classList.add("ms-spoken"));
+      const box = await word.boundingBox();
+      assert.ok(box);
+      await page.mouse.move(box.x + box.width / 2, box.y + 8);
+      await page.waitForTimeout(400);
+      const settled = await word.boundingBox();
+      assert.ok(settled);
+      await page.mouse.move(settled.x + settled.width / 2, settled.y + 8);
+      await page.waitForTimeout(100);
+      const light = await word.evaluate((el) => ({
+        hover: el.matches(":hover"),
+        picked: el.classList.contains("ms-picked"),
+        spoken: el.classList.contains("ms-spoken"),
+        bg: getComputedStyle(el).backgroundColor,
+      }));
+      assert.equal(light.picked, true);
+      assert.equal(light.spoken, true);
+      assert.equal(light.hover, true);
+      assert.equal(light.bg, "rgba(201, 164, 92, 0.26)");
+
+      await page.evaluate(() => {
+        document.documentElement.dataset.lamp = "dark";
+      });
+      await page.waitForTimeout(200);
+      const dark = await word.evaluate((el) => getComputedStyle(el).backgroundColor);
+      assert.equal(dark, "rgba(201, 164, 92, 0.26)");
     } finally {
       await browser.close();
     }

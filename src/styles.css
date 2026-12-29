@@ -613,10 +613,10 @@ html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown .ms-word-face {
 .manuscript-sheet .ms-word:focus-visible {
   background: color-mix(in oklab, currentColor 10%, transparent);
 }
-.manuscript-light .ms-picked {
+.manuscript-light .ms-word.ms-picked:not(.ms-spoken) {
   background: rgba(47, 74, 66, 0.14);
 }
-.manuscript-dim .ms-picked {
+.manuscript-dim .ms-word.ms-picked:not(.ms-spoken) {
   background: rgba(232, 210, 170, 0.16);
 }
 .manuscript-sheet .ms-spoken {
@@ -632,6 +632,27 @@ html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown .ms-word-face {
 .manuscript-dim .ms-word.ms-spoken:hover,
 .manuscript-dim .ms-word.ms-spoken:focus-visible,
 .manuscript-dim .ms-word.ms-spoken.ms-picked {
+  background: rgba(246, 241, 232, 0.10);
+}
+/* Spoken fill wins over hover, focus, and the picked tint, including a tap that leaves the pointer on the word. */
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken:hover,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken:focus-visible,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked:hover,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked:focus-visible,
+.manuscript-sheet.manuscript-light .ms-word.ms-unknown.ms-spoken,
+.manuscript-sheet.manuscript-light .ms-word.ms-unknown.ms-spoken:hover {
+  background: rgba(201, 164, 92, 0.26);
+}
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken:hover,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken:focus-visible,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked:hover,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked:focus-visible,
+.manuscript-sheet.manuscript-dim .ms-word.ms-unknown.ms-spoken,
+.manuscript-sheet.manuscript-dim .ms-word.ms-unknown.ms-spoken:hover {
   background: rgba(246, 241, 232, 0.10);
 }
 .manuscript-light .ms-word.ms-spoken.ms-picked {

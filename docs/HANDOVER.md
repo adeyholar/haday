@@ -79,16 +79,18 @@ Active word, tapped and active, and active word with a stress line:
 - [Light dark lamp stress](proof/2026-12-29-reading-lab/highlight-light-darklamp-stress.png)
 - [Light dark lamp unknown and active](proof/2026-12-29-reading-lab/highlight-light-darklamp-unknown-active.png)
 
-The dark-lamp unknown-and-active shot has Dim unknowns on. Genesis 1:2 `וְהָאָ֗רֶץ` is an unknown lemma, dimmed in `#604c3c`, and highlighted with the 0.26 Light tint at the same time.
+The dark-lamp unknown-and-active shot has Dim unknowns on. Genesis 1:2 `וְהָאָ֗רֶץ` is an unknown lemma, dimmed in `#604c3c`, and highlighted with the 0.26 Light tint at the same time. The earlier shot was captured during the 120ms background fade, so the gold tint had not painted yet. `.ms-unknown` does not clear the spoken background. The re-shot waits 400ms after the word becomes spoken.
+
+A tapped word that is also being read keeps the spoken fill. The tapped state is only the inset ring. Picked background applies only while the word is not spoken, and the spoken fill uses a stronger selector so hover after a tap cannot replace it. Dim tapped-and-active stays the 10% cream fill with the gold ring.
 
 ### Tests actually run
 
 On 29 Dec 2026, in `/agent/repos/haday`:
 
 - `npm run typecheck` — exit 0
-- `node --test scripts/*.test.mjs` — 880 tests, 874 pass, 0 fail, 6 skipped
+- `node --test scripts/*.test.mjs` — 882 tests, 875 pass, 0 fail, 7 skipped
 - `npx eslint src/components/wlc-desk.tsx src/lib/wlc.ts scripts/wlc-reading-face.test.mjs --max-warnings 0` — exit 0
-- `WLC_E2E_BASE=http://127.0.0.1:8095 node --test scripts/wlc-reading-face.test.mjs` — 5 pass, including the bounding-box check
+- `WLC_E2E_BASE=http://127.0.0.1:8095 node --test scripts/wlc-reading-face.test.mjs` — 7 pass, including the bounding-box check and the tapped spoken fill check
 - Playwright WebKit 26.5 against a local production build with `VITE_AUTH_ENABLED=false`
 
 ### Next step
