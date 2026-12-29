@@ -14,7 +14,7 @@ Nothing was merged. Nothing was deployed. The Chairman approved the build on 29 
 
 Each Reading Lab word is one text run. Letter spans no longer sit inside the word, so Ezra SIL can place holam and the other marks. The stress line is an overlay under the same letter as before. The word being read gets a background tint instead of a line under the button. Audio alignment is unchanged.
 
-Light spoken tint is `rgba(201,164,92,0.26)`. Revision 2 started at 28%; 28% left dark-lamp unknown lemmas at 4.48:1, so the tint stepped down and stayed above 25%. Dim spoken tint is `rgba(246,241,232,0.10)`. At 12% and at 10%, Dim unknown `#a89880` failed 4.5:1 on the built page, so Dim unknown ink is now `#b4a792` everywhere on the manuscript.
+Light spoken tint is `rgba(201,164,92,0.26)`. Revision 2 started at 28%; 28% left dark-lamp unknown lemmas at 4.48:1, so the tint stepped down and stayed above 25%. The design reviewer accepted `0.26`. Dim spoken tint is `rgba(246,241,232,0.10)`. Dim unknown ink is `#b4a792` everywhere on the manuscript. The design reviewer accepted that ink.
 
 ### Files
 
@@ -32,6 +32,13 @@ Worst Genesis 1:2 word, spoken highlight:
 - Light on `#f6edd8`: body 10.92:1, unknown `#705848` 4.74:1, stress 4.65:1
 - Light under the dark lamp: body 8.65:1, unknown `#604c3c` 4.52:1, stress 3.68:1
 - Dim: body 8.80:1, unknown `#b4a792` 4.55:1, stress 6.66:1
+
+Old Dim unknown ink `#a89880` on the spoken highlight, worst Genesis 1:2 word `מְרַחֶ֖פֶת`:
+
+- At 12% tint: 3.63:1 on background `#4b3f32`
+- At 10% tint: 3.82:1 on background `#473c2e`
+
+Both fail 4.5:1, which is why the Dim unknown ink moved to `#b4a792`.
 
 ### Proof
 
@@ -67,6 +74,12 @@ Active word, tapped and active, and active word with a stress line:
 - [Dim active](proof/2026-12-29-reading-lab/highlight-dim-active.png)
 - [Dim tapped and active](proof/2026-12-29-reading-lab/highlight-dim-tapped-active.png)
 - [Dim stress](proof/2026-12-29-reading-lab/highlight-dim-stress.png)
+- [Light dark lamp active](proof/2026-12-29-reading-lab/highlight-light-darklamp-active.png)
+- [Light dark lamp tapped and active](proof/2026-12-29-reading-lab/highlight-light-darklamp-tapped-active.png)
+- [Light dark lamp stress](proof/2026-12-29-reading-lab/highlight-light-darklamp-stress.png)
+- [Light dark lamp unknown and active](proof/2026-12-29-reading-lab/highlight-light-darklamp-unknown-active.png)
+
+The dark-lamp unknown-and-active shot has Dim unknowns on. Genesis 1:2 `וְהָאָ֗רֶץ` is an unknown lemma, dimmed in `#604c3c`, and highlighted with the 0.26 Light tint at the same time.
 
 ### Tests actually run
 
