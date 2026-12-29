@@ -1,5 +1,102 @@
 # Handover
 
+## Reading Lab: vowels on their letters, and active-word highlight
+
+Branch: `cursor/reading-lab-vowels-highlight-9fd4`
+
+Code commit: `669f3bc` (`669f3bc9a050f14ef1912606fca441881ca413fc`). This note follows that commit. The first Reading Lab commit was `c6cd42b` (`c6cd42bbff32b73486d1c30d59f30153393e3d87`).
+
+Started from `main` at `ef2b1a3` (`ef2b1a3313a20a73e91d655b551ca8421c159695`).
+
+Nothing was merged. Nothing was deployed. The Chairman approved the build on 29 Dec 2026 at 9:26 AM ET, including a lighter Dim unknown ink if needed. Do not merge until the Chairman says yes. The Chairman still checks this on a real iPad in Safari before merge.
+
+### What this branch does
+
+Each Reading Lab word is one text run. Letter spans no longer sit inside the word, so Ezra SIL can place holam and the other marks. The stress line is an overlay under the same letter as before. The word being read gets a background tint instead of a line under the button. Audio alignment is unchanged.
+
+Light spoken tint is `rgba(201,164,92,0.26)`. Revision 2 started at 28%; 28% left dark-lamp unknown lemmas at 4.48:1, so the tint stepped down and stayed above 25%. The design reviewer accepted `0.26`. Dim spoken tint is `rgba(246,241,232,0.10)`. Dim unknown ink is `#b4a792` everywhere on the manuscript. The design reviewer accepted that ink.
+
+### Files
+
+- `src/components/wlc-desk.tsx` — one text node per word face, stress overlay measured with `Range.getClientRects`
+- `src/lib/wlc.ts` — `clusterOffsets` UTF-16 ranges; `wlcClusters` stays the stress index map
+- `src/styles.css` — spoken tint, picked-and-spoken ring, overlay stress line, Dim unknown ink
+- `scripts/wlc-reading-face.test.mjs` — SSR checks for one text node and stress index; bounding-box check when `WLC_E2E_BASE` is set
+- `docs/proof/2026-12-29-reading-lab/` — Playwright WebKit screenshots
+- `docs/HANDOVER.md` — this section
+
+### Contrast on the built page
+
+Worst Genesis 1:2 word, spoken highlight:
+
+- Light on `#f6edd8`: body 10.92:1, unknown `#705848` 4.74:1, stress 4.65:1
+- Light under the dark lamp: body 8.65:1, unknown `#604c3c` 4.52:1, stress 3.68:1
+- Dim: body 8.80:1, unknown `#b4a792` 4.55:1, stress 6.66:1
+
+Old Dim unknown ink `#a89880` on the spoken highlight, worst Genesis 1:2 word `מְרַחֶ֖פֶת`:
+
+- At 12% tint: 3.63:1 on background `#4b3f32`
+- At 10% tint: 3.82:1 on background `#473c2e`
+
+Both fail 4.5:1, which is why the Dim unknown ink moved to `#b4a792`.
+
+### Proof
+
+Before, Genesis 1:2, Page, Normal:
+
+- [docs/proof/2026-12-29-reading-lab/before-gen1-2-820-page-normal.png](proof/2026-12-29-reading-lab/before-gen1-2-820-page-normal.png)
+- [docs/proof/2026-12-29-reading-lab/before-gen1-2-390-page-normal.png](proof/2026-12-29-reading-lab/before-gen1-2-390-page-normal.png)
+
+After, Genesis 1:2, Tight / Small / Page / Large, Normal and Wide:
+
+- [820 Tight Normal](proof/2026-12-29-reading-lab/after-gen1-2-820-tight-normal.png)
+- [820 Tight Wide](proof/2026-12-29-reading-lab/after-gen1-2-820-tight-wide.png)
+- [820 Small Normal](proof/2026-12-29-reading-lab/after-gen1-2-820-small-normal.png)
+- [820 Small Wide](proof/2026-12-29-reading-lab/after-gen1-2-820-small-wide.png)
+- [820 Page Normal](proof/2026-12-29-reading-lab/after-gen1-2-820-page-normal.png)
+- [820 Page Wide](proof/2026-12-29-reading-lab/after-gen1-2-820-page-wide.png)
+- [820 Large Normal](proof/2026-12-29-reading-lab/after-gen1-2-820-large-normal.png)
+- [820 Large Wide](proof/2026-12-29-reading-lab/after-gen1-2-820-large-wide.png)
+- [390 Tight Normal](proof/2026-12-29-reading-lab/after-gen1-2-390-tight-normal.png)
+- [390 Tight Wide](proof/2026-12-29-reading-lab/after-gen1-2-390-tight-wide.png)
+- [390 Small Normal](proof/2026-12-29-reading-lab/after-gen1-2-390-small-normal.png)
+- [390 Small Wide](proof/2026-12-29-reading-lab/after-gen1-2-390-small-wide.png)
+- [390 Page Normal](proof/2026-12-29-reading-lab/after-gen1-2-390-page-normal.png)
+- [390 Page Wide](proof/2026-12-29-reading-lab/after-gen1-2-390-page-wide.png)
+- [390 Large Normal](proof/2026-12-29-reading-lab/after-gen1-2-390-large-normal.png)
+- [390 Large Wide](proof/2026-12-29-reading-lab/after-gen1-2-390-large-wide.png)
+
+Active word, tapped and active, and active word with a stress line:
+
+- [Light active](proof/2026-12-29-reading-lab/highlight-light-active.png)
+- [Light tapped and active](proof/2026-12-29-reading-lab/highlight-light-tapped-active.png)
+- [Light stress](proof/2026-12-29-reading-lab/highlight-light-stress.png)
+- [Dim active](proof/2026-12-29-reading-lab/highlight-dim-active.png)
+- [Dim tapped and active](proof/2026-12-29-reading-lab/highlight-dim-tapped-active.png)
+- [Dim stress](proof/2026-12-29-reading-lab/highlight-dim-stress.png)
+- [Light dark lamp active](proof/2026-12-29-reading-lab/highlight-light-darklamp-active.png)
+- [Light dark lamp tapped and active](proof/2026-12-29-reading-lab/highlight-light-darklamp-tapped-active.png)
+- [Light dark lamp stress](proof/2026-12-29-reading-lab/highlight-light-darklamp-stress.png)
+- [Light dark lamp unknown and active](proof/2026-12-29-reading-lab/highlight-light-darklamp-unknown-active.png)
+
+The dark-lamp unknown-and-active shot has Dim unknowns on. Genesis 1:2 `וְהָאָ֗רֶץ` is an unknown lemma, dimmed in `#604c3c`, and highlighted with the 0.26 Light tint at the same time. The earlier shot was captured during the 120ms background fade, so the gold tint had not painted yet. `.ms-unknown` does not clear the spoken background. The re-shot waits 400ms after the word becomes spoken.
+
+A tapped word that is also being read keeps the spoken fill. The tapped state is only the inset ring. Picked background applies only while the word is not spoken, and the spoken fill uses a stronger selector so hover after a tap cannot replace it. Dim tapped-and-active stays the 10% cream fill with the gold ring.
+
+### Tests actually run
+
+On 29 Dec 2026, in `/agent/repos/haday`:
+
+- `npm run typecheck` — exit 0
+- `node --test scripts/*.test.mjs` — 882 tests, 875 pass, 0 fail, 7 skipped
+- `npx eslint src/components/wlc-desk.tsx src/lib/wlc.ts scripts/wlc-reading-face.test.mjs --max-warnings 0` — exit 0
+- `WLC_E2E_BASE=http://127.0.0.1:8095 node --test scripts/wlc-reading-face.test.mjs` — 7 pass, including the bounding-box check and the tapped spoken fill check
+- Playwright WebKit 26.5 against a local production build with `VITE_AUTH_ENABLED=false`
+
+### Next step
+
+Do not merge until the Chairman says yes. The pull request goes to Claude Code, and the screenshots go to the Curator, before merge.
+
 ## Cloudflare Web Analytics
 
 Branch: `cursor/cloudflare-web-analytics-61bb`

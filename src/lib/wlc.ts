@@ -63,6 +63,22 @@ export function wlcClusters(surface: string): WlcCluster[] {
   return out;
 }
 
+export type WlcClusterOffset = { start: number; end: number };
+
+/** UTF-16 [start, end) ranges for the clusters `wlcClusters` returns, in the same order. */
+export function clusterOffsets(surface: string): WlcClusterOffset[] {
+  const out: WlcClusterOffset[] = [];
+  let i = 0;
+  for (const ch of surface) {
+    const cp = ch.codePointAt(0) ?? 0;
+    const next = i + ch.length;
+    if (cp >= 0x05d0 && cp <= 0x05ea) out.push({ start: i, end: next });
+    else if (out.length) out[out.length - 1].end = next;
+    i = next;
+  }
+  return out;
+}
+
 export const MAQAF = "\u05be";
 
 /** True when the word's maqaf joins it to the next word (no space, no break). */

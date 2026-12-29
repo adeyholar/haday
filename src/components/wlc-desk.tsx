@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { joinsNext, verseLabel, wlcClusters, wlcMaqafChains, type WlcChapter, type WlcWord } from "@/lib/wlc";
+import { clusterOffsets, joinsNext, verseLabel, wlcMaqafChains, type WlcChapter, type WlcWord } from "@/lib/wlc";
 import type { FollowSpot } from "@/lib/wlc-follow";
 import { useFollowScroll } from "@/lib/use-follow-scroll";
 import { placeDesktopCard, wordFullyOffScreen, desktopCardSheet, type DesktopCardPlace } from "@/lib/wlc-card-place";
@@ -67,10 +67,79 @@ function WordFace({
   dim: boolean;
   onPick: (word: WlcWord) => void;
 }) {
-  const clusters = wlcClusters(note ? note.q : word.surface);
+  const face = note ? note.q : word.surface;
   const stressAt = note ? undefined : word.stress?.letter_index;
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const faceRef = useRef<HTMLSpanElement>(null);
+  const overlayRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const button = buttonRef.current;
+    const faceEl = faceRef.current;
+    const overlay = overlayRef.current;
+    if (stressAt == null || !button || !faceEl || !overlay) return;
+
+    const place = () => {
+      const text = faceEl.firstChild;
+      const rangeAt = clusterOffsets(face)[stressAt];
+      if (!text || text.nodeType !== Node.TEXT_NODE || !rangeAt) {
+        overlay.style.visibility = "hidden";
+        return;
+      }
+      const range = document.createRange();
+      range.setStart(text, rangeAt.start);
+      range.setEnd(text, rangeAt.end);
+      const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
+      if (!rects.length) {
+        overlay.style.visibility = "hidden";
+        return;
+      }
+      let left = Infinity;
+      let right = -Infinity;
+      let top = Infinity;
+      for (const rect of rects) {
+        left = Math.min(left, rect.left);
+        right = Math.max(right, rect.right);
+        top = Math.min(top, rect.top);
+      }
+      const cs = getComputedStyle(faceEl);
+      const fontSize = parseFloat(cs.fontSize) || 16;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      let ascent = fontSize;
+      if (ctx) {
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const metrics = ctx.measureText(face.slice(rangeAt.start, rangeAt.end) || "א");
+        if (metrics.fontBoundingBoxAscent) ascent = metrics.fontBoundingBoxAscent;
+      }
+      const buttonRect = button.getBoundingClientRect();
+      overlay.style.visibility = "visible";
+      overlay.style.left = `${left - buttonRect.left}px`;
+      overlay.style.width = `${Math.max(0, right - left)}px`;
+      overlay.style.top = `${top + ascent + fontSize * 0.72 - buttonRect.top}px`;
+    };
+
+    place();
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled) place();
+    });
+    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
+    watch?.observe(button);
+    watch?.observe(faceEl);
+    const sheet = button.closest(".manuscript-sheet");
+    if (sheet) watch?.observe(sheet);
+    window.addEventListener("resize", place);
+    return () => {
+      cancelled = true;
+      watch?.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [face, stressAt]);
+
   return (
     <button
+      ref={buttonRef}
       type="button"
       dir="rtl"
       aria-pressed={picked}
@@ -79,14 +148,17 @@ function WordFace({
         spoken ? "ms-spoken" : ""
       } ${dim && !picked ? "ms-unknown" : ""} ${joinsNext(word) ? "ms-joins" : ""}`}
     >
-      <span className="he-taam ms-word-face" lang="he">
-        {clusters.map((cluster, index) => (
-          <span key={`${word.id}-${index}`} className={index === stressAt ? "ms-stress" : undefined}>
-            {cluster.letter}
-            {cluster.marks}
-          </span>
-        ))}
+      <span ref={faceRef} className="he-taam ms-word-face" lang="he">
+        {face}
       </span>
+      {stressAt != null ? (
+        <span
+          ref={overlayRef}
+          className="ms-stress"
+          aria-hidden="true"
+          data-stress-index={stressAt}
+        />
+      ) : null}
       {note ? (
         <span className="he-taam ms-qere ms-1" lang="he">
           ({note.k})

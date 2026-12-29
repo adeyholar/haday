@@ -601,19 +601,65 @@ html[data-lamp="dark"] .manuscript-light .ms-word.ms-unknown .ms-word-face {
 .manuscript-sheet .ms-word {
   color: inherit;
   border-radius: 4px;
+  position: relative;
+  transition: background-color 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .manuscript-sheet .ms-word {
+    transition: none;
+  }
 }
 .manuscript-sheet .ms-word:hover,
 .manuscript-sheet .ms-word:focus-visible {
   background: color-mix(in oklab, currentColor 10%, transparent);
 }
-.manuscript-light .ms-picked {
+.manuscript-light .ms-word.ms-picked:not(.ms-spoken) {
   background: rgba(47, 74, 66, 0.14);
 }
-.manuscript-dim .ms-picked {
+.manuscript-dim .ms-word.ms-picked:not(.ms-spoken) {
   background: rgba(232, 210, 170, 0.16);
 }
 .manuscript-sheet .ms-spoken {
-  box-shadow: inset 0 -2px 0 currentColor;
+  background: rgba(201, 164, 92, 0.26);
+}
+.manuscript-light .ms-word.ms-spoken,
+.manuscript-light .ms-word.ms-spoken:hover,
+.manuscript-light .ms-word.ms-spoken:focus-visible,
+.manuscript-light .ms-word.ms-spoken.ms-picked {
+  background: rgba(201, 164, 92, 0.26);
+}
+.manuscript-dim .ms-word.ms-spoken,
+.manuscript-dim .ms-word.ms-spoken:hover,
+.manuscript-dim .ms-word.ms-spoken:focus-visible,
+.manuscript-dim .ms-word.ms-spoken.ms-picked {
+  background: rgba(246, 241, 232, 0.10);
+}
+/* Spoken fill wins over hover, focus, and the picked tint, including a tap that leaves the pointer on the word. */
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken:hover,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken:focus-visible,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked:hover,
+.manuscript-sheet.manuscript-light .ms-word.ms-spoken.ms-picked:focus-visible,
+.manuscript-sheet.manuscript-light .ms-word.ms-unknown.ms-spoken,
+.manuscript-sheet.manuscript-light .ms-word.ms-unknown.ms-spoken:hover {
+  background: rgba(201, 164, 92, 0.26);
+}
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken:hover,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken:focus-visible,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked:hover,
+.manuscript-sheet.manuscript-dim .ms-word.ms-spoken.ms-picked:focus-visible,
+.manuscript-sheet.manuscript-dim .ms-word.ms-unknown.ms-spoken,
+.manuscript-sheet.manuscript-dim .ms-word.ms-unknown.ms-spoken:hover {
+  background: rgba(246, 241, 232, 0.10);
+}
+.manuscript-light .ms-word.ms-spoken.ms-picked {
+  box-shadow: inset 0 0 0 1px #2f4a42;
+}
+.manuscript-dim .ms-word.ms-spoken.ms-picked {
+  box-shadow: inset 0 0 0 1px #c9a45c;
 }
 .he-verse > button.ms-unknown {
   color: #6a5648;
@@ -630,7 +676,7 @@ html[data-lamp="dark"] .he-verse > button.ms-unknown {
 }
 .manuscript-dim .ms-word.ms-unknown,
 .manuscript-dim .ms-word.ms-unknown .ms-word-face {
-  color: #a89880;
+  color: #b4a792;
 }
 .manuscript-sheet .ms-spoken-verse {
   background: color-mix(in oklab, currentColor 6%, transparent);
@@ -736,16 +782,18 @@ html[data-lamp="dark"] .he-verse > button.ms-unknown {
   font-size: 2.55rem;
 }
 .manuscript-sheet .ms-stress {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.72em;
-  text-decoration-skip-ink: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 2px;
+  pointer-events: none;
 }
 .manuscript-light .ms-stress {
-  text-decoration-color: #8a4b2a;
+  background: #8a4b2a;
 }
 .manuscript-dim .ms-stress {
-  text-decoration-color: #e4c98a;
+  background: #e4c98a;
 }
 .manuscript-light .ms-qere {
   color: var(--color-primary);
